@@ -7,17 +7,28 @@
     }
 
     .cost-calculator table {
+        border: 1px solid #000;
         border-collapse: collapse;
         width: 100%;
         padding: 0;
-        font-family: inherit;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
+    }
+
+    @media print {
+        .cost-calculator table {
+            font-size: 0.6rem;
+        }
     }
 
     .cost-calculator th {
         font-weight: normal;
         text-align: center;
-        background-color: #f8fafc;
-        border-bottom: none;
+        background-color: transparent;
         font-size: 13px;
     }
 
@@ -61,9 +72,21 @@
         padding: 3px 8px;
     }
 
+    .cost-calculator input[type="text"],
+    .cost-calculator input[type="text"]:hover,
+    .cost-calculator input[type="text"]:focus {
+        background: transparent;
+    }
+
     .cost-calculator input[type="text"]:focus,
     .cost-calculator select:focus {
-        outline: 2px solid #93c5fd;
+        outline: none;
+        box-shadow: none;
+    }
+
+    .cost-calculator input[type="text"]:focus-visible,
+    .cost-calculator select:focus-visible {
+        outline: 1px solid #475569;
         outline-offset: 1px;
     }
 
@@ -105,12 +128,13 @@
 
     .cost-calculator .table-container th,
     .cost-calculator .table-container td {
-        border: 1px solid #cbd5e1;
+        border: 1px solid #000;
     }
 
     .cost-calculator .table-container th {
-        padding: 0 8px;
-        font-size: 0.85rem;
+        padding: 2px;
+        padding-left: 12px;
+        font-size: inherit;
     }
 
     .cost-calculator .table-container th.select-header,
@@ -123,29 +147,48 @@
     }
 
     .cost-calculator .table-container td {
+        font-size: inherit;
+        padding: 2px;
+        padding-left: 12px;
+    }
+
+    .cost-calculator .table-container td.text-right {
+        padding-right: 12px;
+    }
+
+    .cost-calculator .table-container tbody td.select-cell,
+    .cost-calculator .table-container tbody td.action-cell {
         padding: 0;
     }
 
     .cost-calculator .table-container tbody input[type="text"],
     .cost-calculator .table-container tbody select {
-        padding: 3px 8px;
+        font-size: inherit;
+        height: 1.45em;
+        line-height: inherit;
+        padding: 0;
         border: 0;
         border-radius: 0;
         background: transparent;
     }
 
-    .cost-calculator .table-container tbody input[type="text"]:focus,
-    .cost-calculator .table-container tbody select:focus {
+    .cost-calculator .table-container tbody select:focus-visible {
         outline-offset: -2px;
     }
 
-    .cost-calculator .table-container tbody td > div,
-    .cost-calculator .table-container tfoot td {
-        padding-left: 8px;
-        padding-right: 8px;
+    .cost-calculator .table-container tbody input[type="text"]:focus-visible {
+        outline: none;
+    }
+
+    .cost-calculator .table-container tbody td>div,
+    .cost-calculator .table-container tfoot td>div {
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .explorer-bar {
+        position: relative;
+        z-index: 10001;
         display: flex;
         align-items: center;
         flex-wrap: wrap;
@@ -175,7 +218,8 @@
     }
 
     .nested-parent-field {
-        background: #fff;
+        flex: 1 1 0;
+        min-width: 0;
     }
 
     .nested-parent-unit,
@@ -183,7 +227,13 @@
         width: 60px;
     }
 
-    .nested-parent-unit {
+    .nested-parent-fields input.nested-parent-note {
+        flex: 0.67 1 0;
+    }
+
+    .nested-parent-fields input.nested-parent-unit {
+        flex: 0 0 60px;
+        width: 60px;
         text-align: center;
     }
 
@@ -215,6 +265,8 @@
     }
 
     .top-bar {
+        position: relative;
+        z-index: 10001;
         margin-bottom: 8px;
         display: flex;
         justify-content: flex-start;
@@ -236,9 +288,24 @@
         white-space: nowrap;
     }
 
-    .table-container {
+    .open-cost-estimate-link {
+        margin-left: auto;
+        color: inherit;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .open-cost-estimate-link:hover {
+        text-decoration: underline;
+    }
+
+    .cost-calculator .table-container {
+        position: relative;
+        z-index: 10000;
         width: 100%;
         overflow-x: auto;
+        overflow-y: hidden;
     }
 
     .cost-calculator .json-editor {
@@ -313,7 +380,7 @@
 
 <br>
 
-<div class="cost-calculator" x-data="costCalculator()" style="margin-left: -40px;width: calc(100% + 140px);">
+<div class="cost-calculator" x-data="costCalculator()" style="margin-left: -140px;width: calc(100% + 140px);">
 
     <!-- 젤 상단 탐색기 스타일 콤보박스 2개 -->
     <div class="explorer-bar">
@@ -336,11 +403,13 @@
         <button type="button" @click="goBack()" :disabled="!canGoBack">
             ↑ 위로
         </button>
-        <button type="button" @click="editSelected()" :disabled="!canEnterSelected">세부항목</button>
+        <button type="button" @click="editSelected()" :disabled="!canEnterSelected">하부항목</button>
         <span x-text="nestingDepthNumber"></span>
         <div style="margin-left: auto; display: flex; gap: 7px; flex-shrink: 0;">
             <button type="button" @click="toggleDataPanel('project')">프로젝트 데이터</button>
             <button type="button" @click="toggleDataPanel('cart')">나의데이터</button>
+            <button type="button" @click="showDeleteColumn = !showDeleteColumn"
+                x-text="showDeleteColumn ? '삭제' : '삭제'"></button>
         </div>
     </div>
 
@@ -363,6 +432,9 @@
                 </label>
             </template>
         </div>
+        <a href="#" class="open-cost-estimate-link" @click.prevent="openCostEstimatePopup()">
+            원가계산서 열기
+        </a>
     </div>
 
 
@@ -375,16 +447,19 @@
                 class="nested-parent-field">
             <input type="text" placeholder="단위" x-model="parentItem.단위" @input="saveCostData()"
                 class="nested-parent-field nested-parent-unit">
+            <input type="text" placeholder="비고" x-model="parentItem.비고" @input="saveCostData()"
+                class="nested-parent-field nested-parent-note">
         </div>
     </div>
 
-    <div class="table-container">
+    <div class="table-container" id="print-container" x-ref="tableContainer">
         <table x-ref="costTable">
             <thead>
                 <tr>
                     <th class="select-header"></th>
                     <template x-for="col in currentColumns">
-                        <th :style="'width: ' + col.width" :class="{ 'action-header': col.type === 'action' }" x-text="col.title"></th>
+                        <th :style="'width: ' + col.width" :class="{ 'action-header': col.type === 'action' }"
+                            x-text="col.title"></th>
                     </template>
                 </tr>
             </thead>
@@ -393,12 +468,11 @@
                     <tr :class="{ 'selected-row': selectedIndex === index }">
 
                         <!-- 행 선택 시 나의데이터 창이 켜져있다면 자동으로 닫힘(!showMyData) -->
-                        <td class="select-cell"
-                            @click.stop="selectRow(index)">
+                        <td class="select-cell" @click.stop="selectRow(index)">
                         </td>
 
                         <template x-for="col in currentColumns">
-                            <td :class="col.alignClass">
+                            <td :class="[col.alignClass, col.type === 'action' ? 'action-cell' : '']">
                                 <!-- 1. 콤보박스(select) 타입 -->
                                 <template x-if="col.type === 'select'">
                                     <select x-model="row[col.key]" @change="saveCostData()" :class="col.alignClass">
@@ -422,14 +496,13 @@
 
                                 <!-- 4. 계산식 타입 -->
                                 <template x-if="col.type === 'calc'">
-                                    <div x-text="formatNum(col.calcFn(row), col.key === '합계' || col.key === '단가합계')"
-                                        :class="col.alignClass"></div>
+                                    <div x-text="formatNum(col.calcFn(row))" :class="col.alignClass"></div>
                                 </template>
 
                                 <!-- 5. 삭제 액션 타입 -->
                                 <template x-if="col.type === 'action'">
-                                    <a type="button" @click.stop="removeRow(index)"
-                                        style="cursor: pointer; color: #999; font-size: 11px;">X</a>
+                                    <a href="#" @click.prevent.stop="removeRow(index)"
+                                        style="color: #dc2626; font-weight: 500; margin-left: 4px; text-decoration: none;">x</a>
                                 </template>
                             </td>
                         </template>
@@ -445,7 +518,7 @@
                         <td :class="col.alignClass" style="padding-top: 8px;">
                             <template x-if="col.type === 'calc'">
                                 <!-- calc 열은 해당 열의 totalFn()으로 계산한 합계를 표시합니다. -->
-                                <div x-text="formatNum(rows.reduce((sum, row) => sum + (Number(col.calcFn(row)) || 0), 0), true)"
+                                <div x-text="formatNum(rows.reduce((sum, row) => sum + (Number(col.calcFn(row)) || 0), 0))"
                                     :class="col.alignClass"></div>
                             </template>
                             <template x-if="col.type !== 'calc'">
@@ -460,8 +533,8 @@
     </div>
 
     <!-- 하단 '나의 데이터' 영역 -->
-    <div style="margin-top: 64px; margin-left: 24px;" x-show="(showMyData || showCart) && selectedIndex === null" x-cloak
-        @click="selectedMyDataIndex = null" @click.outside="selectedMyDataIndex = null">
+    <div style="margin-top: 64px; margin-left: 24px;" x-show="(showMyData || showCart) && selectedIndex === null"
+        x-cloak @click="selectedMyDataIndex = null" @click.outside="selectedMyDataIndex = null">
 
         <div style="margin-bottom: 10px;" x-show="showMyData">
             <label style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
@@ -495,7 +568,8 @@
                 </div>
             </template>
             &nbsp;&nbsp;&nbsp;
-            <button type="button" @click.stop="addSelectedMyItem()" :disabled="selectedMyDataIndex === null || !_targetContainer">
+            <button type="button" @click.stop="addSelectedMyItem()"
+                :disabled="selectedMyDataIndex === null || !_targetContainer">
                 항목추가
             </button>
         </div>
@@ -512,15 +586,16 @@
         <template x-if="currentCycleItems.length === 0 && !dataPanelError">
             <div
                 style="color: #999; text-align: center; padding: 15px; background: #fff; border: 1px solid #ddd; border-radius: 4px;">
-                <span x-text="showCart ? '해당 타입의 장바구니 항목이 없습니다.' : (projectKeys.length ? '선택한 범위에 해당 타입의 항목이 없습니다.' : '프로젝트가 없습니다.')"></span>
+                <span
+                    x-text="showCart ? '해당 타입의 장바구니 항목이 없습니다.' : (projectKeys.length ? '선택한 범위에 해당 타입의 항목이 없습니다.' : '프로젝트가 없습니다.')"></span>
             </div>
         </template>
 
     </div>
 
     <!-- 하단 JSON 상세 보기 영역 -->
-    <div class="json-editor" x-show="selectedIndex !== null && rows[selectedIndex] && !showMyData && !showCart"
-        x-cloak @resize.window="jsonEditing && resizeJsonEditor($refs.jsonEditor)">
+    <div class="json-editor" x-show="selectedIndex !== null && rows[selectedIndex] && !showMyData && !showCart" x-cloak
+        @resize.window="jsonEditing && resizeJsonEditor($refs.jsonEditor)">
         <div class="json-editor-actions">
             <button type="button" x-show="!jsonEditing" @click="startJsonEdit()">수정하기</button>
             <button type="button" x-show="jsonEditing" @click="saveJsonEdit()">저장하기</button>
@@ -529,7 +604,8 @@
         <pre x-show="!jsonEditing" x-text="jsonPreview"></pre>
         <textarea x-ref="jsonEditor" aria-label="JSON 편집" x-show="jsonEditing" x-model="jsonDraft"
             @input="resizeJsonEditor($el)" spellcheck="false"></textarea>
-        <div class="json-editor-message json-editor-error" x-show="jsonEditError" x-text="jsonEditError" role="alert"></div>
+        <div class="json-editor-message json-editor-error" x-show="jsonEditError" x-text="jsonEditError" role="alert">
+        </div>
         <div class="json-editor-message" x-show="jsonSaveMessage" x-text="jsonSaveMessage" role="status"></div>
     </div>
 
@@ -538,6 +614,12 @@
 <script>
     function costNumber(value) {
         return Number(String(value ?? '').replace(/,/g, '')) || 0;
+    }
+
+    function costRound2(value) {
+        const number = Number(value);
+        if (!Number.isFinite(number) || number === 0) return 0;
+        return Math.sign(number) * Math.round((Math.abs(number) + Number.EPSILON) * 100) / 100;
     }
 
     function costCalculator() {
@@ -565,6 +647,7 @@
             classifiedItems: {},
             sourceProjectKey: '',
             _availableProjects: null,
+            syncChannel: null,
             _targetContainer: null,
             _storedCostSnapshot: null,
             currentProjectKey: null,
@@ -578,6 +661,7 @@
 
             cycleTypes,
             cycleIndex: 0,
+            showDeleteColumn: false,
 
             get currentCycleTypeName() {
                 return this.cycleTypes[this.cycleIndex];
@@ -685,7 +769,7 @@
                     label: '기본사항',
                     columns: [
                         {
-                            key: 'type', title: 'TYPE', type: 'select', width: '60px', alignClass: 'text-left',
+                            key: 'type', title: 'TYPE', type: 'select', width: '90px', alignClass: 'text-left',
                             options: cycleTypes.map(typeName => ({ value: typeName, label: typeName }))
                         },
                         { key: '품명', title: '품명', type: 'input-text', width: '180px', alignClass: 'text-left' },
@@ -693,7 +777,7 @@
                         { key: '단위', title: '단위', type: 'input-text', width: '30px', alignClass: 'text-center' },
                         { key: '수량', title: '수량', type: 'input-num', width: '40px', alignClass: 'text-right' },
                         {
-                            key: '합계', title: '합계', type: 'calc', width: '65px', alignClass: 'text-right',
+                            key: '합계', title: '합계', type: 'calc', width: '35px', alignClass: 'text-right',
                             calcFn: r => costNumber(r.수량) * (
                                 costNumber(r.재료비단가) +
                                 costNumber(r.노무비단가) +
@@ -701,16 +785,19 @@
                             ),
                             totalFn: () => '-'
                         },
-                        { key: 'action', title: '-', type: 'action', width: '12px', alignClass: 'text-center' }
                     ]
                 },
                 view2: {
-                    label: '단가입력 및 금액보기',
+                    label: '단가입력',
                     columns: [
-                        { key: '수량', title: '수량', type: 'input-num', width: '40px', alignClass: 'text-right' },
                         { key: '재료비단가', title: '재료비단가', type: 'input-num', width: '65px', alignClass: 'text-right' },
                         { key: '노무비단가', title: '노무비단가', type: 'input-num', width: '65px', alignClass: 'text-right' },
                         { key: '경비단가', title: '경비단가', type: 'input-num', width: '65px', alignClass: 'text-right' },
+                        {
+                            key: '단가합계', title: '단가합계', type: 'calc', width: '65px', alignClass: 'text-right',
+                            calcFn: r => costNumber(r.재료비단가) + costNumber(r.노무비단가) + costNumber(r.경비단가),
+                            totalFn: () => '-'
+                        },
                         {
                             key: '재료비', title: '재료비', type: 'calc', width: '65px', alignClass: 'text-right',
                             calcFn: r => costNumber(r.수량) * costNumber(r.재료비단가),
@@ -726,27 +813,16 @@
                             calcFn: r => costNumber(r.수량) * costNumber(r.경비단가),
                             totalFn: () => '-'
                         },
-                        {
-                            key: '단가합계', title: '단가합계', type: 'calc', width: '65px', alignClass: 'text-right',
-                            calcFn: r => costNumber(r.재료비단가) + costNumber(r.노무비단가) + costNumber(r.경비단가),
-                            totalFn: () => '-'
-                        },
-                        {
-                            key: '합계', title: '합계', type: 'calc', width: '65px', alignClass: 'text-right',
-                            calcFn: r => costNumber(r.수량) * (
-                                costNumber(r.재료비단가) +
-                                costNumber(r.노무비단가) +
-                                costNumber(r.경비단가)
-                            ),
-                            totalFn: () => '-'
-                        },
-                        { key: 'action', title: '-', type: 'action', width: '12px', alignClass: 'text-center' }
+
                     ]
                 },
             },
 
             get currentColumns() {
-                return this.views[this.currentView].columns;
+                const columns = this.views[this.currentView].columns.filter(col => col.type !== 'action');
+                return this.showDeleteColumn
+                    ? [...columns, { key: 'action', title: '-', type: 'action', width: '12px', alignClass: 'text-center' }]
+                    : columns;
             },
 
             init() {
@@ -754,6 +830,13 @@
                 this.loadDataFromOption();
                 this.sourceProjectKey = this.currentProjectKey || '';
                 this.updateCurrentCycleItems();
+                this.$nextTick(() => {
+                    this.updateTableScaleOverflow();
+                    if (typeof ResizeObserver !== 'undefined' && this.$refs.costTable) {
+                        this.tableScaleObserver = new ResizeObserver(() => this.updateTableScaleOverflow());
+                        this.tableScaleObserver.observe(this.$refs.costTable);
+                    }
+                });
                 if (typeof BroadcastChannel !== 'undefined' && globalThis.crypto?.randomUUID) {
                     const targetId = crypto.randomUUID();
                     const channel = new BroadcastChannel('cost-estimate-add');
@@ -779,6 +862,28 @@
                         }
                     };
                 }
+
+                if (typeof BroadcastChannel !== 'undefined') {
+                    this.syncChannel = new BroadcastChannel('cost-live-sync');
+                }
+            },
+
+            destroy() {
+                if (this.syncChannel) {
+                    this.syncChannel.close();
+                }
+                if (this.tableScaleObserver) {
+                    this.tableScaleObserver.disconnect();
+                }
+            },
+
+            updateTableScaleOverflow() {
+                const table = this.$refs.costTable;
+                const container = this.$refs.tableContainer;
+                if (!table || !container) return;
+
+                const extraHeight = table.getBoundingClientRect().height - table.offsetHeight;
+                container.style.paddingBottom = `${Math.max(0, extraHeight)}px`;
             },
 
             loadProjectsList() {
@@ -864,11 +969,21 @@
                     const projects = JSON.parse(this._storedCostSnapshot || "{}");
                     this._availableProjects = projects; // 👈 💡 [핵심 수정] 프로젝트 데이터를 함수 시작하자마자 무조건 담아줌!
 
-                    const opt = JSON.parse(localStorage.getItem("option") || "{}")?.comboboxsave;
+                    const optionData = JSON.parse(localStorage.getItem("option") || "{}") || {};
+                    const savedSelection = optionData.comboboxsave || {};
+                    const savedProjectKey = savedSelection.projectKey;
+                    const hasProject = projectKey =>
+                        projectKey && Object.prototype.hasOwnProperty.call(projects, projectKey);
+                    const projectKey = hasProject(savedProjectKey)
+                        ? savedProjectKey
+                        : (hasProject(optionData.activeProject) ? optionData.activeProject : '');
+                    const hasSavedCategory = savedProjectKey === projectKey && Boolean(projectKey);
+                    const categoryKey = hasSavedCategory ? savedSelection.categoryKey : '';
+                    const subItemKey = hasSavedCategory ? savedSelection.subItemKey : '';
 
-                    if (opt?.projectKey) {
-                        this.selectedProjectKey = opt.projectKey;
-                        this.currentProjectKey = opt.projectKey;
+                    if (projectKey) {
+                        this.selectedProjectKey = projectKey;
+                        this.currentProjectKey = projectKey;
                         this.updateAvailableCategories(projects);
                     } else {
                         this.selectedProjectKey = '';
@@ -876,8 +991,8 @@
                         this.availableCategories = [];
                     }
 
-                    if (!opt?.projectKey || !opt?.categoryKey) {
-                        this.selectedCategoryKey = opt?.categoryKey || '';
+                    if (!projectKey || !categoryKey) {
+                        this.selectedCategoryKey = '';
                         this.subItemKey = '';
                         this.parentItem = null;
                         this.rows = [];
@@ -886,11 +1001,11 @@
                         return;
                     }
 
-                    this.selectedCategoryKey = opt.categoryKey;
-                    this.subItemKey = opt.subItemKey || '';
+                    this.selectedCategoryKey = categoryKey;
+                    this.subItemKey = subItemKey || '';
 
-                    const [gIdx, cIdx] = String(opt.categoryKey).split('-').map(Number);
-                    const cat = projects[opt.projectKey]?.공종별내역서?.[gIdx]?.[cIdx];
+                    const [gIdx, cIdx] = String(categoryKey).split('-').map(Number);
+                    const cat = projects[projectKey]?.공종별내역서?.[gIdx]?.[cIdx];
 
                     if (!cat) {
                         this.rows = [];
@@ -939,10 +1054,48 @@
                         localStorage.setItem("cost", serialized);
                         this._storedCostSnapshot = serialized;
                         this.updateCurrentCycleItems();
+                        this.broadcastCostUpdate(serialized);
                     }
                 } catch (e) {
                     console.error('공사비 데이터를 저장하지 못했습니다.', e);
                 }
+            },
+
+            broadcastCostUpdate(serialized) {
+                if (!this.syncChannel) return;
+                try {
+                    this.syncChannel.postMessage({ type: 'cost-updated', value: serialized });
+                } catch (error) {
+                    console.error('원가계산서 실시간 동기화에 실패했습니다.', error);
+                }
+            },
+
+            openCostEstimatePopup() {
+                const projectKey = this.selectedProjectKey || this.currentProjectKey;
+                if (projectKey) {
+                    try {
+                        const option = JSON.parse(localStorage.getItem('option') || '{}');
+                        option.activeProject = projectKey;
+                        localStorage.setItem('option', JSON.stringify(option));
+                        localStorage.setItem('activeProject', projectKey);
+                    } catch (error) {
+                        console.error('원가계산서 프로젝트를 저장하지 못했습니다.', error);
+                        alert('원가계산서를 열기 전에 프로젝트를 저장하지 못했습니다.');
+                        return;
+                    }
+                }
+
+                const url = window.location.protocol === 'file:'
+                    ? new URL('5.  원가계산서.html', window.location.href)
+                    : new URL('/2026/10/blog-post_749.html?group=group3&sub=sub4', window.location.origin);
+                url.searchParams.set('costEstimatePopup', '1');
+
+                const popup = window.open(url.href, '_blank', 'popup=yes,width=1200,height=800');
+                if (!popup) {
+                    alert('팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.');
+                    return;
+                }
+                popup.opener = null;
             },
 
             selectRow(index) {
@@ -1038,7 +1191,17 @@
                     this.jsonEditError = '항목은 JSON 객체여야 합니다.';
                     return;
                 }
-                window.migrateItemNames(edited);
+                if (typeof window.migrateItemNames === 'function') {
+                    try {
+                        window.migrateItemNames(edited);
+                    } catch (error) {
+                        console.error('JSON 항목명 변환 실패:', error);
+                        this.jsonEditError = `항목명 변환에 실패했습니다: ${error.message}`;
+                        return;
+                    }
+                } else {
+                    console.warn('항목명 변환 함수를 사용할 수 없어 변환 없이 저장합니다.');
+                }
 
                 let projects, target, parents, serialized;
                 try {
@@ -1058,6 +1221,7 @@
                     this.recalculateEstimateParents(parents);
                     serialized = JSON.stringify(projects);
                     localStorage.setItem('cost', serialized);
+                    this.broadcastCostUpdate(serialized);
                 } catch (error) {
                     console.error('JSON 항목 저장 실패:', error);
                     this.jsonEditError = `항목을 저장하지 못했습니다: ${error.message}`;
@@ -1181,8 +1345,8 @@
                 for (let i = parents.length - 1; i >= 0; i--) {
                     const parent = parents[i];
                     for (const key of ['재료비단가', '노무비단가', '경비단가']) {
-                        parent[key] = parent.children.reduce((sum, child) =>
-                            sum + costNumber(child.수량) * costNumber(child[key]), 0);
+                        parent[key] = costRound2(parent.children.reduce((sum, child) =>
+                            sum + costNumber(child.수량) * costNumber(child[key]), 0));
                     }
                     this.updateRowCosts(parent);
                 }
@@ -1207,6 +1371,7 @@
                 this.recalculateEstimateParents(parents);
                 const serialized = JSON.stringify(projects);
                 localStorage.setItem('cost', serialized);
+                this.broadcastCostUpdate(serialized);
                 this._storedCostSnapshot = serialized;
                 this._availableProjects = projects;
                 this._targetContainer = target;
@@ -1316,52 +1481,57 @@
                 if (!this.parentItem || !this.selectedCategoryKey) return;
                 try {
                     const [groupIndex, categoryIndex] = this.selectedCategoryKey.split('-').map(Number);
-                    let items = this._availableProjects[this.selectedProjectKey]?.공종별내역서?.[groupIndex]?.[categoryIndex]?.children;
-                    if (!items) return;
+                    const items = this._availableProjects?.[this.selectedProjectKey]
+                        ?.공종별내역서?.[groupIndex]?.[categoryIndex]?.children;
+                    if (!Array.isArray(items)) return;
 
-                    const parents = this.subItemKey.split('-').map(index => {
-                        const parent = items[Number(index)];
-                        items = parent?.children || [];
-                        return parent;
-                    });
+                    const rootParent = items[Number(this.subItemKey.split('-')[0])];
+                    this.recalculateCompositeCosts(rootParent);
+                } catch (error) {
+                    console.error('상위 일위대가를 다시 계산하지 못했습니다.', error);
+                }
+            },
 
-                    for (let i = parents.length - 1; i >= 0; i--) {
-                        const parent = parents[i];
-                        if (!parent || !parent.children) continue;
+            recalculateCompositeCosts(item) {
+                if (!item || !Array.isArray(item.children) || item.children.length === 0) return;
 
-                        for (const key of ['재료비단가', '노무비단가', '경비단가']) {
-                            parent[key] = parent.children.reduce((sum, item) => {
-                                return sum + costNumber(item.수량) * costNumber(item[key]);
-                            }, 0);
-                        }
-                        this.updateRowCosts(parent);
-                    }
-                } catch (e) { }
+                item.children.forEach(child => this.recalculateCompositeCosts(child));
+
+                for (const key of ['재료비단가', '노무비단가', '경비단가']) {
+                    item[key] = costRound2(item.children.reduce((sum, child) =>
+                        sum + costNumber(child.수량) * costNumber(child[key]), 0));
+                }
+                this.updateRowCosts(item);
             },
 
             updateRowCosts(row) {
                 for (const key of ['재료비', '노무비', '경비']) {
-                    row[key] = (costNumber(row.수량) * costNumber(row[key + '단가']))
-                        .toLocaleString('ko-KR', { maximumFractionDigits: 20 });
+                    row[key] = costRound2(costNumber(row.수량) * costNumber(row[key + '단가']))
+                        .toLocaleString('ko-KR', { maximumFractionDigits: 2 });
                 }
 
-                row.단가합계 = (
+                row.단가합계 = costRound2(
                     costNumber(row.재료비단가) +
                     costNumber(row.노무비단가) +
                     costNumber(row.경비단가)
-                ).toLocaleString('ko-KR', { maximumFractionDigits: 20 });
-                row.합계 = (
+                ).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+                row.합계 = costRound2(
                     costNumber(row.재료비) +
                     costNumber(row.노무비) +
                     costNumber(row.경비)
-                ).toLocaleString('ko-KR', { maximumFractionDigits: 20 });
+                ).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
             },
 
             formatInput(event, row, key) {
                 let val = event.target.value.replace(/[^0-9.]/g, '');
                 row[key] = val === '' ? 0 : Number(val);
-                this.updateRowCosts(row);
+                if (Array.isArray(row.children) && row.children.length > 0) {
+                    this.recalculateCompositeCosts(row);
+                } else {
+                    this.updateRowCosts(row);
+                }
                 this.updateParentCosts();
+                event.target.value = this.getDisplayValue(row[key]);
                 this.saveCostData();
             },
 
@@ -1370,11 +1540,9 @@
                 return Number(val).toLocaleString();
             },
 
-            formatNum(val, isTotal = false) {
+            formatNum(val) {
                 if (val === '-' || isNaN(val)) return '-';
-                return isTotal
-                    ? Number(val || 0).toLocaleString('ko-KR', { maximumFractionDigits: 2 })
-                    : Number(val || 0).toLocaleString();
+                return costRound2(Number(val || 0)).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
             }
         };
     }

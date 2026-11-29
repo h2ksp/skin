@@ -1,28 +1,53 @@
 <style>
+    body {
+        margin: 0;
+    }
+
+    #print-container {
+        position: relative;
+        z-index: 200;
+    }
+
     .unit-price-list {
-        color: #333;
-        font-size: 13px;
-        text-align: right;
+        color: #1e293b;
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    .unit-price-list,
+    .unit-price-list * {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     .unit-price-list .toolbar {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-family: Arial, sans-serif;
+        flex-wrap: wrap;
+        gap: 8px;
         margin: 16px 0;
-
-        padding: 8px 16px;
+        padding: 5px 16px;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        background-color: rgba(249, 249, 249, 0.9);
+        background: #f9f9f9e7;
+    }
+
+    .unit-price-list .open-cost-estimate-link {
+        margin-left: auto;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .unit-price-list .open-cost-estimate-link:hover {
+        text-decoration: underline;
     }
 
     .unit-price-list .cost-buttons {
         display: flex;
         flex-wrap: wrap;
+        justify-content: flex-start;
         gap: 8px;
-        margin: 10px 0 12px 0;
+        margin: 0;
         text-align: left;
     }
 
@@ -41,89 +66,86 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
         margin: 12px 0;
     }
 
     .unit-price-list .status {
+        flex: 1;
         color: #6b7280;
         font-weight: 500;
+        text-align: right;
     }
 
-    .unit-price-list .view-options {
-        display: flex;
-        gap: 16px;
-        margin-left: 50px;
-        align-items: center;
-    }
-
-    .unit-price-list .view-options label {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        cursor: pointer;
-        color: #374151;
-    }
-
-
-    .unit-price-list table {
+    .unit-price-list .unit-price-table {
         width: 100%;
+        table-layout: fixed;
         border-collapse: collapse;
-        font-family: Arial, sans-serif;
-        font-size: inherit;
+        border: 1px solid #cbd5e1;
     }
 
-    .unit-price-list thead th {
-        font-weight: normal;
+    .unit-price-list .unit-price-table .col-category { width: 5%; }
+    
+    .unit-price-list .unit-price-table .col-unit { width: 5%; }
+    .unit-price-list .unit-price-table .col-material { width: 7%; }
+    .unit-price-list .unit-price-table .col-labor { width: 7%; }
+    .unit-price-list .unit-price-table .col-expense { width: 7%; }
+    .unit-price-list .unit-price-table .col-total { width: 8%; }
+    .unit-price-list .unit-price-table .col-note { width: 9%; }
+
+    .unit-price-list .unit-price-table th,
+    .unit-price-list .unit-price-table td {
+        padding: 2px 4px;
+        border: 1px solid #cbd5e1;
+        vertical-align: middle;
+        box-sizing: border-box;
+    }
+
+    .unit-price-list .unit-price-table th:last-child,
+    .unit-price-list .unit-price-table td:last-child {
+        padding-right: 0;
+    }
+
+    .unit-price-list .unit-price-table th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
         text-align: center;
-        background-color: #f8f9fa;
-
-
-        border-bottom: none;
     }
 
-    .unit-price-list td {
-        text-align: left;
-
+    .unit-price-list .unit-price-category {
+        color: #475569;
+        font-size: 0.75rem;
+        text-align: center;
         white-space: nowrap;
-        color: #4b5563;
-        font-style: italic;
-
-    }
-
-    .unit-price-list tbody td {
-        padding-top: 0;
-        padding-bottom: 0;
-        line-height: 18px;
-    }
-
-    .unit-price-list thead th,
-    .unit-price-list thead td {
-        text-align: center !important;
-        font-style: normal !important;
-
     }
 
     .unit-price-list .field-input {
-        border: none;
-        border-bottom: 1px solid #ccc;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: 1px solid transparent;
+        border-radius: 2px;
         background: transparent;
-        font-family: inherit;
         font-size: inherit;
-        font-style: inherit;
-        height: 18px;
-        line-height: 18px;
-        outline: none;
+        font-style: normal;
+        height: 30px;
         color: #4b5563;
-        padding: 0 8px;
+        padding: 5px 6px;
         box-sizing: border-box;
     }
 
     .unit-price-list .field-input:focus {
-        border-bottom: 1px solid #2563eb;
+        border-color: #93c5fd;
+        outline: none;
     }
 
     .unit-price-list .field-input[readonly] {
-        border-bottom: 1px solid #e5e7eb;
+        background: transparent;
+        border-color: transparent;
         color: #4b5563;
     }
 
@@ -139,69 +161,32 @@
         text-align: left;
     }
 
-    .unit-price-list .field-wide {
-        width: 100%;
-    }
-
-    .unit-price-list .field-unit {
-        width: 35px;
-    }
-
     .unit-price-list .field-money {
-        width: 100px;
         color: #4b5563;
     }
 
-    .unit-price-list table.basic-view {
-        table-layout: fixed;
-    }
-
-    .unit-price-list .basic-view th.col-category {
-        width: 70px;
-    }
-
-    .unit-price-list .basic-view th.col-unit {
-        width: 50px;
-    }
-
-    .unit-price-list .basic-view th.col-amount {
-        width: 110px;
-    }
-
-    .unit-price-list .col-remark {
-        width: 200px;
-    }
-
-    .unit-price-list .select-cell {
-        width: 24px;
-        min-width: 24px;
-        padding: 0;
-        text-align: center !important;
-        cursor: pointer;
-        user-select: none;
-    }
-
-    .unit-price-list tr.is-selected,
-    .unit-price-list tr.is-selected input {
-        background-color: #e8f1ff;
-
-    }
-
-    .unit-price-list .selected-json {
-        font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-        margin-top: 40px;
-        color: #1f2937;
-        text-align: left;
-        white-space: pre-wrap;
-        word-break: break-all;
-
-        font-size: inherit;
-    }
 </style>
 
+<script>
+    (() => {
+        const ensureAlpine = () => {
+            if (window.Alpine) return;
 
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js';
+            document.head.appendChild(script);
+        };
 
-<div class="unit-price-list" x-data="unitPriceList()" x-init="init()" id="print-container">
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureAlpine, { once: true });
+        } else {
+            ensureAlpine();
+        }
+    })();
+</script>
+
+<div class="unit-price-list" x-data="unitPriceList()" x-init="init()" id="print-container"
+    style="margin-left: -140px; width: calc(100% + 140px);">
     <h1>단가 목록표</h1>
     <div class="toolbar">
         <label for="unitPriceProject">프로젝트:</label>
@@ -219,72 +204,58 @@
                 <option :value="String(index)" x-text="group"></option>
             </template>
         </select>
-    </div>
 
-    <div class="cost-buttons" x-show="availableCosts.length > 0">
-        <button type="button" @click="costFilter = ''">전체</button>
-        <template x-for="costName in availableCosts" :key="costName">
-            <button type="button" @click="costFilter = costName" x-text="costName"></button>
-        </template>
+        <a href="#" class="open-cost-estimate-link" @click.prevent="openCostEstimatePopup()">
+            원가계산서 열기
+        </a>
     </div>
 
     <div class="status-bar">
-        <div class="status" x-text="statusMessage"></div>
-        <div class="view-options" x-show="rows.length > 0">
-            <label>
-                <input type="radio" name="unitPriceViewMode" value="option1" x-model="viewMode"> 기본사항
-            </label>
-            <label>
-                <input type="radio" name="unitPriceViewMode" value="option2" x-model="viewMode"> 단가/비고
-            </label>
+        <div class="cost-buttons" x-show="availableCosts.length > 0">
+            <button type="button" @click="costFilter = ''">전체</button>
+            <template x-for="costName in availableCosts" :key="costName">
+                <button type="button" @click="costFilter = costName" x-text="costName"></button>
+            </template>
         </div>
+        <div class="status" x-text="statusMessage"></div>
     </div>
 
-    <div x-show="rows.length > 0">
-        <table :class="{ 'basic-view': viewMode === 'option1' }">
-            <thead>
+    <table class="unit-price-table" x-show="rows.length > 0">
+        <colgroup>
+            <col class="col-category">
+            <col class="col-name">
+            <col class="col-spec">
+            <col class="col-unit">
+            <col class="col-material">
+            <col class="col-labor">
+            <col class="col-expense">
+            <col class="col-total">
+            <col class="col-note">
+        </colgroup>
+        <thead>
+            <tr>
+                <th scope="col">구분</th>
+                <template x-for="col in columns" :key="col.key">
+                    <th scope="col" x-text="col.label"></th>
+                </template>
+            </tr>
+        </thead>
+        <tbody>
+            <template x-for="row in rows" :key="row.key">
                 <tr>
+                    <td class="unit-price-category" x-text="row.category"></td>
                     <template x-for="col in columns" :key="col.key">
-                        <th :class="{
-                                'col-remark': col.key === '비고',
-                                'select-cell': col.kind === 'selector',
-                                'col-category': col.kind === 'category',
-                                'col-unit': col.key === '단위',
-                                'col-amount': col.key === '합계'
-                            }" x-text="col.label"></th>
+                        <td>
+                            <input type="text" :class="col.inputClass" :value="getRowValue(row, col)"
+                                :readonly="col.readonly" :aria-label="col.label" :title="col.label"
+                                @input="!col.readonly && updateGroupedField(row, col, $event)">
+                        </td>
                     </template>
                 </tr>
-            </thead>
+            </template>
+        </tbody>
+    </table>
 
-            <tbody>
-                <template x-for="row in rows" :key="row.key">
-                    <tr :class="{ 'is-selected': isSelected(row) }">
-                        <template x-for="col in columns" :key="col.key">
-                            <td :class="{
-                                'col-remark': col.key === '비고',
-                                'select-cell': col.kind === 'selector'
-                            }" :role="col.kind === 'selector' ? 'button' : null"
-                                :tabindex="col.kind === 'selector' ? 0 : null"
-                                :aria-pressed="col.kind === 'selector' ? isSelected(row) : null"
-                                @click="col.kind === 'selector' && toggleRow(row)"
-                                @keydown.enter.space.prevent="col.kind === 'selector' && toggleRow(row)">
-                                <template x-if="col.kind === 'input'">
-                                    <input type="text" :class="col.inputClass" :value="getRowValue(row, col)"
-                                        :readonly="col.readonly"
-                                        @input="!col.readonly && updateGroupedField(row, col, $event)">
-                                </template>
-                                <template x-if="col.kind !== 'input' && col.kind !== 'selector'">
-                                    <span x-text="getColumnValue(row, col)"></span>
-                                </template>
-                            </td>
-                        </template>
-                    </tr>
-                </template>
-            </tbody>
-        </table>
-    </div>
-
-    <pre class="selected-json" x-text="selectedJson"></pre>
 </div>
 
 <script>
@@ -296,10 +267,7 @@
             costFilter: '',
             costOrder: ['자재', '도급자관급', '관급자관급', '노무', '경비', '손료'],
             costData: {},
-            viewMode: 'option1',
-            jsonExcludeKeys: ['children', 'showCost', 'selected', '수량', '재료비', '노무비', '경비', '합계'],
-            selectedRowKey: '',
-
+            syncChannel: null,
             init() {
                 const rawCost = localStorage.getItem('cost');
                 try {
@@ -310,13 +278,34 @@
                 }
 
                 const option = JSON.parse(localStorage.getItem('option') || '{}');
-                this.projectList = Array.isArray(option.projectList)
-                    ? option.projectList
-                    : Object.keys(this.costData);
+                const allProjects = Object.keys(this.costData);
+                let projects = Array.isArray(option.projectList)
+                    ? option.projectList.filter(project => this.costData[project])
+                    : [];
+
+                if (projects.length > 0) {
+                    allProjects.forEach(project => {
+                        if (!projects.includes(project)) projects.push(project);
+                    });
+                } else {
+                    projects = allProjects;
+                }
+
+                this.projectList = projects;
 
                 this.activeProject = option.activeProject || '';
                 if (!this.projectList.includes(this.activeProject)) {
                     this.activeProject = this.projectList[0] || '';
+                }
+
+                if (typeof BroadcastChannel !== 'undefined') {
+                    this.syncChannel = new BroadcastChannel('cost-live-sync');
+                }
+            },
+
+            destroy() {
+                if (this.syncChannel) {
+                    this.syncChannel.close();
                 }
             },
 
@@ -345,7 +334,6 @@
             },
 
             saveActiveProject() {
-                this.selectedRowKey = '';
                 const option = JSON.parse(localStorage.getItem('option') || '{}');
                 option.activeProject = this.activeProject;
                 localStorage.setItem('option', JSON.stringify(option));
@@ -353,16 +341,26 @@
                 this.costFilter = '';
             },
 
+            openCostEstimatePopup() {
+                const url = window.location.protocol === 'file:'
+                    ? new URL('../C.  내역서작성/5.  원가계산서.html', window.location.href)
+                    : new URL('/2026/10/blog-post_749.html?group=group3&sub=sub4', window.location.origin);
+                url.searchParams.set('costEstimatePopup', '1');
+
+                const popup = window.open(url.href, '_blank', 'popup=yes,width=1200,height=800');
+                if (!popup) {
+                    alert('팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.');
+                    return;
+                }
+                popup.opener = null;
+            },
+
             saveData() {
-                localStorage.setItem('cost', JSON.stringify(this.costData));
-            },
-
-            isSelected(row) {
-                return this.selectedRowKey === row.key;
-            },
-
-            toggleRow(row) {
-                this.selectedRowKey = this.isSelected(row) ? '' : row.key;
+                const serializedCost = JSON.stringify(this.costData);
+                localStorage.setItem('cost', serializedCost);
+                if (this.syncChannel) {
+                    this.syncChannel.postMessage({ type: 'cost-updated', value: serializedCost });
+                }
             },
 
             itemValue(item, key) {
@@ -386,11 +384,6 @@
                     return this.formatNumber(total);
                 }
                 return this.itemValue(row.item, column.key);
-            },
-
-            getColumnValue(row, column) {
-                if (column.kind === 'category') return row.category;
-                return '';
             },
 
             updateItemField(item, column, event) {
@@ -447,14 +440,10 @@
             },
 
             get columns() {
-                const option1 = [
+                const fields = [
                     { label: '품명', key: '품명', type: 'text', readonly: false, inputClass: 'field-input field-wide text-left' },
                     { label: '규격', key: '규격', type: 'text', readonly: false, inputClass: 'field-input field-wide text-left' },
                     { label: '단위', key: '단위', type: 'text', readonly: false, inputClass: 'field-input field-unit text-center' },
-                    { label: '금액', key: '합계', type: 'number', readonly: true, inputClass: 'field-input field-money text-right' },
-                ];
-
-                const option2 = [
                     { label: '재료비', key: '재료비단가', type: 'number', readonly: false, inputClass: 'field-input field-money text-right' },
                     { label: '노무비', key: '노무비단가', type: 'number', readonly: false, inputClass: 'field-input field-money text-right' },
                     { label: '경비', key: '경비단가', type: 'number', readonly: false, inputClass: 'field-input field-money text-right' },
@@ -462,15 +451,7 @@
                     { label: '비고', key: '비고', type: 'text', readonly: false, inputClass: 'field-input field-wide text-left' }
                 ];
 
-                const fields = this.viewMode === 'option2' ? option2 : option1;
-                return [
-                    { label: '', key: 'selector', kind: 'selector' },
-                    { label: '', key: 'category', kind: 'category' },
-                    ...fields.map(column => ({
-                        ...column,
-                        kind: column.kind || 'input'
-                    }))
-                ];
+                return fields;
             },
             get rows() {
                 if (!this.activeProject) return [];
@@ -527,16 +508,6 @@
                 };
 
                 return list.sort((a, b) => orderIndex(a.category) - orderIndex(b.category));
-            },
-
-            get selectedJson() {
-                const selectedRow = this.rows.find(row => this.isSelected(row));
-                if (!selectedRow) return '';
-                const visibleItem = Object.fromEntries(
-                    Object.entries(selectedRow.item)
-                        .filter(([key]) => !this.jsonExcludeKeys.includes(key))
-                );
-                return JSON.stringify(visibleItem, null, 2);
             },
 
             get statusMessage() {

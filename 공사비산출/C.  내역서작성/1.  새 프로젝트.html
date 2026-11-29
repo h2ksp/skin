@@ -237,28 +237,44 @@
             },
 
             async importProject(event) {
-                const files = event.dataTransfer.files;
-                if (files.length !== 1) {
+                const files = event?.dataTransfer?.files;
+                if (!files || files.length !== 1) {
                     alert('프로젝트 JSON 파일을 하나씩 놓아주세요.');
                     return;
                 }
 
                 try {
-                    const data = JSON.parse(await files[0].text());
+                    const text = await files[0].text();
+                    const data = JSON.parse(text);
                     const names = data && typeof data === 'object' && !Array.isArray(data)
-                        ? Object.keys(data) : [];
+                        ? Object.keys(data)
+                        : [];
                     const name = names[0];
-                    if (names.length !== 1 || !name.trim() ||
+
+                    if (
+                        names.length !== 1 ||
+                        typeof name !== 'string' ||
+                        !name.trim() ||
                         ['__proto__', 'constructor', 'prototype'].includes(name) ||
-                        !data[name] || typeof data[name] !== 'object' || Array.isArray(data[name])) {
+                        !data[name] ||
+                        typeof data[name] !== 'object' ||
+                        Array.isArray(data[name])
+                    ) {
                         alert('프로젝트 JSON 형식이 아닙니다. 프로젝트 하나가 포함된 파일을 선택해주세요.');
                         return;
                     }
 
                     const project = data[name];
-                    window.migrateProjectItemNames(project);
+
+                    // 함수가 있을 때만 호출 (없어서 에러 나는 것 방지)
+                    if (typeof window.migrateProjectItemNames === 'function') {
+                        window.migrateProjectItemNames(project);
+                    }
+
                     const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
                     const isValidItems = items => {
+                        if (!Array.isArray(items)) return false;
                         const pending = [...items];
                         while (pending.length) {
                             const item = pending.pop();
@@ -270,13 +286,24 @@
                         }
                         return true;
                     };
-                    const validGroups = Array.isArray(project.공종별내역서) &&
-                        project.공종별내역서.every(group =>
-                            group === null || (Array.isArray(group) && isValidItems(group))
-                        );
+
+                    // 공종별내역서가 배열이면 허용 (객체 배열/항목 배열 모두 수용하되 내부 children 구조만 검증)
+                    const validGroups = !('공종별내역서' in project) || (
+                        Array.isArray(project.공종별내역서) &&
+                        project.공종별내역서.every(group => {
+                            if (group === null || group === undefined) return true;
+                            if (Array.isArray(group)) return isValidItems(group);
+                            if (isObject(group)) {
+                                return group.children == null || isValidItems(group.children);
+                            }
+                            return false;
+                        })
+                    );
+
                     const validOptionalArrays = ['일위대가', '중기단가산출근거'].every(key =>
                         !(key in project) || Array.isArray(project[key])
                     );
+
                     const validOptions = !('옵션' in project) || (
                         isObject(project.옵션) &&
                         (!('그룹명' in project.옵션) ||
@@ -286,9 +313,16 @@
                             !(key in project.옵션) || isObject(project.옵션[key])
                         )
                     );
+
                     const validStandards = !('적용기준' in project) || isObject(project.적용기준);
-                    if (!validGroups || !validOptionalArrays || !validOptions || !validStandards ||
-                        (Array.isArray(project.일위대가) && !isValidItems(project.일위대가))) {
+
+                    if (
+                        !validGroups ||
+                        !validOptionalArrays ||
+                        !validOptions ||
+                        !validStandards ||
+                        ('일위대가' in project && !isValidItems(project.일위대가))
+                    ) {
                         alert('프로젝트 데이터 구조가 올바르지 않아 추가할 수 없습니다.');
                         return;
                     }
@@ -301,29 +335,33 @@
 
                     if (!confirm(`"${targetName}" 추가하시겠습니까?`)) return;
 
-                    const costData = { ...this.costData, [targetName]: data[name] };
-                    const option = {
+                    const nextCostData = { ...this.costData, [targetName]: project };
+                    const nextProjectList = this.option.projectList.includes(targetName)
+                        ? [...this.option.projectList]
+                        : [...this.option.projectList, targetName];
+                    const nextOption = {
                         ...this.option,
-                        projectList: [...this.option.projectList, targetName],
+                        projectList: nextProjectList,
                         activeProject: this.option.activeProject || targetName
                     };
+
                     const previousCost = localStorage.getItem('cost');
-                    localStorage.setItem('cost', JSON.stringify(costData));
+                    localStorage.setItem('cost', JSON.stringify(nextCostData));
                     try {
-                        localStorage.setItem('option', JSON.stringify(option));
+                        localStorage.setItem('option', JSON.stringify(nextOption));
                     } catch (err) {
                         if (previousCost === null) localStorage.removeItem('cost');
                         else localStorage.setItem('cost', previousCost);
                         throw err;
                     }
-                    this.costData = costData;
-                    this.option = option;
+
+                    this.costData = nextCostData;
+                    this.option = nextOption;
                 } catch (err) {
                     console.error('프로젝트 가져오기 실패:', err);
-                    alert('프로젝트를 가져오지 못했습니다. JSON 파일과 저장 공간을 확인해주세요.');
+                    alert(`프로젝트를 가져오지 못했습니다: ${err?.message || err}`);
                 }
             },
-
             addProject(inputName) {
                 const rawData = readStoredObject('api_data');
                 const fuelArray = rawData?.data?.oil?.fuelPrices || [];

@@ -1,5 +1,6 @@
 <script>
-    if (new URLSearchParams(window.location.search).get('costEstimatePopup') === '1') {
+    const costEstimateParams = new URLSearchParams(window.location.search);
+    if (costEstimateParams.get('costEstimatePopup') === '1') {
         document.documentElement.classList.add('cost-estimate-popup');
     }
 </script>
@@ -17,13 +18,22 @@
 
     html.cost-estimate-popup #content {
         width: 100%;
+        max-width: none;
+        margin: 0;
         box-sizing: border-box;
         padding: 12px;
+    }
+
+    html.cost-estimate-popup #content-body,
+    html.cost-estimate-popup #right-area {
+        display: block;
+        width: 100%;
     }
 
     html.cost-estimate-popup #main {
         float: none;
         width: 100%;
+        max-width: none;
         margin: 0;
     }
 
@@ -37,12 +47,18 @@
         width: 100% !important;
     }
 
-    html.cost-estimate-popup .cost-estimate > br:first-child {
+    html.cost-estimate-popup .cost-estimate>br:first-child {
         display: none;
     }
 
     html.cost-estimate-popup .toolbar {
         margin-top: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    html.cost-estimate-popup .toolbar>button[aria-controls="costEstimateHelp"] {
+        margin-left: auto !important;
     }
 
     .cost-estimate-popup-nav {
@@ -50,11 +66,7 @@
     }
 
     html.cost-estimate-popup .cost-estimate-popup-nav {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 4px 0;
-        font-size: 0.85rem;
+        display: none !important;
     }
 
     .cost-estimate-popup-nav-right {
@@ -62,6 +74,10 @@
         align-items: center;
         gap: 12px;
         margin-left: auto;
+    }
+
+    html.cost-estimate-popup .cost-estimate-popup-nav-right {
+        display: none;
     }
 
     .cost-estimate {
@@ -199,6 +215,10 @@
         cursor: pointer;
     }
 
+    .toolbar>button {
+        font: inherit;
+    }
+
     .toolbar .open-popup-button:hover {
         background: transparent;
         color: inherit;
@@ -218,23 +238,19 @@
     /* 테이블 셀을 꽉 채우는 풀사이즈 인풋 스타일 */
     .table-input-cell {
         padding: 0 !important;
-        /* td 기본 여백 제거 */
     }
 
     .table-input {
         width: 100%;
         height: 100%;
         box-sizing: border-box;
-        /* 테두리나 패딩 때문에 삐져나가는 것 방지 */
         border: none;
         background: transparent;
         padding: 6px 8px;
         outline: none;
         font-size: inherit;
-        /* 부모 폰트 사이즈 상속 */
     }
 
-    /* 인풋창에 마우스 올렸거나 포커스 갔을 때 살짝 포인트 주기 (선택사항) */
     .table-input:focus {
         background-color: #f0f7ff;
     }
@@ -242,45 +258,111 @@
     @media print {
         @page {
             size: A4 portrait;
-            margin: 10mm;
+            margin: 10mm 5mm;
         }
 
         .cost-estimate {
-            position: static !important;
             width: 100% !important;
             margin: 0 !important;
         }
 
-        .toolbar,
-        .cost-estimate-popup-nav {
+        .toolbar {
             display: none !important;
         }
 
         #print-container {
-            position: static !important;
-            top: auto !important;
-            left: auto !important;
-            right: auto !important;
-            width: 100% !important;
-            max-width: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: visible !important;
+            top: 0 !important;
         }
 
         .my-table {
             width: 100% !important;
             table-layout: fixed;
-            font-size: 9pt;
+            font-size: 7.8pt;
+            line-height: 1.2;
+            margin: 0 !important;
+            transform: none !important;
+        }
+
+        .my-table thead {
+            display: table-header-group;
+        }
+
+        .my-table col:nth-child(1) {
+            width: 12px !important;
+        }
+
+        .my-table col:nth-child(2) {
+            width: 12px !important;
+        }
+
+        .my-table col:nth-child(3) {
+            width: 125px !important;
+        }
+
+        .my-table thead tr:first-child td:nth-child(2) {
+            width: 60px !important;
+        }
+
+        .my-table thead tr:first-child td:nth-child(3) {
+            width: 38px !important;
+        }
+
+        .my-table thead tr:first-child td:nth-child(4) {
+            width: 235px !important;
+        }
+
+        .my-table thead tr:first-child td:nth-child(5) {
+            width: 80px !important;
         }
 
         .my-table td {
-            padding: 1px 3px;
+            padding: 1px 2px;
             overflow-wrap: anywhere;
+        }
+
+        .my-table td.money {
+            padding-right: 5px;
+        }
+
+        .my-table .table-input {
+            height: auto;
+            padding: 0;
+            font: inherit;
+        }
+
+        .my-table .bid-exclusion-checkbox {
+            width: 10px;
+            height: 10px;
+        }
+
+        .my-table .bid-exclusion-checkbox::after {
+            left: 3px;
+            width: 3px;
+            height: 6px;
+        }
+
+        .my-table .item-name {
+            white-space: normal !important;
         }
     }
 </style>
 
+<div id="noticeBanner"
+    style="display: none; background: linear-gradient(135deg, #fffef7, #fffde7); border: 2px dashed #ef5350; border-radius: 8px; padding: 12px 20px; justify-content: space-between; align-items: flex-start; font-size: 14px; position: sticky; top: 10px; z-index: 9999; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: flex-start; gap: 8px; color: #333333;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef5350" stroke-width="3.5"
+            stroke-linecap="round" stroke-linejoin="round"
+            style="transform: rotate(-8deg); flex-shrink: 0; margin-top: 2px;">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span style="line-height: 1.45;">
+            반갑습니다. 끝.<br>
+        </span>
+    </div>
+    <span onclick="document.getElementById('noticeBanner').style.display='none'"
+        style="cursor: pointer; color: #888; font-size: 13px; text-decoration: underline; white-space: nowrap; margin-left: 12px;"
+        onmouseover="this.style.color='#ef5350'" onmouseout="this.style.color='#888'">닫기</span>
+</div>
 
 <div class="cost-estimate" x-data="costEstimate()" x-init="init()"
     :class="{ 'selecting-bid-exclusions': selectingBidExclusions }"
@@ -301,6 +383,7 @@
                 aria-current="page">원가계산서</a>
         </span>
     </nav>
+
     <div class="toolbar">
         <label for="costEstimateProject">원가계산서: </label>
         <select id="costEstimateProject" x-model="activeProject" @change="saveActiveProject()">
@@ -310,17 +393,26 @@
             </template>
         </select>
         <label class="toolbar-option">
-            <input type="checkbox" :checked="activeProject ? cost[activeProject].옵션.건설기계 === true : false"
-                :disabled="!activeProject" @change="setConstructionEquipment($event.target.checked)">
+            <input type="checkbox"
+                :checked="activeProject && cost[activeProject]?.옵션?.건설기계 === true"
+                :disabled="!activeProject"
+                @change="setConstructionEquipment($event.target.checked)">
             건설기계 경비로 산정
         </label>
         <button type="button" class="open-popup-button" @click="openPopup()">팝업으로 열기</button>
     </div>
 
-
-    <div class="tables-wrapper" id="print-container">
-
-        <table class="my-table">
+    <div class="tables-wrapper" id="print-container" x-data="{ s: null }" x-effect="s = summary(activeProject)">
+        <table class="my-table" x-show="s">
+            <colgroup class="print-width-columns">
+                <col>
+                <col>
+                <col>
+                <col>
+                <col>
+                <col>
+                <col>
+            </colgroup>
             <thead style="text-align: center;">
                 <tr>
                     <td colspan="3">비 목</td>
@@ -330,14 +422,16 @@
                     <td>비고</td>
                 </tr>
             </thead>
-            <tbody>
+            <tbody x-if="s">
                 <tr>
-                    <td :rowspan="24 + (showAdd ? getItemsByType('추가경비').length : 0) + (showIndirectMaterial ? getItemsByType('간접재료비').length : 0) + (showByproduct ? getItemsByType('작업설, 부산물').length : 0)"
+                    <td rowspan="24"
+                        :rowspan="24 + (showAdd ? getItemsByType('추가경비').length : 0) + (showIndirectMaterial ? getItemsByType('간접재료비').length : 0) + (showByproduct ? getItemsByType('작업설, 부산물').length : 0)"
                         style="width: 5px"></td>
-                    <td :rowspan="4 + (showIndirectMaterial ? getItemsByType('간접재료비').length : 0) + (showByproduct ? getItemsByType('작업설, 부산물').length : 0)"
+                    <td rowspan="4"
+                        :rowspan="4 + (showIndirectMaterial ? getItemsByType('간접재료비').length : 0) + (showByproduct ? getItemsByType('작업설, 부산물').length : 0)"
                         style="width: 20px;">재<br>료<br>비</td>
                     <td>직접재료비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).직접재료비)"></td>
+                    <td class="money" x-text="s.직접재료비 !== '0' ? s.직접재료비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -348,7 +442,7 @@
                     <td @click="showIndirectMaterial = !showIndirectMaterial" class="rateCell"
                         style="text-align: left !important;">간접재료비</td>
                     <td class="money"
-                        x-text="showIndirectMaterial ? '-' : (v => v !== '0' ? `${v}` : '-')(total(activeProject).간접재료비)">
+                        x-text="showIndirectMaterial ? '-' : (s.간접재료비 !== '0' ? s.간접재료비 : '-')">
                     </td>
                     <td></td>
                     <td></td>
@@ -369,7 +463,7 @@
                     <td @click="showByproduct = !showByproduct" class="rateCell" style="text-align: left !important;">
                         작업설,부산물</td>
                     <td class="money"
-                        x-text="showByproduct ? '-' : (v => v !== '0' ? `( ${v} )` : '-')(total(activeProject).작업설부산물)">
+                        x-text="showByproduct ? '-' : (s.작업설부산물 !== '0' ? `( ${s.작업설부산물} )` : '-')">
                     </td>
                     <td></td>
                     <td></td>
@@ -388,7 +482,7 @@
                 </template>
                 <tr>
                     <td>[ 소계 ]</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).재료비)"></td>
+                    <td class="money" x-text="s.재료비 !== '0' ? s.재료비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -399,7 +493,7 @@
                 <tr>
                     <td rowspan="3">노<br>무<br>비</td>
                     <td>직접노무비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).직접노무비)"></td>
+                    <td class="money" x-text="s.직접노무비 !== '0' ? s.직접노무비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -408,18 +502,18 @@
                 </tr>
                 <tr>
                     <td>간접노무비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).간접노무비)"> </td>
+                    <td class="money" x-text="s.간접노무비 !== '0' ? s.간접노무비 : '-'"></td>
                     <td @click="onRateClick('간접노무비')" class="rateCell">
                         <span x-text="요율.간접노무비 || 0"></span>
                     </td>
-                    <td> 직접노무비 × 율 </td>
+                    <td>직접노무비 × 율</td>
                     <td class="table-input-cell">
                         <input type="text" x-model="비고.간접노무비" class="table-input">
                     </td>
                 </tr>
                 <tr>
                     <td>[ 소계 ]</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).노무비)"></td>
+                    <td class="money" x-text="s.노무비 !== '0' ? s.노무비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -428,18 +522,18 @@
                 </tr>
 
                 <tr>
-                    <td :rowspan="17 + (showAdd ? getItemsByType('추가경비').length : 0)">경<br>비</td>
+                    <td rowspan="17" :rowspan="17 + (showAdd ? getItemsByType('추가경비').length : 0)">경<br>비</td>
                     <td>산출경비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).산출경비)"></td>
+                    <td class="money" x-text="s.산출경비 !== '0' ? s.산출경비 : '-'"></td>
+                    <td></td>
                     <td></td>
                     <td class="table-input-cell">
                         <input type="text" x-model="비고.산출경비" class="table-input">
                     </td>
                 </tr>
-
                 <tr>
                     <td>기계경비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).기계경비)"></td>
+                    <td class="money" x-text="s.기계경비 !== '0' ? s.기계경비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -456,7 +550,7 @@
                                 @change="setBidExclusion('산재보험료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).산재보험료)"></td>
+                    <td class="money" x-text="s.산재보험료 !== '0' ? s.산재보험료 : '-'"></td>
                     <td @click="onRateClick('산재보험료')" class="rateCell">
                         <span x-text="요율.산재보험료"></span>
                     </td>
@@ -475,7 +569,7 @@
                                 @change="setBidExclusion('고용보험료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).고용보험료)"></td>
+                    <td class="money" x-text="s.고용보험료 !== '0' ? s.고용보험료 : '-'"></td>
                     <td @click="onRateClick('고용보험료')" class="rateCell">
                         <span x-text="요율.고용보험료"></span>
                     </td>
@@ -494,7 +588,7 @@
                                 @change="setBidExclusion('건강보험료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).건강보험료)"></td>
+                    <td class="money" x-text="s.건강보험료 !== '0' ? s.건강보험료 : '-'"></td>
                     <td @click="onRateClick('건강보험료')" class="rateCell">
                         <span x-text="요율.건강보험료"></span>
                     </td>
@@ -506,14 +600,14 @@
                 <tr>
                     <td>
                         <span class="bid-exclusion-cell">
-                            <span class="bid-exclusion-cell-label">연급보험료</span>
+                            <span class="bid-exclusion-cell-label">연금보험료</span>
                             <input class="bid-exclusion-checkbox" type="checkbox"
                                 x-show="selectingBidExclusions || isBidExclusionSelected('연금보험료')"
                                 :checked="isBidExclusionSelected('연금보험료')"
                                 @change="setBidExclusion('연금보험료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).연금보험료)"></td>
+                    <td class="money" x-text="s.연금보험료 !== '0' ? s.연금보험료 : '-'"></td>
                     <td @click="onRateClick('연금보험료')" class="rateCell">
                         <span x-text="요율.연금보험료"></span>
                     </td>
@@ -532,7 +626,7 @@
                                 @change="setBidExclusion('노인장기요양보험료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).노인장기요양보험료)"></td>
+                    <td class="money" x-text="s.노인장기요양보험료 !== '0' ? s.노인장기요양보험료 : '-'"></td>
                     <td @click="onRateClick('노인장기요양보험료')" class="rateCell">
                         <span x-text="요율.노인장기요양보험료"></span>
                     </td>
@@ -551,7 +645,7 @@
                                 @change="setBidExclusion('퇴직공제부금비', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).퇴직공제부금비)"></td>
+                    <td class="money" x-text="s.퇴직공제부금비 !== '0' ? s.퇴직공제부금비 : '-'"></td>
                     <td @click="onRateClick('퇴직공제부금비')" class="rateCell">
                         <span x-text="요율.퇴직공제부금비"></span>
                     </td>
@@ -570,27 +664,24 @@
                                 @change="setBidExclusion('산업안전보건관리비', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).산업안전보건관리비)"></td>
+                    <td class="money" x-text="s.산업안전보건관리비 !== '0' ? s.산업안전보건관리비 : '-'"></td>
                     <td @click="onRateClick('산업안전보건관리비')" class="rateCell">
                         <span x-text="요율.산업안전보건관리비"></span>
                     </td>
-                    <td x-text="isCapped
+                    <td x-text="s.isCapped
                         ? '(재료비 + 직접노무비) × 율 + 기초액'
-                        : (isCapped2
-                        ? '(재료비+직접노무비+도급자관급)×요율 + 기초액'
-                        : '[(재료비+직접노무비)×요율+기초액]×1.2')"></td>
+                        : (s.isCapped2
+                            ? '(재료비+직접노무비+도급자관급)×요율 + 기초액'
+                            : '[(재료비+직접노무비)×요율+기초액]×1.2')"></td>
                     <td @click="onRateClick('기초액')" class="rateCell" style="text-align: left !important;">
-                        <span x-text="`기초액:　${Number(요율.기초액 || 0).toLocaleString()} (천원)`"></span>
+                        <span x-text="`기초액: ${Number(요율.기초액 || 0).toLocaleString()} (천원)`"></span>
                     </td>
                 </tr>
                 <tr>
-                    <td>　</td>
+                    <td> </td>
                     <td></td>
                     <td></td>
-                    <td
-                        x-text="isCapped ? ''
-                        : '( ' + (total(activeProject).산업안전보건관리비1 || 0).toLocaleString() + '　or　' + (total(activeProject).산업안전보건관리비2 || 0).toLocaleString() + '　작은값 )'">
-                    </td>
+                    <td x-text="s.isCapped ? '' : `( ${s.산업안전보건관리비1} or ${s.산업안전보건관리비2} 작은값 )`"></td>
                     <td class="table-input-cell">
                         <input type="text" x-model="비고.산업안전보건관리비" class="table-input">
                     </td>
@@ -605,7 +696,7 @@
                                 @change="setBidExclusion('환경보전비', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).환경보전비)"></td>
+                    <td class="money" x-text="s.환경보전비 !== '0' ? s.환경보전비 : '-'"></td>
                     <td @click="onRateClick('환경보전비')" class="rateCell">
                         <span x-text="요율.환경보전비"></span>
                     </td>
@@ -624,7 +715,7 @@
                                 @change="setBidExclusion('기타경비', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).기타경비)"></td>
+                    <td class="money" x-text="s.기타경비 !== '0' ? s.기타경비 : '-'"></td>
                     <td @click="onRateClick('기타경비')" class="rateCell">
                         <span x-text="요율.기타경비"></span>
                     </td>
@@ -643,8 +734,7 @@
                                 @change="setBidExclusion('건설하도급대금발급수수료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).건설하도급대금발급수수료)">
-                    </td>
+                    <td class="money" x-text="s.건설하도급대금발급수수료 !== '0' ? s.건설하도급대금발급수수료 : '-'"></td>
                     <td @click="onRateClick('건설하도급대금발급수수료')" class="rateCell">
                         <span x-text="요율.건설하도급대금발급수수료"></span>
                     </td>
@@ -663,8 +753,7 @@
                                 @change="setBidExclusion('건설기계대여금발급액', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).건설기계대여금발급액)">
-                    </td>
+                    <td class="money" x-text="s.건설기계대여금발급액 !== '0' ? s.건설기계대여금발급액 : '-'"></td>
                     <td @click="onRateClick('건설기계대여금발급액')" class="rateCell">
                         <span x-text="요율.건설기계대여금발급액"></span>
                     </td>
@@ -683,7 +772,7 @@
                                 @change="setBidExclusion('공사이행보증수수료', $event.target.checked)">
                         </span>
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).공사이행보증수수료)"></td>
+                    <td class="money" x-text="s.공사이행보증수수료 !== '0' ? s.공사이행보증수수료 : '-'"></td>
                     <td @click="onRateClick('공사이행보증수수료')" class="rateCell">
                         <span x-text="요율.공사이행보증수수료"></span>
                     </td>
@@ -703,7 +792,8 @@
                         </span>
                     </td>
                     <td class="money"
-                        x-text="showAdd ? '-' : (v => v !== '0' ? `${v}` : '-')(total(activeProject).추가경비)"></td>
+                        x-text="showAdd ? '-' : (s.추가경비 !== '0' ? s.추가경비 : '-')">
+                    </td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -721,7 +811,7 @@
                 </template>
                 <tr>
                     <td>소계</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).경비)"></td>
+                    <td class="money" x-text="s.경비 !== '0' ? s.경비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -729,15 +819,15 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3">　</td>
-                    <td></td>
+                    <td colspan="3"> </td>
+                    <td>&nbsp;</td>
                     <td></td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
                     <td colspan="3">순 공사원가</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).순공사원가)"></td>
+                    <td class="money" x-text="s.순공사원가 !== '0' ? s.순공사원가 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -747,7 +837,7 @@
                 <tr>
                     <td rowspan="2"></td>
                     <td colspan="2">직접 공사비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).직접공사비)"></td>
+                    <td class="money" x-text="s.직접공사비 !== '0' ? s.직접공사비 : '-'"></td>
                     <td></td>
                     <td>재료비+직접노무비 + (산출경비+기계경비+추가경비항목)</td>
                     <td class="table-input-cell">
@@ -756,7 +846,7 @@
                 </tr>
                 <tr>
                     <td colspan="2">간접 공사비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).간접공사비)"></td>
+                    <td class="money" x-text="s.간접공사비 !== '0' ? s.간접공사비 : '-'"></td>
                     <td></td>
                     <td>간접노무비 + (제비율항목)</td>
                     <td class="table-input-cell">
@@ -766,7 +856,7 @@
 
                 <tr>
                     <td colspan="3">일반관리비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).일반관리비)"></td>
+                    <td class="money" x-text="s.일반관리비 !== '0' ? s.일반관리비 : '-'"></td>
                     <td @click="onRateClick('일반관리비')" class="rateCell">
                         <span x-text="요율.일반관리비"></span>
                     </td>
@@ -777,7 +867,7 @@
                 </tr>
                 <tr>
                     <td colspan="3">이 윤</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).이윤)"></td>
+                    <td class="money" x-text="s.이윤 !== '0' ? s.이윤 : '-'"></td>
                     <td @click="onRateClick('이윤')" class="rateCell">
                         <span x-text="요율.이윤"></span>
                     </td>
@@ -790,7 +880,7 @@
                     <td colspan="3" @click="showVatExcluded = !showVatExcluded" class="rateCell"
                         style="text-align: left !important;">부가세 미포함</td>
                     <td class="money"
-                        x-text="showVatExcluded ? '-' : (v => v !== '0' ? `${v}` : '-')(total(activeProject).부가세미포함)">
+                        x-text="showVatExcluded ? '-' : (s.부가세미포함 !== '0' ? s.부가세미포함 : '-')">
                     </td>
                     <td></td>
                     <td></td>
@@ -808,15 +898,15 @@
                     </tr>
                 </template>
                 <tr>
-                    <td colspan="3">　</td>
+                    <td colspan="3">&nbsp;</td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
-                    <td colspan="3">**공급가액</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).공급가액)"></td>
+                    <td colspan="3">공급가액</td>
+                    <td class="money" x-text="s.공급가액 !== '0' ? s.공급가액 : '-'"></td>
                     <td></td>
                     <td>순공사원가 + 일반관리비 + 이윤 + 부가세미포함</td>
                     <td></td>
@@ -826,7 +916,7 @@
                         style="text-align: left !important;">
                         낙찰률 제외금액
                     </td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).낙찰률제외금액)"></td>
+                    <td class="money" x-text="s.낙찰률제외금액 !== '0' ? s.낙찰률제외금액 : '-'"></td>
                     <td></td>
                     <td>금액고정</td>
                     <td class="table-input-cell">
@@ -834,15 +924,15 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3">　</td>
+                    <td colspan="3">&nbsp;</td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
-                    <td colspan="3">낙찰률적용 공금가액</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).낙찰률적용공급가액)"></td>
+                    <td colspan="3">낙찰률적용 공급가액</td>
+                    <td class="money" x-text="s.낙찰률적용공급가액 !== '0' ? s.낙찰률적용공급가액 : '-'"></td>
                     <td @click="onRateClick('낙찰률')" class="rateCell">
                         <span x-text="요율.낙찰률"></span>
                     </td>
@@ -853,7 +943,7 @@
                 </tr>
                 <tr>
                     <td colspan="3">부가가치세</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).부가가치세)"></td>
+                    <td class="money" x-text="s.부가가치세 !== '0' ? s.부가가치세 : '-'"></td>
                     <td @click="onRateClick('부가가치세')" class="rateCell">
                         <span x-text="요율.부가가치세"></span>
                     </td>
@@ -866,7 +956,7 @@
                     <td colspan="3" @click="showVatIncluded = !showVatIncluded" class="rateCell"
                         style="text-align: left !important;">부가세포함 항목</td>
                     <td class="money"
-                        x-text="showVatIncluded ? '-' : (v => v !== '0' ? `${v}` : '-')(total(activeProject).부가세포함항목)">
+                        x-text="showVatIncluded ? '-' : (s.부가세포함항목 !== '0' ? s.부가세포함항목 : '-')">
                     </td>
                     <td></td>
                     <td></td>
@@ -884,7 +974,7 @@
                     </tr>
                 </template>
                 <tr>
-                    <td colspan="3">　</td>
+                    <td colspan="3">&nbsp;</td>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -892,7 +982,7 @@
                 </tr>
                 <tr>
                     <td colspan="3">총 공사비</td>
-                    <td class="money" x-text="(v => v !== '0' ? `${v}` : '-')(total(activeProject).총공사비)"></td>
+                    <td class="money" x-text="s.총공사비 !== '0' ? s.총공사비 : '-'"></td>
                     <td></td>
                     <td></td>
                     <td class="table-input-cell">
@@ -901,19 +991,20 @@
                 </tr>
             </tbody>
         </table>
-
     </div>
-
 </div>
 
 <script>
     function costEstimate() {
+        const inheritedCostTypes = new Set([
+            '간접재료비', '작업설, 부산물', '추가경비',
+            '부가세미포함', '부가세 미포함', '부가세포함', '부가세 포함',
+            '도급자관급', '관급자관급', '건설기계', '기계경비'
+        ]);
+
         return {
             projectList: [],
             activeProject: '',
-            statusMessage: '',
-            isCapped: false,
-            isCapped2: false,
             showAdd: false,
             showIndirectMaterial: false,
             showByproduct: false,
@@ -923,6 +1014,10 @@
             cost: JSON.parse(localStorage.getItem('cost') || '{}'),
             요율: {},
             비고: {},
+            storageListener: null,
+            syncChannel: null,
+            lastSyncedCost: null,
+            lastSavedCost: null,
 
             init() {
                 this.projectList = Object.keys(this.cost);
@@ -930,24 +1025,90 @@
                 this.activeProject = this.projectList.includes(savedProject)
                     ? savedProject
                     : (this.projectList[0] || '');
-                this.statusMessage = this.activeProject ? '' : '선택할 프로젝트가 없습니다.';
                 this.loadRates();
+                this.lastSavedCost = JSON.stringify(this.cost);
+
                 this.$watch('cost', (value) => {
-                    localStorage.setItem('cost', JSON.stringify(value));
+                    const serializedCost = JSON.stringify(value);
+                    if (serializedCost === this.lastSavedCost) return;
+                    if (localStorage.getItem('cost') !== serializedCost) {
+                        localStorage.setItem('cost', serializedCost);
+                    }
+                    this.lastSavedCost = serializedCost;
                 }, { deep: true });
+
+                this.storageListener = (event) => this.syncCostFromStorage(event);
+                window.addEventListener('storage', this.storageListener);
+
+                if (typeof BroadcastChannel !== 'undefined') {
+                    this.syncChannel = new BroadcastChannel('cost-live-sync');
+                    this.syncChannel.onmessage = (event) => {
+                        if (event.data?.type === 'cost-updated') {
+                            this.syncCostData(event.data.value);
+                        }
+                    };
+                }
+            },
+
+            destroy() {
+                if (this.storageListener) {
+                    window.removeEventListener('storage', this.storageListener);
+                }
+                if (this.syncChannel) {
+                    this.syncChannel.close();
+                }
+            },
+
+            syncCostFromStorage(event) {
+                if (event.key !== 'cost' || event.newValue === null) return;
+                this.syncCostData(event.newValue);
+            },
+
+            syncCostData(serializedCost) {
+                if (typeof serializedCost !== 'string') {
+                    console.error('COST 동기화 데이터가 문자열이 아닙니다.');
+                    return;
+                }
+
+                let updatedCost;
+                try {
+                    updatedCost = JSON.parse(serializedCost);
+                } catch (error) {
+                    console.error('COST 동기화 데이터 파싱 실패:', error);
+                    return;
+                }
+
+                if (!updatedCost || typeof updatedCost !== 'object' || Array.isArray(updatedCost)) {
+                    console.error('COST 동기화 데이터가 객체가 아닙니다.');
+                    return;
+                }
+
+                const updatedProjects = Object.keys(updatedCost);
+                if (updatedProjects.length === 0) {
+                    console.error('COST 동기화 데이터에 프로젝트가 없습니다.');
+                    return;
+                }
+                if (serializedCost === this.lastSyncedCost) return;
+
+                this.lastSyncedCost = serializedCost;
+                this.cost = updatedCost;
+                this.projectList = updatedProjects;
+                if (!this.projectList.includes(this.activeProject)) {
+                    this.activeProject = this.projectList[0];
+                }
+                this.loadRates();
+                this.lastSavedCost = JSON.stringify(this.cost);
             },
 
             loadRates() {
                 const project = this.cost[this.activeProject];
                 if (project) {
                     project.옵션 = project.옵션 || {};
-
                     project.옵션.요율 = project.옵션.요율 || {};
-                    this.요율 = project.옵션.요율;
-
                     project.옵션.낙찰률제외항목 = project.옵션.낙찰률제외항목 || {};
-
                     project.옵션.비고 = project.옵션.비고 || {};
+
+                    this.요율 = project.옵션.요율;
                     this.비고 = project.옵션.비고;
                 } else {
                     this.요율 = {};
@@ -958,11 +1119,10 @@
             onRateClick(field) {
                 const project = this.cost[this.activeProject];
                 if (!project) return;
-                project.원가계산서 = project.원가계산서 || {};
                 project.옵션 = project.옵션 || {};
                 project.옵션.요율 = project.옵션.요율 || {};
-                const val = prompt(`${field}`, project.옵션.요율[field] || '');
 
+                const val = prompt(`${field}`, project.옵션.요율[field] ?? '');
                 if (val !== null) {
                     project.옵션.요율[field] = val;
                 }
@@ -970,6 +1130,9 @@
 
             saveActiveProject() {
                 localStorage.setItem('activeProject', this.activeProject || '');
+                const option = JSON.parse(localStorage.getItem('option') || '{}');
+                option.activeProject = this.activeProject || '';
+                localStorage.setItem('option', JSON.stringify(option));
                 this.loadRates();
                 this.selectingBidExclusions = false;
             },
@@ -1009,41 +1172,49 @@
                 return Number(String(v || 0).replace(/,/g, '')) || 0;
             },
 
-
-            extractCostItems(data) {
-                let items = [];
-                if (!data) return items;
+            extractCalculationItems(data, quantityMultiplier = 1, inheritedType = '') {
+                if (!data) return [];
                 if (Array.isArray(data)) {
-                    for (const item of data) {
-                        items.push(...this.extractCostItems(item));
-                    }
-                } else if (typeof data === 'object') {
-                    if (data.type) {
-                        items.push(data);
-                    } else if (Array.isArray(data.children) && data.children.length > 0) {
-                        items.push(...this.extractCostItems(data.children));
-                    } else {
-                        items.push(data);
-                    }
+                    return data.flatMap(item =>
+                        this.extractCalculationItems(item, quantityMultiplier, inheritedType)
+                    );
                 }
-                return items;
+                if (typeof data !== 'object') return [];
+
+                const children = Array.isArray(data.children) ? data.children : [];
+                if (children.length > 0) {
+                    const multiplier = quantityMultiplier * (
+                        data.type ? this.toNum(data.수량) : 1
+                    );
+                    const childType = inheritedCostTypes.has(data.type) ? data.type : inheritedType;
+                    return this.extractCalculationItems(children, multiplier, childType);
+                }
+
+                const item = quantityMultiplier !== 1 || inheritedType
+                    ? { ...data }
+                    : data;
+                if (inheritedType) item.type = inheritedType;
+                if (quantityMultiplier !== 1) {
+                    ['재료비', '노무비', '경비', '합계'].forEach(key => {
+                        item[key] = this.toNum(data[key]) * quantityMultiplier;
+                    });
+                }
+                return [item];
             },
 
-            // type 이름을 여러 개 받아서 해당하는 항목들만 싹 필터링해 주는 함수
             getItemsByType(targetType) {
-                // 토글 같은 조건이 있다면 여기서 체크 (예: showAdd 등, 필요 없으면 지워도 됨)
                 const project = this.cost[this.activeProject];
                 if (!project) return [];
 
                 const normalizedTargetType = String(targetType || '').replace(/\s/g, '');
-                return this.extractCostItems(project.공종별내역서)
+                return this.extractCalculationItems(project.공종별내역서)
                     .filter(item => String(item?.type || '').replace(/\s/g, '') === normalizedTargetType);
             },
 
             applyMode(val, project) {
-                if (val === null || val === undefined || isNaN(val)) return 0;
+                if (val === null || val === undefined || Number.isNaN(Number(val))) return 0;
                 const safe = Number(Number(val).toFixed(10));
-                const mode = project.옵션?.계산방식 || 'trunc';
+                const mode = project?.옵션?.계산방식 || 'trunc';
                 switch (mode) {
                     case 'trunc': return Math.trunc(safe);
                     case 'round': return Math.round(safe);
@@ -1057,35 +1228,23 @@
                 return res.toLocaleString('ko-KR');
             },
 
-
-            total(projectName) {
+            summary(projectName) {
                 const project = this.cost[projectName];
-                const AllItems = this.extractCostItems(project.공종별내역서);
+                if (!project) return null;
+
+                const AllItems = this.extractCalculationItems(project.공종별내역서);
                 const excludeTypes = [
                     '간접재료비', '작업설, 부산물', '추가경비',
                     '부가세미포함', '부가세 미포함', '부가세포함', '부가세 포함',
                     '도급자관급', '관급자관급'
                 ];
 
-                // 옵션에 따라 건설기계를 일반 항목에서 제외 목록에 추가
                 const isExcludeConstruct = project.옵션?.건설기계 === true;
                 if (isExcludeConstruct) {
                     excludeTypes.push('건설기계');
                 }
 
-                // 🛠️ [핵심] 프로젝트 계산 방식(trunc/round/ceil)에 맞춰 중간 소수점을 원 단위로 깔끔하게 끊어주는 내부 함수
-                const applyMode = (val) => {
-                    const mode = project.옵션?.계산방식 || 'trunc';
-                    const safe = Number(Number(val).toFixed(10));
-                    switch (mode) {
-                        case 'trunc': return Math.trunc(safe);
-                        case 'round': return Math.round(safe);
-                        case 'ceil': return Math.ceil(safe);
-                        default: return Math.trunc(safe);
-                    }
-                };
-
-                // 1. 옵션에 따라 건설기계가 빠지거나 포함된 일반 항목들
+                const rates = project.옵션?.요율 || {};
                 const items = AllItems.filter(c => !excludeTypes.includes(c?.type));
 
                 const a1 = items.reduce((sum, c) => sum + this.toNum(c.재료비), 0);
@@ -1094,8 +1253,8 @@
                 const a4 = a1 + a2 - a3;
 
                 const b1 = items.reduce((sum, c) => sum + this.toNum(c.노무비), 0);
-                const indirectLaborRate = Number(this.요율.간접노무비 || 0);
-                const b2 = applyMode(b1 * indirectLaborRate / 100);
+                const indirectLaborRate = Number(rates.간접노무비 || 0);
+                const b2 = this.applyMode(b1 * indirectLaborRate / 100, project);
                 const b3 = b1 + b2;
 
                 const c1 = items.reduce((sum, c) => sum + this.toNum(c.경비), 0);
@@ -1104,36 +1263,39 @@
                     : 0;
                 const c15 = AllItems.filter(c => c?.type === '추가경비').reduce((sum, c) => sum + this.toNum(c.합계), 0);
 
-                const d2 = a4 + b1 + (c1 + c2 + c15);  // 직접공사비
+                const d2 = a4 + b1 + (c1 + c2 + c15);
 
-                // 🛠️ 각각의 경비/보험료 항목 계산 때마다 applyMode를 태워서 소수점 오차를 원 단위로 딱 잡아줌!
-                const c3 = applyMode(b3 * this.요율.산재보험료 / 100);
-                const c4 = applyMode(b3 * this.요율.고용보험료 / 100);
-                const c5 = applyMode(b1 * this.요율.건강보험료 / 100);
-                const c6 = applyMode(b1 * this.요율.연금보험료 / 100);
-                const c7 = applyMode(c5 * this.요율.노인장기요양보험료 / 100);
-                const c8 = applyMode(c1 * this.요율.퇴직공제부금비 / 100);
+                const c3 = this.applyMode(b3 * (rates.산재보험료 || 0) / 100, project);
+                const c4 = this.applyMode(b3 * (rates.고용보험료 || 0) / 100, project);
+                const c5 = this.applyMode(b1 * (rates.건강보험료 || 0) / 100, project);
+                const c6 = this.applyMode(b1 * (rates.연금보험료 || 0) / 100, project);
+                const c7 = this.applyMode(c5 * (rates.노인장기요양보험료 || 0) / 100, project);
+                const c8 = this.applyMode(c1 * (rates.퇴직공제부금비 || 0) / 100, project);
                 const c9 = AllItems.filter(c => c?.type === '도급자관급').reduce((sum, c) => sum + this.toNum(c.합계), 0);
+
                 let c9_1 = 0;
                 let c9_2 = 0;
-                let c9_3 = 0;  // 산업안전보건관리비 최종값
+                let c9_3 = 0;
+                let isCapped = false;
+                let isCapped2 = false;
 
                 if (c9 === 0) {
-                    c9_3 = applyMode((a4 + b1) * this.요율.산업안전보건관리비 / 100 + (this.요율.기초액 * 1000));
-                    this.isCapped = true;
+                    c9_3 = this.applyMode((a4 + b1) * (rates.산업안전보건관리비 || 0) / 100 + ((rates.기초액 || 0) * 1000), project);
+                    isCapped = true;
                 } else {
-                    c9_1 = applyMode((a4 + b1 + c9) * this.요율.산업안전보건관리비 / 100 + (this.요율.기초액 * 1000));
-                    c9_2 = applyMode(((a4 + b1) * this.요율.산업안전보건관리비 / 100 + (this.요율.기초액 * 1000)) * 1.2);
+                    c9_1 = this.applyMode((a4 + b1 + c9) * (rates.산업안전보건관리비 || 0) / 100 + ((rates.기초액 || 0) * 1000), project);
+                    c9_2 = this.applyMode(((a4 + b1) * (rates.산업안전보건관리비 || 0) / 100 + ((rates.기초액 || 0) * 1000)) * 1.2, project);
                     c9_3 = Math.min(c9_1, c9_2);
-                    this.isCapped = false;
-                    this.isCapped2 = (c9_1 < c9_2);
+                    isCapped = false;
+                    isCapped2 = c9_1 < c9_2;
                 }
 
-                const c10 = applyMode(d2 * this.요율.환경보전비 / 100);
-                const c11 = applyMode((a4 + b3) * this.요율.기타경비 / 100);
-                const c12 = applyMode(d2 * this.요율.건설하도급대금발급수수료 / 100);
-                const c13 = applyMode(d2 * this.요율.건설기계대여금발급액 / 100);
-                const c14 = applyMode(b1 * this.요율.공사이행보증수수료 / 100);
+                const c10 = this.applyMode(d2 * (rates.환경보전비 || 0) / 100, project);
+                const c11 = this.applyMode((a4 + b3) * (rates.기타경비 || 0) / 100, project);
+                const c12 = this.applyMode(d2 * (rates.건설하도급대금발급수수료 || 0) / 100, project);
+                const c13 = this.applyMode(d2 * (rates.건설기계대여금발급액 || 0) / 100, project);
+                const c14 = this.applyMode(b1 * (rates.공사이행보증수수료 || 0) / 100, project);
+
                 const bidExclusionAmounts = {
                     산재보험료: c3,
                     고용보험료: c4,
@@ -1149,35 +1311,38 @@
                     공사이행보증수수료: c14,
                     추가경비: c15
                 };
+
                 const selectedBidExclusions = project.옵션?.낙찰률제외항목 || {};
-                const e2 = applyMode(Object.entries(bidExclusionAmounts).reduce(
-                    (sum, [key, amount]) => sum + (selectedBidExclusions[key] === true ? amount : 0),
-                    0
-                ));
+                const e2 = this.applyMode(
+                    Object.entries(bidExclusionAmounts).reduce(
+                        (sum, [key, amount]) => sum + (selectedBidExclusions[key] === true ? amount : 0),
+                        0
+                    ),
+                    project
+                );
 
-                //이제 개별 항목들이 이미 정수로 딱 떨어져 있기 때문에 더할 때 오차가 안 생김!
                 const c16 = c1 + c2 + c3 + c4 + c5 + c6 + c7 + c8 + c9_3 + c10 + c11 + c12 + c13 + c14 + c15;
+                const d1 = a4 + b1 + c16;
+                const d3 = b2 + (c3 + c4 + c5 + c6 + c7 + c8 + c9_3 + c10 + c11 + c12 + c13 + c14);
 
-                const d1 = a4 + b1 + c16;  // 순공사원가
-                const d3 = b2 + (c3 + c4 + c5 + c6 + c7 + c8 + c9_3 + c10 + c11 + c12 + c13 + c14);  // 간접공사비
-
-                const d4 = applyMode((a4 + b3 + c16) * (this.요율.일반관리비 / 100));
-                const d5 = applyMode((a4 + b3 + c16) * (this.요율.이윤 / 100));
+                const d4 = this.applyMode((a4 + b3 + c16) * ((rates.일반관리비 || 0) / 100), project);
+                const d5 = this.applyMode((a4 + b3 + c16) * ((rates.이윤 || 0) / 100), project);
                 const d6 = AllItems.filter(c => ['부가세미포함', '부가세 미포함'].includes(c?.type))
                     .reduce((sum, c) => sum + this.toNum(c.합계), 0);
 
                 const e1 = d1 + d4 + d5 + d6;
 
-                const bidRate = Number(this.요율.낙찰률 || 0);
+                const bidRate = Number(rates.낙찰률 || 0);
                 const f1 = (e1 - e2) * (bidRate / 100) + e2;
-                const f2 = f1 * (this.요율.부가가치세 / 100);
+                const f2 = f1 * ((rates.부가가치세 || 0) / 100);
                 const f3 = AllItems.filter(c => ['부가세포함', '부가세 포함'].includes(c?.type))
                     .reduce((sum, c) => sum + this.toNum(c.합계), 0);
 
                 const g1 = f1 + f2 + f3;
 
-
                 return {
+                    isCapped,
+                    isCapped2,
                     직접재료비: this.formatNum(a1, project),
                     간접재료비: this.formatNum(a2, project),
                     작업설부산물: this.formatNum(a3, project),
@@ -1221,13 +1386,9 @@
                     부가가치세: this.formatNum(f2, project),
                     부가세포함항목: this.formatNum(f3, project),
 
-                    총공사비: this.formatNum(g1, project),
-
-
+                    총공사비: this.formatNum(g1, project)
                 };
-            },
-
-
+            }
         };
     }
 </script>

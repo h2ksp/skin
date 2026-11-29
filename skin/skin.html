@@ -352,6 +352,20 @@
       text-decoration: none;
     }
 
+    #compact-category-nav {
+      display: none;
+    }
+
+    #compact-category-nav a {
+      color: #555 !important;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #compact-category-nav a:hover {
+      text-decoration: underline;
+    }
+
     .login-btn-area {
       position: absolute;
       top: 16px;
@@ -376,9 +390,16 @@
       display: block;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 1350px) {
       #content {
-        width: calc(100% - 24px);
+        width: 95%;
+        max-width: none;
+        margin: 50px auto;
+      }
+
+      #sidebar-left,
+      #sidebar {
+        display: none !important;
       }
 
       #content-body {
@@ -386,13 +407,13 @@
         row-gap: 8px;
       }
 
-      #sidebar-left {
-        padding-bottom: 0;
-      }
-
-      .icon-menu {
-        flex-direction: row;
-        justify-content: center;
+      #right-area,
+      #main,
+      #main2,
+      #main3 {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
       }
 
       #right-area {
@@ -401,20 +422,57 @@
       }
 
       #header {
-        width: auto;
-        margin: 8px 0 0;
-        padding: 8px 12px;
-        box-sizing: border-box;
+        display: none !important;
       }
 
-      #category-tabs {
-        justify-content: flex-start;
+      #compact-category-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         flex-wrap: wrap;
-        gap: 6px 12px;
+        gap: 8px;
+        margin: 0 0 12px;
       }
 
-      .cat-tab {
+      #compact-category-nav .cat-tab {
         margin: 0;
+      }
+
+      #main {
+        justify-self: center;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      #main2 {
+        float: none;
+        margin: 0 auto;
+      }
+
+      #main3,
+      .post,
+      .post-body {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .post {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .post-body {
+        width: 100%;
+      }
+
+      .post-body [style*="margin-left: -"],
+      .post-body [style*="margin-left:-"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
       }
 
       .login-btn-area {
@@ -425,10 +483,8 @@
         margin: -10px 8px 0 0;
       }
 
-      #sidebar,
-      #main {
-        width: auto;
-        margin: 0;
+      body.is-main .login-btn-area {
+        display: block !important;
       }
 
       body.is-main #content-body {
@@ -545,6 +601,14 @@
 
       <!-- 오른쪽 넓은 영역 -->
       <div id="right-area">
+
+        <!-- <nav id="compact-category-nav" aria-label="주요 메뉴">
+          <a class="cat-tab" href="?group=group1&amp;sub=sub1" data-target="group1">표준품셈</a>
+          <span aria-hidden="true">|</span>
+          <a class="cat-tab" href="?group=group2&amp;sub=sub1" data-target="group2">표준시장단가</a>
+          <span aria-hidden="true">|</span>
+          <a class="cat-tab" href="?group=group3&amp;sub=sub1" data-target="group3">공사비산출</a>
+        </nav> -->
 
         <!-- Blog Header -->
         <div id="header">
