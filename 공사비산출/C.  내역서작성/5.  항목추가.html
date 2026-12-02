@@ -883,7 +883,7 @@
                 if (!table || !container) return;
 
                 const extraHeight = table.getBoundingClientRect().height - table.offsetHeight;
-                container.style.paddingBottom = `${Math.max(0, extraHeight)}px`;
+                container.style.paddingBottom = `${Math.ceil(Math.max(0, extraHeight)) + 2}px`;
             },
 
             loadProjectsList() {
@@ -891,6 +891,7 @@
                     const projects = JSON.parse(localStorage.getItem("cost") || "{}");
                     this.projectKeys = Object.keys(projects);
                 } catch (e) {
+                    console.error('프로젝트 목록을 불러오지 못했습니다.', e);
                     this.projectKeys = [];
                 }
             },
@@ -914,7 +915,10 @@
                         subItemKey: ''
                     };
                     localStorage.setItem("option", JSON.stringify(optData));
-                } catch (e) { }
+                } catch (e) {
+                    console.error('프로젝트 선택을 저장하지 못했습니다.', e);
+                    return;
+                }
 
                 this.loadDataFromOption();
             },
@@ -930,7 +934,7 @@
                     if (!proj || !proj.공종별내역서) return;
 
                     let list = [];
-                    proj.공종별내역서.forEach((group, gIdx) => {
+                    Object.entries(proj.공종별내역서).forEach(([gIdx, group]) => {
                         if (Array.isArray(group)) {
                             group.forEach((cat, cIdx) => {
                                 if (cat) {
@@ -944,7 +948,9 @@
                         }
                     });
                     this.availableCategories = list;
-                } catch (e) { }
+                } catch (e) {
+                    console.error('공종그룹을 불러오지 못했습니다.', e);
+                }
             },
 
             onCategoryChange() {
@@ -953,12 +959,16 @@
                 this.parentItem = null;
                 try {
                     const optData = JSON.parse(localStorage.getItem("option") || "{}");
-                    if (optData.comboboxsave) {
-                        optData.comboboxsave.categoryKey = this.selectedCategoryKey;
-                        optData.comboboxsave.subItemKey = '';
-                        localStorage.setItem("option", JSON.stringify(optData));
-                    }
-                } catch (e) { }
+                    optData.comboboxsave = {
+                        projectKey: this.selectedProjectKey,
+                        categoryKey: this.selectedCategoryKey,
+                        subItemKey: ''
+                    };
+                    localStorage.setItem("option", JSON.stringify(optData));
+                } catch (e) {
+                    console.error('공종그룹 선택을 저장하지 못했습니다.', e);
+                    return;
+                }
 
                 this.loadDataFromOption();
             },
@@ -974,9 +984,11 @@
                     const savedProjectKey = savedSelection.projectKey;
                     const hasProject = projectKey =>
                         projectKey && Object.prototype.hasOwnProperty.call(projects, projectKey);
-                    const projectKey = hasProject(savedProjectKey)
-                        ? savedProjectKey
-                        : (hasProject(optionData.activeProject) ? optionData.activeProject : '');
+                    const projectKey = savedProjectKey === ''
+                        ? ''
+                        : (hasProject(savedProjectKey)
+                            ? savedProjectKey
+                            : (hasProject(optionData.activeProject) ? optionData.activeProject : ''));
                     const hasSavedCategory = savedProjectKey === projectKey && Boolean(projectKey);
                     const categoryKey = hasSavedCategory ? savedSelection.categoryKey : '';
                     const subItemKey = hasSavedCategory ? savedSelection.subItemKey : '';
@@ -1040,6 +1052,7 @@
                     this.parentItem = currentParent;
                     this.updateCurrentCycleItems();
                 } catch (e) {
+                    console.error('프로젝트 데이터를 불러오지 못했습니다.', e);
                     this.rows = [];
                     this.parentItem = null;
                     this._targetContainer = null;
@@ -1077,7 +1090,6 @@
                         const option = JSON.parse(localStorage.getItem('option') || '{}');
                         option.activeProject = projectKey;
                         localStorage.setItem('option', JSON.stringify(option));
-                        localStorage.setItem('activeProject', projectKey);
                     } catch (error) {
                         console.error('원가계산서 프로젝트를 저장하지 못했습니다.', error);
                         alert('원가계산서를 열기 전에 프로젝트를 저장하지 못했습니다.');
@@ -1454,7 +1466,7 @@
                     if (!proj) continue;
 
                     if (proj.공종별내역서) {
-                        for (let group of proj.공종별내역서) {
+                        for (let group of Object.values(proj.공종별내역서)) {
                             if (Array.isArray(group)) {
                                 for (let cat of group) {
                                     if (cat && cat.children) traverseNet(cat.children, sourceProjectKey);

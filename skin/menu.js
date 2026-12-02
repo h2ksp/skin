@@ -3294,13 +3294,13 @@ const menuData = {
     }
   },
 
-  // 공사비산출하기
+  // 공사비산출
   group3: {
     title: "공사비 산출하기",
     hasSubTabs: true,
     subTabs: {
 
-      // 공사비산출 메뉴
+      // 내역서 작성
       sub1: {
         name: "내역서 작성",
         categories: [
@@ -3368,7 +3368,7 @@ const menuData = {
                     { text: "3. 원가계산서", url: "https://study-with-words.blogspot.com/2026/10/blog-post_749.html?group=group3&sub=sub4" },
                     { text: "4. 공종별 내역서", url: "https://study-with-words.blogspot.com/2026/10/login-page-position-relative-overflow.html?group=group3&sub=sub4" },
                     { text: "5. 항목추가 *", url: "https://study-with-words.blogspot.com/2026/11/blog-post_12.html?group=group3&sub=sub1" },
-                    
+
                   ]
               },
 
@@ -3397,8 +3397,52 @@ const menuData = {
         ]
       },
 
+      // 공사비
+      sub2: {
+        name: "공사비",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
 
-      // 기계경비 메뉴
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+          {
+            catTitle: "-",
+            sections: [
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+
+
+
+        ]
+      },
+
+      // 기계경비
       sub3: {
         name: "기계경비",
         categories: [
@@ -3712,7 +3756,7 @@ const menuData = {
       },
 
 
-      // XML파일 메뉴
+      // XML파일
       sub5: {
         name: "XML파일",
         categories: [
@@ -3803,9 +3847,109 @@ const menuData = {
         ]
       },
 
-      // 샘플
-      sub6: {
-        name: "샘플",
+    }
+  },
+
+  // 자재 카테고리
+  group4: {
+    title: "자재 카테고리",
+    hasSubTabs: true,
+    subTabs: {
+
+      // 공통
+      sub1: {
+        name: "공통",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+
+
+        ]
+      },
+
+      // 토목
+      sub2: {
+        name: "토목",
+        categories: [
+
+          {
+            catTitle: "-",
+            sections: [
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+        ]
+      },
+
+      // 건축
+      sub3: {
+        name: "건축",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+
+        ]
+      },
+
+      // 설비
+      sub4: {
+        name: "설비",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+
+
+
+        ]
+      },
+
+      // 전기, 통신
+      sub5: {
+        name: "전기, 통신",
         categories: [
           {
             catTitle: "-",
@@ -3815,10 +3959,60 @@ const menuData = {
                 secTitle: "-",
                 items:
                   [
-                    { text: "test", url: "https://study-with-words.blogspot.com/2026/10/blog-post_16.html?group=group3&sub=sub6", isNewWindow: true },
-                    { text: "test2", url: "https://study-with-words.blogspot.com/2026/09/blog-post_22.html?group=group3&sub=sub6", isNewWindow: true },
-                    { text: "test3", url: "https://study-with-words.blogspot.com/2026/10/blog-post_778.html?group=group3&sub=sub6", isNewWindow: true },
-                    { text: "test4", url: "https://study-with-words.blogspot.com/2026/10/blog-post_566.html?group=group3&sub=sub6", isNewWindow: true },
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "-", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
+
+
+          {
+            catTitle: "4. 공사내역서",
+            sections: [
+              {
+                secTitle: "단일공사내역서",
+                items:
+                  [
+                    { text: "단일공사정보", url: "#4-1" },
+                    { text: "내역서", url: "#4-1" },
+                    { text: "일위대가", url: "#4-1" },
+                    { text: "중기단가산출", url: "#4-1" },
+                    { text: "기계경비", url: "#4-1" },
+                    { text: "자재", url: "#4-1" },
+                    { text: "노무", url: "#4-1" },
+                    { text: "경비항목", url: "#4-1" },
+                    { text: "실적단가", url: "#4-1" },
+                    { text: "제경비", url: "#4-1" },
+                    { text: "공공주택단위공사정보", url: "#4-1" },
+                  ]
+              },
+            ]
+          },
+
+        ]
+      },
+
+      // 소방
+      sub6: {
+        name: "소방",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
+
+              {
+                secTitle: "-",
+                items:
+                  [
+                    { text: "test", url: "#" },
                   ]
               },
               {
@@ -3847,6 +4041,66 @@ const menuData = {
 
 
 
+
+        ]
+      },
+
+      // 기계
+      sub7: {
+        name: "기계",
+        categories: [
+          {
+            catTitle: "-",
+            sections: [
+
+              {
+                secTitle: "1. 공작기계",
+                items:
+                  [
+                    { text: "드릴링머신, 탭핑머신", url: "#" },
+                    { text: "레이저가공기", url: "#" },
+                    { text: "머시닝센터, 보링머신", url: "#" },
+                    { text: "목공기계", url: "#" },
+                    { text: "밀링머신", url: "#" },
+                    { text: "방전가공기", url: "#" },
+                    { text: "사출성형기", url: "#" },
+                    { text: "선반", url: "#" },
+                    { text: "연삭기", url: "#" },
+                    { text: "유압식전단기", url: "#" },
+                    { text: "톱기계", url: "#" },
+                    { text: "프레스", url: "#" },
+                    { text: "프레스방호(안전)장치", url: "#" },
+                    { text: "프레스자동송급장치", url: "#" },
+                    { text: "프레스주변기기", url: "#" },
+                  ]
+              },
+              {
+                secTitle: "2. 기계요소",
+                items:
+                  [
+                    { text: "PVC호스", url: "#4-1" },
+                    { text: "UC베어링", url: "#4-1" },
+                    { text: "고무호스", url: "#4-1" },
+                    { text: "고압호스", url: "#4-1" },
+                    { text: "노즐", url: "#4-1" },
+                    { text: "단열볼베어링, 복열볼베어링", url: "#4-1" },
+                    { text: "바퀴", url: "#4-1" },
+                    { text: "벨트", url: "#4-1" },
+                    { text: "스프링", url: "#4-1" },
+                    { text: "실린더리컬롤러베어링", url: "#4-1" },
+                    { text: "에어실린더, 유압잭", url: "#4-1" },
+                    { text: "오토릴", url: "#4-1" },
+                    { text: "유니버설조인트", url: "#4-1" },
+                    { text: "자동조심롤러베어링", url: "#4-1" },
+                    { text: "커플링", url: "#4-1" },
+                    { text: "테이퍼베어링", url: "#4-1" },
+                    { text: "트러스트베어링", url: "#4-1" },
+                    { text: "풀리", url: "#4-1" },
+                  ]
+              },
+
+            ]
+          },
 
         ]
       },

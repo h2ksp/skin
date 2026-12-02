@@ -493,24 +493,35 @@
     }
   </style>
 
-  <!-- API 노무비, 연료단가 -->
+
+  <!-- API 노무비, 연료단가, 환율 -->
   <script>
     (async () => {
       const CACHE_KEY = 'api_data';
+      const BASE_URL = 'https://script.google.com/macros/s/AKfycbz0A2XWL2fZjTxq50oKdwDwEDl1cDylHeeoMvDYZ1qdH60vlOoNrPm-XRZf4tzDmVFDLQ/exec';
       const targetDate = new Date(Date.now() - 32400000).toISOString().split('T')[0];
-      let cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
 
-      if (cache.savedDate !== targetDate || !cache.data?.labor || !cache.data?.oil) {
-        const [laborRes, oilRes] = await Promise.all([
-          fetch('https://script.google.com/macros/s/AKfycbz0A2XWL2fZjTxq50oKdwDwEDl1cDylHeeoMvDYZ1qdH60vlOoNrPm-XRZf4tzDmVFDLQ/exec?mode=lober').then(r => r.json()),
-          fetch('https://script.google.com/macros/s/AKfycbz0A2XWL2fZjTxq50oKdwDwEDl1cDylHeeoMvDYZ1qdH60vlOoNrPm-XRZf4tzDmVFDLQ/exec?mode=oil').then(r => r.json())
+      let cache = {};
+      try {
+        cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+      } catch (e) {
+        cache = {};
+      }
+
+      const hasAllData = cache.data?.labor && cache.data?.oil && cache.data?.exchange;
+      if (cache.savedDate !== targetDate || !hasAllData) {
+        const [laborRes, oilRes, exchangeRes] = await Promise.all([
+          fetch(`${BASE_URL}?mode=lober`).then(r => r.json()),
+          fetch(`${BASE_URL}?mode=oil`).then(r => r.json()),
+          fetch(`${BASE_URL}?mode=exchange`).then(r => r.json())
         ]);
 
         cache.savedDate = targetDate;
         cache.data = cache.data || {};
 
-        if (laborRes.status === "success") cache.data.labor = laborRes;
-        if (oilRes.status === "success") cache.data.oil = oilRes;
+        if (laborRes?.status === 'success') cache.data.labor = laborRes;
+        if (oilRes?.status === 'success') cache.data.oil = oilRes;
+        if (exchangeRes?.status === 'success') cache.data.exchange = exchangeRes;
 
         localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
       }

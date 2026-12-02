@@ -50,6 +50,8 @@
         font-weight: 400;
         text-align: left;
         white-space: nowrap;
+        transform: scaleY(1.1);
+        transform-origin: top;
     }
 
     .unit-price-list .amount-display-options {
@@ -149,11 +151,6 @@
         width: 100%;
     }
 
-    .unit-price-list .estimate-items-header.has-delete-column,
-    .unit-price-list .estimate-item-row.has-delete-column>div:first-child {
-        grid-template-columns: 24px 150px minmax(0, 1fr) minmax(0, 1fr) 50px 75px 130px 32px;
-    }
-
     .unit-price-list .estimate-items-header {
         border-bottom: 1px solid #000;
         text-align: center;
@@ -168,10 +165,6 @@
     }
 
     .unit-price-list .estimate-items-header>div:last-child {
-        border-right: 0;
-    }
-
-    .unit-price-list .estimate-items-header:not(.has-delete-column)>div:nth-child(7) {
         border-right: 0;
     }
 
@@ -200,10 +193,6 @@
         border-right: 0;
     }
 
-    .unit-price-list #print-container .estimate-item-row:not(.has-delete-column)>div:first-child>input.item-amount-display {
-        border-right: 0;
-    }
-
     .unit-price-list #print-container .estimate-item-row>div:first-child>input[type="text"] {
         width: 100% !important;
         margin: 0;
@@ -213,6 +202,10 @@
         border-radius: 0;
         background: transparent;
         font: inherit;
+    }
+
+    .unit-price-list #print-container .estimate-item-row>div:first-child>input.item-amount-display {
+        border-right: 0;
     }
 
     .unit-price-list #print-container .estimate-item-row>div:first-child>.estimate-type-cell {
@@ -242,20 +235,6 @@
         border-radius: 0;
         background: transparent;
         font: inherit;
-    }
-
-    .unit-price-list #print-container .estimate-item-row>div:first-child>.estimate-delete-cell {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 0;
-        padding: 2px 4px;
-        box-sizing: border-box;
-        font-size: 12px;
-    }
-
-    .unit-price-list #print-container .estimate-item-row>div:first-child>.estimate-delete-cell {
-        border-right: 0;
     }
 
     .unit-price-list .estimate-detail-grid {
@@ -317,10 +296,6 @@
         margin-top: 0;
     }
 
-    .unit-price-list .estimate-items-table .level1-amount-summary.has-delete-column {
-        grid-template-columns: 24px 150px minmax(0, 1fr) minmax(0, 1fr) 50px 75px 130px 32px;
-    }
-
     .unit-price-list .level1-amount-summary>* {
         box-sizing: border-box;
         padding: 2px 8px;
@@ -354,7 +329,7 @@
         font: inherit;
     }
 
-    .unit-price-list #print-container .level1-amount-summary:not(.has-delete-column) input.level1-amount-display {
+    .unit-price-list #print-container .level1-amount-summary input.level1-amount-display {
         border-right: 0;
     }
 
@@ -613,8 +588,8 @@
             </select>
             <div style="display: flex; gap: 8px; margin-left: auto;">
                 <button type="button" @click="editGroups()">그룹편집</button>
-                <button type="button" @click="showDeleteColumn = !showDeleteColumn"
-                    :aria-pressed="showDeleteColumn">삭제</button>
+                <button type="button" @click="deleteSelectedLevel2()"
+                    :disabled="!canDeleteSelectedLevel2()">삭제</button>
             </div>
 
         </div>
@@ -634,6 +609,8 @@
                 원가계산서 열기
             </a>
         </div>
+
+        <div x-show="!activeProject">프로젝트를 선택해주세요.</div>
 
         <div id="print-container" style="margin-left: 0; width: 100%;">
             <ul id="group-list" x-ref="groupList" style="margin-left: 0; padding-left: 0; list-style: none;">
@@ -679,8 +656,7 @@
                                     <div class="estimate-items-table-wrapper">
                                         <ul class="estimate-items-table" style="margin-left: 0;">
 
-                                            <div class="estimate-items-header"
-                                                :class="{ 'has-delete-column': showDeleteColumn }">
+                                            <div class="estimate-items-header">
                                                 <div></div>
                                                 <div>구분</div>
                                                 <div>품명</div>
@@ -688,12 +664,11 @@
                                                 <div>단위</div>
                                                 <div>수량</div>
                                                 <div x-text="amountDisplayField"></div>
-                                                <div x-show="showDeleteColumn"></div>
                                             </div>
 
                                             <template x-for="(lvl2, l2Index) in (lvl1.children || [])" :key="l2Index">
                                                 <div class="estimate-item-row"
-                                                    :class="{ 'is-selected': lvl2.selected, 'has-open-details': lvl2.showCost, 'has-delete-column': showDeleteColumn }">
+                                                    :class="{ 'is-selected': lvl2.selected, 'has-open-details': lvl2.showCost }">
                                                     <div style="display: flex; align-items: center; gap: 6px;">
                                                         <button type="button" class="estimate-select-cell"
                                                             aria-label="항목 선택" :aria-pressed="!!lvl2.selected"
@@ -737,11 +712,6 @@
                                                             :aria-label="amountDisplayField"
                                                             :title="amountDisplayField">
 
-                                                        <div class="estimate-delete-cell" x-show="showDeleteColumn">
-                                                            <a href="#"
-                                                                @click.prevent="confirm('삭제하시겠습니까?') && deleteLevel2(gIndex, l1Index, l2Index)"
-                                                                style="color: #dc2626; text-decoration: none; font-weight: 500;">x</a>
-                                                        </div>
                                                     </div>
 
 
@@ -842,8 +812,7 @@
                                                 </div>
                                             </template>
 
-                                            <div class="level1-amount-summary"
-                                                :class="{ 'has-delete-column': showDeleteColumn }">
+                                            <div class="level1-amount-summary">
                                                 <span class="level1-amount-summary-select-spacer"
                                                     aria-hidden="true"></span>
                                                 <span class="level1-amount-summary-spacer"></span>
@@ -854,8 +823,6 @@
                                                 <input type="text" class="level1-amount-display"
                                                     :value="getLevel1Amount(lvl1)" readonly
                                                     :aria-label="`${amountDisplayField} 합계`">
-                                                <span class="level1-amount-summary-spacer"
-                                                    x-show="showDeleteColumn"></span>
                                             </div>
 
                                         </ul>
@@ -876,39 +843,56 @@
 </div>
 
 <script>
+    const parseNum = (val) => Number(String(val ?? 0).replace(/,/g, '')) || 0;
+    const toComma = (val) => (Number(val) || 0).toLocaleString('ko-KR');
+
     function appData() {
         const option = JSON.parse(localStorage.getItem('option')) || {};
         const activeProject = option?.activeProject || '';
-        const store = JSON.parse(localStorage.getItem('cost')) || {}
+        const store = JSON.parse(localStorage.getItem('cost')) || {};
 
         return {
-            init() {
-                // 1. 뒤로 가기로 돌아올 때 실행될 이벤트 리스너 등록
-                window.addEventListener('pageshow', (event) => {
-                    if (event.persisted || (window.performance && window.performance.getEntriesByType("navigation")[0]?.type === "back_forward")) {
+            activeProject,
+            projectList: option?.projectList || [],
+            store,
+            groupList: (activeProject && store[activeProject]?.옵션?.그룹명) || [],
+            activeGroup: (activeProject && store[activeProject]?.옵션?.activeGroup !== undefined)
+                ? store[activeProject].옵션.activeGroup
+                : '',
+            amountDisplayField: '합계',
+            subGroupList: (activeProject && store[activeProject]?.공종별내역서) || {},
 
-                        // 2. 로컬스토리지에서 최신 cost 데이터를 다시 싹 긁어옴
+            applyProjectData(projectName, sourceStore = store) {
+                if (projectName && sourceStore[projectName]?.옵션?.그룹명) {
+                    this.groupList = sourceStore[projectName].옵션.그룹명;
+                    this.subGroupList = sourceStore[projectName].공종별내역서 || {};
+                } else {
+                    this.groupList = [];
+                    this.subGroupList = {};
+                }
+            },
+
+            init() {
+                window.addEventListener('pageshow', (event) => {
+                    const navType = window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+                    if (event.persisted || navType === 'back_forward') {
                         const freshStore = JSON.parse(localStorage.getItem('cost')) || {};
                         this.store = freshStore;
-
-                        // 3. 현재 활성화된 프로젝트 기준으로 화면에 쓰이는 목록들도 최신화!
                         if (this.activeProject && freshStore[this.activeProject]) {
                             this.groupList = freshStore[this.activeProject]?.옵션?.그룹명 || [];
                             this.subGroupList = freshStore[this.activeProject]?.공종별내역서 || {};
                         }
-
-                        console.log("새로고침 없이 최신 데이터 갱신 완료!");
+                        console.log('새로고침 없이 최신 데이터 갱신 완료!');
                     }
                 });
 
                 if (typeof ResizeObserver === 'undefined') return;
 
                 this.observedEstimateTables = new Set();
-                this.tableScaleObserver = new ResizeObserver(entries => {
+                this.tableScaleObserver = new ResizeObserver((entries) => {
                     entries.forEach(({ target }) => {
                         const wrapper = target.parentElement;
                         if (!wrapper?.classList.contains('estimate-items-table-wrapper')) return;
-
                         const extraHeight = target.getBoundingClientRect().height - target.offsetHeight;
                         wrapper.style.paddingBottom = `${Math.max(0, extraHeight)}px`;
                     });
@@ -922,7 +906,6 @@
                         this.tableScaleMutationObserver.observe(groupList, { childList: true, subtree: true });
                     }
                 });
-
             },
 
             observeEstimateTableScales() {
@@ -930,13 +913,13 @@
                 if (!groupList || !this.tableScaleObserver) return;
 
                 const tables = new Set(groupList.querySelectorAll('.estimate-items-table'));
-                this.observedEstimateTables.forEach(table => {
+                this.observedEstimateTables.forEach((table) => {
                     if (!tables.has(table)) {
                         this.tableScaleObserver.unobserve(table);
                         this.observedEstimateTables.delete(table);
                     }
                 });
-                tables.forEach(table => {
+                tables.forEach((table) => {
                     if (!this.observedEstimateTables.has(table)) {
                         this.tableScaleObserver.observe(table);
                         this.observedEstimateTables.add(table);
@@ -944,30 +927,14 @@
                 });
             },
 
-
-            activeProject: activeProject,
-            projectList: option?.projectList || [],
-            store: store,
-            showDeleteColumn: false,
-
-            // 현재 프로젝트의 그룹 목록 가져오기
-            groupList: (activeProject && store[activeProject]?.옵션?.그룹명) || [],
-            activeGroup: (activeProject && store[activeProject]?.옵션?.activeGroup !== undefined)
-                ? store[activeProject].옵션.activeGroup : '',
-            amountDisplayField: '합계',
-
-            // 공종별 내역서 데이터 (없으면 빈 객체)
-            subGroupList: (activeProject && store[activeProject]?.공종별내역서) || {},
-
             getCostTotals(levels) {
-                const getNum = (val) => Number(String(val || 0).replace(/,/g, '')) || 0;
                 const totals = { 재료비: 0, 노무비: 0, 경비: 0 };
 
-                levels.forEach(level => {
-                    (level?.children || []).forEach(item => {
-                        totals.재료비 += getNum(item.재료비 || item.재료비단가 || item.prce);
-                        totals.노무비 += getNum(item.노무비 || item.노무비단가);
-                        totals.경비 += getNum(item.경비 || item.경비단가);
+                levels.forEach((level) => {
+                    (level?.children || []).forEach((item) => {
+                        totals.재료비 += parseNum(item.재료비 || item.재료비단가 || item.prce);
+                        totals.노무비 += parseNum(item.노무비 || item.노무비단가);
+                        totals.경비 += parseNum(item.경비 || item.경비단가);
                     });
                 });
 
@@ -976,26 +943,18 @@
             },
 
             formatMajorGroupTotals(gIndex) {
-                const format = value => value.toLocaleString('ko-KR');
                 const totals = this.getCostTotals(this.subGroupList[gIndex] || []);
-                return `재료비: ${format(totals.재료비)}　노무비: ${format(totals.노무비)}　경비: ${format(totals.경비)}　합계: ${format(totals.합계)}`;
+                return `재료비: ${toComma(totals.재료비)} 노무비: ${toComma(totals.노무비)} 경비: ${toComma(totals.경비)} 합계: ${toComma(totals.합계)}`;
             },
 
             getLevel1Amount(level1) {
-                return this.getCostTotals([level1])[this.amountDisplayField].toLocaleString('ko-KR');
+                return toComma(this.getCostTotals([level1])[this.amountDisplayField]);
             },
 
             saveActiveProject() {
                 option.activeProject = this.activeProject;
                 localStorage.setItem('option', JSON.stringify(option));
-
-                if (this.activeProject && store[this.activeProject]?.옵션?.그룹명) {
-                    this.groupList = store[this.activeProject].옵션.그룹명;
-                    this.subGroupList = store[this.activeProject].공종별내역서 || {};
-                } else {
-                    this.groupList = [];
-                    this.subGroupList = {};
-                }
+                this.applyProjectData(this.activeProject, store);
                 this.activeGroup = '';
             },
 
@@ -1004,7 +963,6 @@
                     try {
                         option.activeProject = this.activeProject;
                         localStorage.setItem('option', JSON.stringify(option));
-                        localStorage.setItem('activeProject', this.activeProject);
                     } catch (error) {
                         console.error('원가계산서 프로젝트를 저장하지 못했습니다.', error);
                         alert('원가계산서를 열기 전에 프로젝트를 저장하지 못했습니다.');
@@ -1025,24 +983,21 @@
                 popup.opener = null;
             },
 
-            // [역할] 현재 변경된 데이터를 스토어에 반영하고 store.save()를 호출해 로컬스토리지에 저장하는 공통 함수
             saveToStore() {
-                if (store[this.activeProject]) {
-                    if (!store[this.activeProject].옵션) {
-                        store[this.activeProject].옵션 = {};
-                    }
-                    store[this.activeProject].옵션.그룹명 = this.groupList;
-                    store[this.activeProject].옵션.activeGroup = this.activeGroup;
-                    store[this.activeProject].공종별내역서 = this.subGroupList;
-
-                    localStorage.setItem('cost', JSON.stringify(store));
-                    localStorage.setItem('option', JSON.stringify(option));
+                if (!store[this.activeProject]) return;
+                if (!store[this.activeProject].옵션) {
+                    store[this.activeProject].옵션 = {};
                 }
+                store[this.activeProject].옵션.그룹명 = this.groupList;
+                store[this.activeProject].옵션.activeGroup = this.activeGroup;
+                store[this.activeProject].공종별내역서 = this.subGroupList;
+
+                localStorage.setItem('cost', JSON.stringify(store));
+                localStorage.setItem('option', JSON.stringify(option));
             },
 
-            // [역할] 타입 변경 시 콘솔 로그를 남기고 스토어에 저장하는 함수
             handleTypeChange(lvl2) {
-                console.log("선택된 fg타입:", lvl2);
+                console.log('선택된 fg타입:', lvl2);
                 this.saveToStore();
             },
 
@@ -1051,9 +1006,9 @@
                 if (!target) return;
 
                 const wasSelected = !!target.selected;
-                this.subGroupList.forEach(group => {
-                    group?.forEach(level1 => {
-                        level1.children?.forEach(level2 => {
+                this.subGroupList.forEach((group) => {
+                    group?.forEach((level1) => {
+                        level1.children?.forEach((level2) => {
                             level2.selected = false;
                             level2.showCost = false;
                         });
@@ -1068,11 +1023,24 @@
                     const level1List = this.subGroupList[gIndex] || [];
                     for (let l1Index = 0; l1Index < level1List.length; l1Index++) {
                         const children = level1List[l1Index]?.children || [];
-                        const l2Index = children.findIndex(level2 => level2.selected);
+                        const l2Index = children.findIndex((level2) => level2.selected);
                         if (l2Index >= 0) return { gIndex, l1Index, l2Index, length: children.length };
                     }
                 }
                 return null;
+            },
+
+            canDeleteSelectedLevel2() {
+                const location = this.selectedLevel2Location();
+                return !!location && (this.activeGroup === '' || Number(this.activeGroup) === location.gIndex);
+            },
+
+            deleteSelectedLevel2() {
+                if (!this.canDeleteSelectedLevel2()) return;
+                const { gIndex, l1Index, l2Index } = this.selectedLevel2Location();
+                if (confirm('삭제하시겠습니까?')) {
+                    this.deleteLevel2(gIndex, l1Index, l2Index);
+                }
             },
 
             canMoveSelectedLevel2(direction) {
@@ -1092,43 +1060,27 @@
                 }
             },
 
-            // [역할] 활성 그룹 저장 및 하단 바(Bottom Bar)의 UI 표시 여부를 제어하는 함수
             saveActiveGroup() {
                 option.activeGroup = this.activeGroup;
                 const bottomBar = this.$refs.bottomBar;
 
                 if (bottomBar) {
-                    if (!this.activeGroup && this.activeGroup !== 0) {
-                        bottomBar.style.visibility = 'hidden';
-                        bottomBar.style.opacity = '0';
-                        bottomBar.style.pointerEvents = 'none';
-                    } else {
-                        bottomBar.style.visibility = 'visible';
-                        bottomBar.style.opacity = '1';
-                        bottomBar.style.pointerEvents = 'auto';
-                    }
+                    const hidden = !this.activeGroup && this.activeGroup !== 0;
+                    bottomBar.style.visibility = hidden ? 'hidden' : 'visible';
+                    bottomBar.style.opacity = hidden ? '0' : '1';
+                    bottomBar.style.pointerEvents = hidden ? 'none' : 'auto';
                 }
                 this.saveToStore();
             },
 
             calcItems(lvl2, field, event) {
-                // 1. 입력된 값에서 콤마 제거하고 숫자만 추출
-                let rawVal = String(event.target.value).replace(/,/g, '');
+                const rawVal = String(event.target.value).replace(/,/g, '');
+                lvl2[field] = (isNaN(rawVal) || rawVal === '') ? '' : toComma(rawVal);
 
-                // 2. 숫자가 아니면 비우고, 숫자면 천단위 콤마 포맷으로 데이터에만 반영
-                if (isNaN(rawVal) || rawVal === '') {
-                    lvl2[field] = '';
-                } else {
-                    // 💡 event.target.value는 건드리지 않고, 알파인 데이터(lvl2[field])만 갱신!
-                    lvl2[field] = Number(rawVal).toLocaleString('ko-KR');
-                }
-
-                const getNum = (val) => Number(String(val || 0).replace(/,/g, '')) || 0;
-
-                const qty = getNum(lvl2.수량);
-                const i1 = getNum(lvl2.재료비단가);
-                const i2 = getNum(lvl2.노무비단가);
-                const i3 = getNum(lvl2.경비단가);
+                const qty = parseNum(lvl2.수량);
+                const i1 = parseNum(lvl2.재료비단가);
+                const i2 = parseNum(lvl2.노무비단가);
+                const i3 = parseNum(lvl2.경비단가);
 
                 const item4Val = i1 + i2 + i3;
                 const item5Val = i1 * qty;
@@ -1136,23 +1088,20 @@
                 const item7Val = i3 * qty;
                 const item8Val = item5Val + item6Val + item7Val;
 
-                // 3. 결과값들도 콤마 포맷으로 데이터에 반영
-                lvl2.단가합계 = item4Val ? item4Val.toLocaleString('ko-KR') : '0';
-                lvl2.재료비 = item5Val ? item5Val.toLocaleString('ko-KR') : '0';
-                lvl2.노무비 = item6Val ? item6Val.toLocaleString('ko-KR') : '0';
-                lvl2.경비 = item7Val ? item7Val.toLocaleString('ko-KR') : '0';
-                lvl2.합계 = item8Val ? item8Val.toLocaleString('ko-KR') : '0';
+                lvl2.단가합계 = item4Val ? toComma(item4Val) : '0';
+                lvl2.재료비 = item5Val ? toComma(item5Val) : '0';
+                lvl2.노무비 = item6Val ? toComma(item6Val) : '0';
+                lvl2.경비 = item7Val ? toComma(item7Val) : '0';
+                lvl2.합계 = item8Val ? toComma(item8Val) : '0';
 
                 this.saveToStore();
             },
 
-            // [역할] 숫자에 3자리마다 콤마(,)를 찍어주는 포맷터 함수
             formatNumber(val) {
                 if (val === null || val === undefined || val === '') return '0';
-                return Number(val).toLocaleString('ko-KR');
+                return toComma(val);
             },
 
-            // [역할] 1차 항목을 추가하고 하위 합계 계산용 get 속성을 부여하는 함수
             addLevel1(gIndex) {
                 if (!this.subGroupList[gIndex]) {
                     this.subGroupList[gIndex] = [];
@@ -1164,13 +1113,12 @@
                     경비: '',
                     합계: '',
                     name: '',
-                    children: [],
+                    children: []
                 });
 
                 this.saveToStore();
             },
 
-            // [역할] 특정 1차 항목 아래에 새로운 2차(자식) 항목을 추가하는 함수
             addLevel2(gIndex, l1Index) {
                 if (!this.subGroupList[gIndex] || !this.subGroupList[gIndex][l1Index]) return;
                 if (!this.subGroupList[gIndex][l1Index].children) {
@@ -1198,14 +1146,12 @@
                 this.saveToStore();
             },
 
-            // [역할] 특정 2차 항목을 삭제하는 함수
             deleteLevel2(gIndex, l1Index, l2Index) {
                 if (!this.subGroupList[gIndex] || !this.subGroupList[gIndex][l1Index]) return;
                 this.subGroupList[gIndex][l1Index].children.splice(l2Index, 1);
                 this.saveToStore();
             },
 
-            // [역할] 확인 팝업을 띄운 뒤 특정 1차 항목(하위 품목 포함)을 삭제하는 함수
             deleteLevel1(gIndex, l1Index) {
                 if (!this.subGroupList[gIndex]) return;
                 const targetName = this.subGroupList[gIndex][l1Index]?.name || '1차 하위 항목';
@@ -1215,84 +1161,53 @@
                 }
             },
 
-            // [역할] 그룹의 순서를 위로 한 칸 올리는 함수
+            swapItems(list, index, delta) {
+                const targetIndex = index + delta;
+                if (!Array.isArray(list) || index < 0 || targetIndex < 0 || targetIndex >= list.length) {
+                    return false;
+                }
+                const temp = list[index];
+                list[index] = list[targetIndex];
+                list[targetIndex] = temp;
+                return true;
+            },
+
             moveUpGroup(gIndex) {
-                if (gIndex <= 0) return;
-                const tempG = this.groupList[gIndex];
-                this.groupList[gIndex] = this.groupList[gIndex - 1];
-                this.groupList[gIndex - 1] = tempG;
-
-                const tempSub = this.subGroupList[gIndex];
-                this.subGroupList[gIndex] = this.subGroupList[gIndex - 1];
-                this.subGroupList[gIndex - 1] = tempSub;
-
+                if (!this.swapItems(this.groupList, gIndex, -1)) return;
+                this.swapItems(this.subGroupList, gIndex, -1);
                 this.saveToStore();
             },
 
-            // [역할] 그룹의 순서를 아래로 한 칸 내리는 함수
             moveDownGroup(gIndex) {
-                if (gIndex >= this.groupList.length - 1) return;
-                const tempG = this.groupList[gIndex];
-                this.groupList[gIndex] = this.groupList[gIndex + 1];
-                this.groupList[gIndex + 1] = tempG;
-
-                const tempSub = this.subGroupList[gIndex];
-                this.subGroupList[gIndex] = this.subGroupList[gIndex + 1];
-                this.subGroupList[gIndex + 1] = tempSub;
-
+                if (!this.swapItems(this.groupList, gIndex, 1)) return;
+                this.swapItems(this.subGroupList, gIndex, 1);
                 this.saveToStore();
             },
 
-            // [역할] 1차 항목의 순서를 위로 한 칸 올리는 함수
             moveUpLevel1(gIndex, l1Index) {
-                if (l1Index <= 0) return;
-                const targetList = this.subGroupList[gIndex];
-                const temp = targetList[l1Index];
-                targetList[l1Index] = targetList[l1Index - 1];
-                targetList[l1Index - 1] = temp;
-                this.saveToStore();
+                if (this.swapItems(this.subGroupList[gIndex], l1Index, -1)) this.saveToStore();
             },
 
-            // [역할] 1차 항목의 순서를 아래로 한 칸 내리는 함수
             moveDownLevel1(gIndex, l1Index) {
-                const targetList = this.subGroupList[gIndex];
-                if (l1Index >= targetList.length - 1) return;
-                const temp = targetList[l1Index];
-                targetList[l1Index] = targetList[l1Index + 1];
-                targetList[l1Index + 1] = temp;
-                this.saveToStore();
+                if (this.swapItems(this.subGroupList[gIndex], l1Index, 1)) this.saveToStore();
             },
 
-            // [역할] 2차 항목의 순서를 위로 한 칸 올리는 함수
             moveUpLevel2(gIndex, l1Index, l2Index) {
-                if (l2Index <= 0) return;
-                const targetList = this.subGroupList[gIndex][l1Index].children;
-                const temp = targetList[l2Index];
-                targetList[l2Index] = targetList[l2Index - 1];
-                targetList[l2Index - 1] = temp;
-                this.saveToStore();
+                if (this.swapItems(this.subGroupList[gIndex]?.[l1Index]?.children, l2Index, -1)) this.saveToStore();
             },
 
-            // [역할] 2차 항목의 순서를 아래로 한 칸 내리는 함수
             moveDownLevel2(gIndex, l1Index, l2Index) {
-                const targetList = this.subGroupList[gIndex][l1Index].children;
-                if (l2Index >= targetList.length - 1) return;
-                const temp = targetList[l2Index];
-                targetList[l2Index] = targetList[l2Index + 1];
-                targetList[l2Index + 1] = temp;
-                this.saveToStore();
+                if (this.swapItems(this.subGroupList[gIndex]?.[l1Index]?.children, l2Index, 1)) this.saveToStore();
             },
 
-
-            // [역할] 프롬프트 창을 띄워 공종명 목록을 콤마(,) 기준으로 수정하는 함수
             editGroups() {
                 const currentStr = this.groupList.join(', ');
                 const userInput = prompt('공종명 목록을 콤마(,)로 구분해서 수정해 주세요:', currentStr);
                 if (userInput !== null) {
-                    const newList = userInput.split(',')
-                        .map(item => item.trim())
-                        .filter(item => item.length > 0);
-                    this.groupList = newList;
+                    this.groupList = userInput
+                        .split(',')
+                        .map((item) => item.trim())
+                        .filter((item) => item.length > 0);
                     this.activeGroup = '';
                     this.saveToStore();
                 }

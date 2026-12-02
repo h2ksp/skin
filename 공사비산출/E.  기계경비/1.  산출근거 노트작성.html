@@ -53,11 +53,7 @@
         text-align: center;
     }
 
-    /* 칸별 개별 패딩 및 너비 */
-    .machine-note-table .col-item {
-        padding: 3px 6px;
-    }
-
+    .machine-note-table .col-item,
     .machine-note-table .col-spec {
         padding: 3px 6px;
     }
@@ -67,27 +63,11 @@
         width: 50px;
     }
 
-    .machine-note-table .col-mat {
+    .machine-note-table .col-cost {
         padding: 3px 4px;
         width: 80px;
     }
 
-    .machine-note-table .col-lab {
-        padding: 3px 4px;
-        width: 80px;
-    }
-
-    .machine-note-table .col-exp {
-        padding: 3px 4px;
-        width: 80px;
-    }
-
-    .machine-note-table .col-sum {
-        padding: 3px 4px;
-        width: 80px;
-    }
-
-    /* 표 헤더 배경 */
     .machine-note-table th {
         background-color: #f1f5f9;
         color: #000;
@@ -118,7 +98,6 @@
         align-items: center;
     }
 
-    /* 평소엔 투명, 손모양 호버 시 연한 회색 */
     .machine-note-item-text {
         min-width: 0;
         overflow: hidden;
@@ -168,7 +147,7 @@
         resize: vertical;
         border: 1px solid #cbd5e1;
         border-radius: 3px;
-        padding: 21px 21px;
+        padding: 21px;
         text-align: left;
         background: #fff;
         font-size: 13px;
@@ -176,7 +155,6 @@
     }
 
     .machine-note-detail-preview {
-        /* font-family: 'Consolas', 'Monaco', 'Courier New', monospace; */
         line-height: 1.8;
         margin: 0;
         padding-left: 15px;
@@ -201,17 +179,14 @@
     }
 
     @media print {
-
         .machine-note-actions,
         .machine-note-toolbar {
             display: none;
-
         }
     }
 </style>
 
 <script src="https://cdn.jsdelivr.net/gh/h2ksp/skin@main/skin/machine_list.js"></script>
-
 
 <div id="noticeBanner"
     style="display: none; background: linear-gradient(135deg, #fffef7, #fffde7); border: 2px dashed #ef5350; border-radius: 8px; padding: 12px 20px; justify-content: space-between; align-items: flex-start; font-size: 14px; position: sticky; top: 10px; z-index: 9999; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
@@ -232,19 +207,18 @@
         onmouseover="this.style.color='#ef5350'" onmouseout="this.style.color='#888'">닫기</span>
 </div>
 
-
 <div id="print-container" class="machine-note" x-data="sketchNoteApp()"
     x-init="$watch('myData', () => saveMyDataToLocalStorage()); $watch('editForm', () => saveActiveObjectToLocalStorage(), { deep: true }); $watch('workItems', () => saveActiveObjectToLocalStorage(), { deep: true })">
     <div class="machine-note-toolbar">
-        <input type="text" x-model="inputQuery" x-on:keyup="handleKeyup($event)"
-            x-on:keydown.enter.prevent="handleEnterKey()" placeholder="이곳에 숫자 입력 후 스페이스 2번 또는 엔터">
+        <input type="text" x-model="inputQuery"
+            x-on:keyup="if ($event.key === ' ' && inputQuery.endsWith('  ')) processRegistration()"
+            x-on:keydown.enter.prevent="processRegistration()"
+            placeholder="이곳에 숫자 입력 후 스페이스 2번 또는 엔터">
 
         <button type="button" class="machine-note-register-btn" x-on:click="registerItem()"
             x-text="activeMode === 'work' ? '등록하기' : '편집저장'"></button>
-        <button @click="help_message()">&nbsp;도움말&nbsp;</button>
+        <button type="button" @click="help_message()">&nbsp;도움말&nbsp;</button>
     </div>
-
-
 
     <table class="machine-note-table">
         <thead>
@@ -252,10 +226,10 @@
                 <th class="col-item">품명</th>
                 <th class="col-spec">규격</th>
                 <th class="col-unit">단위</th>
-                <th class="col-mat">재료비</th>
-                <th class="col-lab">노무비</th>
-                <th class="col-exp">경비</th>
-                <th class="col-sum">합계</th>
+                <th class="col-cost">재료비</th>
+                <th class="col-cost">노무비</th>
+                <th class="col-cost">경비</th>
+                <th class="col-cost">합계</th>
             </tr>
         </thead>
         <tbody>
@@ -269,16 +243,16 @@
                 <td class="col-unit">
                     <input type="text" x-model="editForm.단위" placeholder="단위">
                 </td>
-                <td class="col-mat money">
+                <td class="col-cost money">
                     <span x-text="formatMoney(sumChildren('재료비'))"></span>
                 </td>
-                <td class="col-lab money">
+                <td class="col-cost money">
                     <span x-text="formatMoney(sumChildren('노무비'))"></span>
                 </td>
-                <td class="col-exp money">
+                <td class="col-cost money">
                     <span x-text="formatMoney(sumChildren('경비'))"></span>
                 </td>
-                <td class="col-sum money">
+                <td class="col-cost money">
                     <span x-text="formatMoney(totalCost)"></span>
                 </td>
             </tr>
@@ -290,9 +264,9 @@
             <div class="machine-note-item">
                 <div class="machine-note-item-head">
                     <div class="machine-note-item-text" x-on:dblclick="toggleDetailEditor(index)">
-                        <span x-text="item?.운전경비?.품명 || ''"></span>　&nbsp;
-                        <span x-text="item?.운전경비?.규격 || ''"></span>　&nbsp;
-                        <span x-text="item?.운전경비?.단위 || ''"></span>　&nbsp;
+                        <span x-text="item?.운전경비?.품명 || ''"></span> &nbsp;
+                        <span x-text="item?.운전경비?.규격 || ''"></span> &nbsp;
+                        <span x-text="item?.운전경비?.단위 || ''"></span> &nbsp;
                     </div>
 
                     <span class="machine-note-actions">
@@ -319,15 +293,15 @@
                             </template>
                         </div>
                     </div>
-
                 </div>
             </div>
         </template>
     </div>
-
 </div>
 
 <script>
+    const COST_FIELDS = ['재료비', '노무비', '경비'];
+
     function sketchNoteApp() {
         return {
             inputQuery: '',
@@ -344,6 +318,8 @@
                 합계: 0
             },
             workItems: [],
+            estimateFallbackCosts: null,
+            estimateOriginalCalculations: null,
             myData: [],
             editingDetailIndex: null,
             validMasterItems: (() => {
@@ -362,13 +338,8 @@
 비고: `,
                     }
                 ];
-                const cdnItems = typeof validMasterItems !== 'undefined'
-                    ? validMasterItems
-                    : [];
-                const mergedItems = new Map(
-                    [...cdnItems, ...localItems].map(item => [String(item.id), item])
-                );
-                return [...mergedItems.values()];
+                const cdnItems = typeof validMasterItems !== 'undefined' ? validMasterItems : [];
+                return [...new Map([...cdnItems, ...localItems].map(item => [String(item.id), item])).values()];
             })(),
 
             createEmptyForm() {
@@ -383,10 +354,7 @@
                     합계: 0
                 };
             },
-            getObjectKeys(obj) {
-                if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return [];
-                return Object.keys(obj);
-            },
+
             createEmptyOpCost(master = {}) {
                 return {
                     품명: master?.품명 || '',
@@ -398,6 +366,33 @@
                     합계: 0
                 };
             },
+
+            cloneJson(value) {
+                return JSON.parse(JSON.stringify(value));
+            },
+
+            getObjectKeys(obj) {
+                return obj && typeof obj === 'object' && !Array.isArray(obj) ? Object.keys(obj) : [];
+            },
+
+            getCostValue(item, field) {
+                const opCost = item?.운전경비;
+                return opCost && typeof opCost === 'object' ? (Number(opCost[field]) || 0) : 0;
+            },
+
+            getWorkload(item) {
+                return Number(item?.시간당작업량?.Q) || 0;
+            },
+
+            getUnitCost(item, field) {
+                const workload = this.getWorkload(item);
+                return workload === 0 ? NaN : this.getCostValue(item, field) / workload;
+            },
+
+            getHourlyCost(item, field) {
+                return this.getCostValue(item, field) * this.getWorkload(item);
+            },
+
             help_message() {
                 const banner = document.getElementById('noticeBanner');
                 if (!banner) return;
@@ -405,12 +400,10 @@
                     ? 'flex'
                     : 'none';
             },
+
             sanitizeChildItem(item) {
                 if (!item || typeof item !== 'object') {
-                    return {
-                        운전경비: this.createEmptyOpCost(),
-                        detail: ''
-                    };
+                    return { 운전경비: this.createEmptyOpCost(), detail: '' };
                 }
 
                 const existingOp = (item.운전경비 && typeof item.운전경비 === 'object' && !Array.isArray(item.운전경비))
@@ -437,39 +430,46 @@
                 };
             },
 
-            getCostValue(item, field) {
-                const opCost = item?.운전경비;
+            sumRawChildren(field) {
+                return (this.workItems || []).reduce((acc, cur) => acc + this.getUnitCost(cur, field), 0);
+            },
 
-                if (!opCost || typeof opCost !== 'object') return 0;
-                return Number(opCost[field]) || 0;
+            calculationInputs(items) {
+                return JSON.stringify(items.map(item => [
+                    this.getWorkload(item),
+                    ...COST_FIELDS.map(field => this.getCostValue(item, field))
+                ]));
+            },
+
+            useEstimateFallback() {
+                return this.estimateFallbackCosts !== null &&
+                    this.calculationInputs(this.workItems) === this.estimateOriginalCalculations &&
+                    (!this.workItems.length ||
+                        COST_FIELDS.some(field => !Number.isFinite(this.sumRawChildren(field))));
             },
 
             sumChildren(field) {
-                return (this.workItems || []).reduce((acc, cur) => {
-                    const workload = Number(cur?.시간당작업량?.Q) || 0;
-                    return acc + (this.getCostValue(cur, field) / workload);
-                }, 0);
+                return this.useEstimateFallback() ? this.estimateFallbackCosts[field] : this.sumRawChildren(field);
             },
 
             get totalCost() {
-                return this.sumChildren('재료비')
-                    + this.sumChildren('노무비')
-                    + this.sumChildren('경비');
+                return COST_FIELDS.reduce((sum, field) => sum + this.sumChildren(field), 0);
             },
 
             getItemTotal(item) {
-                const workload = Number(item?.시간당작업량?.Q) || 0;
-                return (this.getCostValue(item, '재료비')
-                    + this.getCostValue(item, '노무비')
-                    + this.getCostValue(item, '경비')) / workload;
+                return COST_FIELDS.reduce((sum, field) => sum + this.getUnitCost(item, field), 0);
             },
 
             formatMoney(val) {
-                const num = Number(val) || 0;
-                return num.toLocaleString('ko-KR');
+                return (Number(val) || 0).toLocaleString('ko-KR');
             },
 
             getItemButtons(item) {
+                const defaultButtons = [
+                    { name: '운전경비', link: '#' },
+                    { name: '작업량', link: '#' }
+                ];
+
                 if (item?.id) {
                     const matchedById = this.validMasterItems.find(
                         m => String(m.id).trim() === String(item.id).trim()
@@ -478,25 +478,13 @@
                 }
 
                 const title = String(item?.운전경비?.품명 || '').trim();
-                if (!title) {
-                    return [
-                        { name: '운전경비', link: '#' },
-                        { name: '작업량', link: '#' }
-                    ];
-                }
-                const matched = this.validMasterItems.find(
-                    m => {
-                        const masterTitle = String(m.품명 || '').trim();
-                        return masterTitle && (
-                            title === masterTitle ||
-                            title.startsWith(masterTitle)
-                        );
-                    }
-                );
-                return matched?.buttons || [
-                    { name: '운전경비', link: '#' },
-                    { name: '작업량', link: '#' }
-                ];
+                if (!title) return defaultButtons;
+
+                const matched = this.validMasterItems.find(m => {
+                    const masterTitle = String(m.품명 || '').trim();
+                    return masterTitle && (title === masterTitle || title.startsWith(masterTitle));
+                });
+                return matched?.buttons || defaultButtons;
             },
 
             getItemDetail(item) {
@@ -519,7 +507,6 @@
                 this.editingDetailIndex = nextIndex;
             },
 
-            // 상세 내용 렌더링 (줄 앞 공백 제거 후 치환)
             renderDetail(item) {
                 const operatingCost = item?.운전경비 || {};
                 const hourlyWork = {
@@ -533,17 +520,14 @@
                     ...(item?.시간당작업량 || {})
                 };
 
-                const getByPath = (obj, path) => {
-                    return path.split('.').reduce((acc, prop) => {
-                        if (acc === undefined || acc === null) return undefined;
-                        return acc[prop];
-                    }, obj);
-                };
+                const getByPath = (obj, path) => path.split('.').reduce(
+                    (acc, prop) => (acc == null ? undefined : acc[prop]),
+                    obj
+                );
 
-                const workload = Number(hourlyWork.Q) || 0;
-                const 재료비 = (Number(operatingCost.재료비) || 0) * workload;
-                const 노무비 = (Number(operatingCost.노무비) || 0) * workload;
-                const 경비 = (Number(operatingCost.경비) || 0) * workload;
+                const 재료비 = this.getHourlyCost(item, '재료비');
+                const 노무비 = this.getHourlyCost(item, '노무비');
+                const 경비 = this.getHourlyCost(item, '경비');
 
                 const values = {
                     운전경비: operatingCost,
@@ -554,13 +538,10 @@
                     합계: this.formatMoney(재료비 + 노무비 + 경비)
                 };
 
-                const cleanedText = this.stripLeadingSpacesPerLine(this.getItemDetail(item));
-
-                return cleanedText.replace(
+                return this.stripLeadingSpacesPerLine(this.getItemDetail(item)).replace(
                     /\{\{([^}]+)\}\}/g,
                     (match, rawKey) => {
-                        const key = rawKey.trim();
-                        const val = getByPath(values, key);
+                        const val = getByPath(values, rawKey.trim());
                         if (val === undefined || val === null) return match;
                         if (typeof val === 'number' && Number.isFinite(val)) {
                             return val.toLocaleString('ko-KR', {
@@ -579,47 +560,53 @@
                     return { ...base, children: [] };
                 }
                 const { buttons, children, ...cleanTop } = obj;
-                const cleanChildren = Array.isArray(children)
-                    ? children.map(ch => this.sanitizeChildItem(ch))
-                    : [];
                 return {
                     ...base,
                     ...cleanTop,
-                    children: cleanChildren
+                    children: Array.isArray(children) ? children.map(ch => this.sanitizeChildItem(ch)) : []
                 };
             },
 
             syncFormTotals() {
+                const roundCost = value => this.useEstimateFallback()
+                    ? value
+                    : Number.isFinite(value)
+                    ? Number(value.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }))
+                    : value;
+
                 const mat = this.sumChildren('재료비');
                 const lab = this.sumChildren('노무비');
                 const exp = this.sumChildren('경비');
-                const roundCost = value => Number.isFinite(value)
-                    ? Number(value.toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: false }))
-                    : value;
+
                 this.editForm.재료비 = roundCost(mat);
                 this.editForm.노무비 = roundCost(lab);
                 this.editForm.경비 = roundCost(exp);
                 this.editForm.합계 = roundCost(mat + lab + exp);
             },
 
+            syncSiteModeFromUrl(fallbackToCurrent = false) {
+                const siteParam = new URLSearchParams(window.location.search).get('sub');
+                if (siteParam) {
+                    this.currentSiteMode = siteParam === 'sub3' ? 'site' : 'cost';
+                } else if (!fallbackToCurrent) {
+                    this.currentSiteMode = 'cost';
+                }
+            },
+
+            applySourceState(source) {
+                const { children, ...topFields } = this.normalizeSourceObject(source);
+                this.editForm = { ...this.createEmptyForm(), ...topFields };
+                this.workItems = children;
+            },
 
             init() {
-                const urlParams = new URLSearchParams(window.location.search);
-                const siteParam = urlParams.get('sub');
-                this.currentSiteMode = (siteParam === 'sub3') ? 'site' : 'cost';
-
+                this.syncSiteModeFromUrl(false);
                 this.loadMachineDataFromLocalStorage();
                 this.loadMyDataFromLocalStorage();
 
                 window.addEventListener('pageshow', (event) => {
                     if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
-                        const currentParams = new URLSearchParams(window.location.search);
-                        const currentSiteParam = currentParams.get('sub');
-
-                        if (currentSiteParam) {
-                            this.currentSiteMode = (currentSiteParam === 'sub3') ? 'site' : 'cost';
-                        }
-
+                        this.syncSiteModeFromUrl(true);
                         this.loadMachineDataFromLocalStorage();
                         this.loadMyDataFromLocalStorage();
                     }
@@ -635,12 +622,12 @@
                     parsedOption.machineData = {};
                 }
                 delete parsedOption.machineData.targetIndex;
+                delete parsedOption.machineData.activeSource;
+                delete parsedOption.machineData.editOriginPath;
 
                 parsedOption.machineData.work = this.normalizeSourceObject(parsedOption.machineData.work);
                 parsedOption.machineData.edit = this.normalizeSourceObject(parsedOption.machineData.edit);
 
-                delete parsedOption.machineData.activeSource;
-                delete parsedOption.machineData.editOriginPath;
                 if (parsedOption.machineData.activeMode == null) {
                     parsedOption.machineData.activeMode = 'work';
                 }
@@ -650,6 +637,7 @@
                         parsedOption.machineData.activeMode = `edit-${editParam}`;
                     }
                 }
+
                 const mode = parsedOption.machineData.activeMode;
                 const editMatch = typeof mode === 'string' ? /^edit-(\d+)$/.exec(mode) : null;
                 if (mode !== 'work' && mode !== 'edit-estimate' &&
@@ -665,15 +653,38 @@
             loadMachineDataFromLocalStorage() {
                 const parsedOption = this.ensureOptionShape();
                 this.activeMode = parsedOption.machineData.activeMode;
+
                 if (this.activeMode !== 'work') {
                     const url = new URL(window.location.href);
                     url.searchParams.set('edit', this.activeMode.slice(5));
                     window.history.replaceState(window.history.state, '', url.href);
                 }
-                const source = this.activeMode === 'work' ? parsedOption.machineData.work : parsedOption.machineData.edit;
-                const { children, ...topFields } = source;
-                this.editForm = { ...this.createEmptyForm(), ...topFields };
-                this.workItems = children.map(ch => this.sanitizeChildItem(ch));
+
+                const source = this.activeMode === 'work'
+                    ? parsedOption.machineData.work
+                    : parsedOption.machineData.edit;
+                this.applySourceState(source);
+
+                this.estimateFallbackCosts = null;
+                this.estimateOriginalCalculations = null;
+
+                if (this.activeMode === 'edit-estimate') {
+                    const original = JSON.parse(parsedOption.machineData.estimateEdit.original);
+                    const originalChildren = Array.isArray(original.children)
+                        ? original.children.map(ch => this.sanitizeChildItem(ch))
+                        : [];
+                    this.estimateOriginalCalculations = this.calculationInputs(originalChildren);
+
+                    const costs = {};
+                    for (const field of COST_FIELDS) {
+                        const value = Number(String(original[field + '단가'] ?? '').replace(/,/g, ''));
+                        if (!Number.isFinite(value)) {
+                            throw new Error(`기존 ${field} 단가가 올바르지 않습니다.`);
+                        }
+                        costs[field] = value;
+                    }
+                    this.estimateFallbackCosts = costs;
+                }
 
                 this.syncFormTotals();
                 localStorage.setItem('option', JSON.stringify(parsedOption));
@@ -694,11 +705,10 @@
             saveActiveObjectToLocalStorage() {
                 this.syncFormTotals();
                 const parsedOption = this.ensureOptionShape();
-                const cleanedChildren = (this.workItems || []).map(item => this.sanitizeChildItem(JSON.parse(JSON.stringify(item))));
                 const sourceObj = {
                     ...this.createEmptyForm(),
                     ...this.editForm,
-                    children: cleanedChildren
+                    children: (this.workItems || []).map(item => this.sanitizeChildItem(this.cloneJson(item)))
                 };
 
                 if (this.activeMode !== 'work') {
@@ -718,11 +728,13 @@
                     typeof origin.original !== 'string') {
                     throw new Error('내역서 항목 위치가 올바르지 않습니다.');
                 }
+
                 const previousCost = localStorage.getItem('cost');
                 const projects = JSON.parse(previousCost || '{}');
                 const [groupIndex, categoryIndex] = origin.categoryKey.split('-').map(Number);
                 let target = projects[origin.projectKey]?.공종별내역서?.[groupIndex]?.[categoryIndex]?.children;
                 if (!Array.isArray(target)) throw new Error('수정할 공종을 찾을 수 없습니다.');
+
                 const parents = [];
                 if (origin.subItemKey) {
                     for (const index of origin.subItemKey.split('-').map(Number)) {
@@ -734,19 +746,22 @@
                         target = parent.children;
                     }
                 }
+
                 const original = target[origin.rowIndex];
                 if (JSON.stringify(original) !== origin.original) {
                     throw new Error('수정할 내역 항목이 변경되었습니다. 항목추가 화면에서 다시 선택해 주세요.');
                 }
+
                 const number = value => Number(String(value ?? '').replace(/,/g, '')) || 0;
                 const format = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 20 });
                 const updateAmounts = row => {
-                    for (const key of ['재료비', '노무비', '경비']) {
+                    for (const key of COST_FIELDS) {
                         row[key] = format(number(row.수량) * number(row[key + '단가']));
                     }
                     row.단가합계 = format(number(row.재료비단가) + number(row.노무비단가) + number(row.경비단가));
                     row.합계 = format(number(row.재료비) + number(row.노무비) + number(row.경비));
                 };
+
                 const updated = {
                     ...original,
                     ...payload,
@@ -756,29 +771,122 @@
                 };
                 updateAmounts(updated);
                 target[origin.rowIndex] = updated;
+
                 for (let i = parents.length - 1; i >= 0; i--) {
                     const parent = parents[i];
-                    for (const key of ['재료비단가', '노무비단가', '경비단가']) {
-                        parent[key] = parent.children.reduce((sum, child) =>
-                            sum + number(child.수량) * number(child[key]), 0);
+                    for (const key of COST_FIELDS.map(field => field + '단가')) {
+                        parent[key] = parent.children.reduce(
+                            (sum, child) => sum + number(child.수량) * number(child[key]),
+                            0
+                        );
                     }
                     updateAmounts(parent);
                 }
+
                 return { previousCost, updatedCost: JSON.stringify(projects) };
+            },
+
+            resolveRedirectUrl(redirectValue) {
+                if (redirectValue == null) return { url: null, error: false };
+                try {
+                    if (typeof redirectValue !== 'string' || !redirectValue.trim()) {
+                        throw new Error('복귀 주소가 비어 있거나 문자열이 아닙니다.');
+                    }
+                    const parsedUrl = new URL(redirectValue);
+                    if (!['http:', 'https:'].includes(parsedUrl.protocol) ||
+                        parsedUrl.origin !== window.location.origin) {
+                        throw new Error('복귀 주소가 현재 사이트의 주소가 아닙니다.');
+                    }
+                    return { url: parsedUrl, error: false };
+                } catch (error) {
+                    console.error('복귀 주소 확인 실패:', error);
+                    return { url: null, error: true };
+                }
+            },
+
+            saveEditedMode(parsedOption, payload) {
+                const isEstimateEdit = this.activeMode === 'edit-estimate';
+                const editMatch = /^edit-(\d+)$/.exec(this.activeMode);
+                const editIndex = editMatch ? Number(editMatch[1]) : -1;
+
+                if (parsedOption.machineData.activeMode !== this.activeMode ||
+                    (!isEstimateEdit && (editIndex < 0 || !Number.isSafeInteger(editIndex) ||
+                    editIndex >= parsedOption['나의데이터'].length))) {
+                    alert('수정할 데이터의 인덱스가 올바르지 않습니다.');
+                    return { saved: false };
+                }
+
+                const redirect = this.resolveRedirectUrl(parsedOption.redirect);
+                if (parsedOption.redirect !== undefined) {
+                    delete parsedOption.redirect;
+                }
+
+                let costUpdate = null;
+                if (isEstimateEdit) {
+                    try {
+                        costUpdate = this.prepareEstimateMachineUpdate(parsedOption.machineData.estimateEdit, payload);
+                    } catch (error) {
+                        console.error('건설기계 내역 저장 준비 실패:', error);
+                        alert(`내역서를 저장하지 못했습니다: ${error.message}`);
+                        return { saved: false };
+                    }
+                    delete parsedOption.machineData.estimateEdit;
+                } else {
+                    parsedOption['나의데이터'][editIndex] = payload;
+                }
+
+                parsedOption.machineData.edit = { ...this.createEmptyForm(), children: [] };
+                parsedOption.machineData.activeMode = 'work';
+
+                try {
+                    if (costUpdate) {
+                        if (localStorage.getItem('cost') !== costUpdate.previousCost) {
+                            throw new Error('다른 화면에서 내역서가 변경되었습니다.');
+                        }
+                        localStorage.setItem('cost', costUpdate.updatedCost);
+                    }
+                    try {
+                        localStorage.setItem('option', JSON.stringify(parsedOption));
+                    } catch (error) {
+                        if (costUpdate && localStorage.getItem('cost') === costUpdate.updatedCost) {
+                            if (costUpdate.previousCost === null) localStorage.removeItem('cost');
+                            else localStorage.setItem('cost', costUpdate.previousCost);
+                        }
+                        throw error;
+                    }
+                } catch (error) {
+                    console.error('건설기계 편집 저장 실패:', error);
+                    alert(`편집 내용을 저장하지 못했습니다: ${error.message}\n내역이 일부 반영되었는지 확인해 주세요.`);
+                    return { saved: false };
+                }
+
+                const url = new URL(window.location.href);
+                url.searchParams.delete('edit');
+                window.history.replaceState(window.history.state, '', url.href);
+
+                this.myData = parsedOption['나의데이터'];
+                this.activeMode = 'work';
+                this.estimateFallbackCosts = null;
+                this.estimateOriginalCalculations = null;
+                this.applySourceState(parsedOption.machineData.work);
+
+                return { saved: true, redirect };
             },
 
             registerItem() {
                 this.syncFormTotals();
 
+                if (this.activeMode === 'edit-estimate' &&
+                    ![this.editForm.재료비, this.editForm.노무비, this.editForm.경비, this.editForm.합계].every(Number.isFinite)) {
+                    alert('산출근거의 금액과 시간당 작업량을 확인해 주세요.');
+                    return;
+                }
+
                 const 품명 = String(this.editForm.품명 || '').trim();
                 const 규격 = String(this.editForm.규격 || '').trim();
                 const 단위 = String(this.editForm.단위 || '').trim();
-                const 재료비 = Number(this.editForm.재료비) || 0;
-                const 노무비 = Number(this.editForm.노무비) || 0;
-                const 경비 = Number(this.editForm.경비) || 0;
-                const 합계 = Number(this.editForm.합계) || 0;
                 const childrenList = (this.workItems || [])
-                    .map(item => this.sanitizeChildItem(JSON.parse(JSON.stringify(item))));
+                    .map(item => this.sanitizeChildItem(this.cloneJson(item)));
 
                 if (!품명 && !규격 && !단위 && childrenList.length === 0) {
                     return;
@@ -794,95 +902,21 @@
                     품명,
                     규격,
                     단위,
-                    재료비,
-                    노무비,
-                    경비,
-                    합계,
+                    재료비: Number(this.editForm.재료비) || 0,
+                    노무비: Number(this.editForm.노무비) || 0,
+                    경비: Number(this.editForm.경비) || 0,
+                    합계: Number(this.editForm.합계) || 0,
                     children: childrenList
                 };
 
                 if (this.activeMode !== 'work') {
-                    const parsedOption = this.ensureOptionShape();
-                    const isEstimateEdit = this.activeMode === 'edit-estimate';
-                    const editMatch = /^edit-(\d+)$/.exec(this.activeMode);
-                    const editIndex = editMatch ? Number(editMatch[1]) : -1;
-                    if (parsedOption.machineData.activeMode !== this.activeMode ||
-                        (!isEstimateEdit && (editIndex < 0 || !Number.isSafeInteger(editIndex) ||
-                        editIndex >= parsedOption['나의데이터'].length))) {
-                        alert('수정할 데이터의 인덱스가 올바르지 않습니다.');
+                    const result = this.saveEditedMode(this.ensureOptionShape(), payload);
+                    if (!result.saved) return;
+                    if (result.redirect?.url) {
+                        window.location.href = result.redirect.url.href;
                         return;
                     }
-
-                    let redirectUrl = null;
-                    let redirectError = false;
-                    if (parsedOption.redirect != null) {
-                        try {
-                            if (typeof parsedOption.redirect !== 'string' || !parsedOption.redirect.trim()) {
-                                throw new Error('복귀 주소가 비어 있거나 문자열이 아닙니다.');
-                            }
-                            redirectUrl = new URL(parsedOption.redirect);
-                            if (!['http:', 'https:'].includes(redirectUrl.protocol) ||
-                                redirectUrl.origin !== window.location.origin) {
-                                throw new Error('복귀 주소가 현재 사이트의 주소가 아닙니다.');
-                            }
-                            delete parsedOption.redirect;
-                        } catch (error) {
-                            console.error('복귀 주소 확인 실패:', error);
-                            redirectUrl = null;
-                            redirectError = true;
-                        }
-                    }
-
-                    let costUpdate = null;
-                    if (isEstimateEdit) {
-                        try {
-                            costUpdate = this.prepareEstimateMachineUpdate(parsedOption.machineData.estimateEdit, payload);
-                        } catch (error) {
-                            console.error('건설기계 내역 저장 준비 실패:', error);
-                            alert(`내역서를 저장하지 못했습니다: ${error.message}`);
-                            return;
-                        }
-                        delete parsedOption.machineData.estimateEdit;
-                    } else {
-                        parsedOption['나의데이터'][editIndex] = payload;
-                    }
-                    parsedOption.machineData.edit = { ...this.createEmptyForm(), children: [] };
-                    parsedOption.machineData.activeMode = 'work';
-                    try {
-                        if (costUpdate) {
-                            if (localStorage.getItem('cost') !== costUpdate.previousCost) {
-                                throw new Error('다른 화면에서 내역서가 변경되었습니다.');
-                            }
-                            localStorage.setItem('cost', costUpdate.updatedCost);
-                        }
-                        try {
-                            localStorage.setItem('option', JSON.stringify(parsedOption));
-                        } catch (error) {
-                            if (costUpdate && localStorage.getItem('cost') === costUpdate.updatedCost) {
-                                if (costUpdate.previousCost === null) localStorage.removeItem('cost');
-                                else localStorage.setItem('cost', costUpdate.previousCost);
-                            }
-                            throw error;
-                        }
-                    } catch (error) {
-                        console.error('건설기계 편집 저장 실패:', error);
-                        alert(`편집 내용을 저장하지 못했습니다: ${error.message}\n내역이 일부 반영되었는지 확인해 주세요.`);
-                        return;
-                    }
-                    const url = new URL(window.location.href);
-                    url.searchParams.delete('edit');
-                    window.history.replaceState(window.history.state, '', url.href);
-                    this.myData = parsedOption['나의데이터'];
-
-                    this.activeMode = 'work';
-                    const { children, ...topFields } = parsedOption.machineData.work;
-                    this.editForm = { ...this.createEmptyForm(), ...topFields };
-                    this.workItems = children.map(ch => this.sanitizeChildItem(ch));
-                    if (redirectUrl) {
-                        window.location.href = redirectUrl.href;
-                        return;
-                    }
-                    if (redirectError) {
+                    if (result.redirect?.error) {
                         alert('편집 내용은 저장했지만 복귀 주소가 올바르지 않아 이동하지 못했습니다.');
                     }
                 } else {
@@ -894,54 +928,35 @@
                 this.inputQuery = '';
             },
 
-            handleKeyup(e) {
-                if (e.key === ' ') {
-                    const val = this.inputQuery;
-                    if (val.endsWith('  ')) {
-                        this.processRegistration();
-                    }
-                }
-            },
-
-            handleEnterKey() {
-                this.processRegistration();
-            },
-
             processRegistration() {
                 const queryId = this.inputQuery.trim();
                 const matchedMaster = queryId
                     ? this.validMasterItems.find(m => String(m.id).trim() === queryId)
                     : null;
 
-                if (!matchedMaster) {
-                    this.inputQuery = '';
-                    return;
+                if (matchedMaster) {
+                    this.workItems.push({
+                        id: matchedMaster.id,
+                        운전경비: this.createEmptyOpCost(matchedMaster),
+                        detail: typeof matchedMaster.detail === 'string' ? matchedMaster.detail : ''
+                    });
                 }
-
-                this.workItems.push({
-                    id: matchedMaster.id,
-                    운전경비: this.createEmptyOpCost(matchedMaster),
-                    detail: typeof matchedMaster.detail === 'string' ? matchedMaster.detail : ''
-                });
 
                 this.inputQuery = '';
             },
 
             deleteItem(index) {
-                if (confirm('삭제하시겠습니까?')) {
-                    this.workItems.splice(index, 1);
-                    if (this.editingDetailIndex === index) {
-                        this.editingDetailIndex = null;
-                    } else if (this.editingDetailIndex > index) {
-                        this.editingDetailIndex -= 1;
-                    }
+                if (!confirm('삭제하시겠습니까?')) return;
+                this.workItems.splice(index, 1);
+                if (this.editingDetailIndex === index) {
+                    this.editingDetailIndex = null;
+                } else if (this.editingDetailIndex > index) {
+                    this.editingDetailIndex -= 1;
                 }
             },
 
             getLinkWithParams(link, index) {
-                if (!link || link === '#') {
-                    return link;
-                }
+                if (!link || link === '#') return link;
 
                 const params = [];
                 if (this.currentSiteMode === 'cost') {
@@ -952,10 +967,7 @@
                     params.push(`${sourceKey}=${index}`);
                 }
 
-                if (params.length === 0) {
-                    return link;
-                }
-
+                if (params.length === 0) return link;
                 const separator = link.includes('?') ? '&' : '?';
                 return `${link}${separator}${params.join('&')}`;
             }

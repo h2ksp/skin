@@ -1,56 +1,109 @@
 <style>
-    .project-select-wrap {
-        margin-top: 35px;
+    .standards-app .project-select-wrap {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+        padding: 5px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f9f9f9e7;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.85rem;
     }
 
-    .project-select-wrap label {
-        margin-right: 8px;
+    .standards-app .project-select-wrap label {
+        margin: 0;
+        font-size: inherit;
     }
 
-    #projectSelect {
+    .standards-app #projectSelect {
         width: 280px;
-        padding: 4px;
+        max-width: 100%;
+        padding: 5px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        background: white;
+        font-family: inherit;
+        font-size: 0.9rem;
     }
 
-    .group-title {
+    .standards-app .group-title {
         margin-top: 14px;
         margin-bottom: 4px;
     }
 
-    .sub-box {
-        padding-left: 15px;
+    .standards-app .sub-box {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        box-sizing: border-box;
+        width: 350px;
+        max-width: calc(100% - 15px);
+        margin-left: 15px;
         margin-bottom: 25px;
+        border: 1px solid #000;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        transform: scaleY(1.1);
+        transform-origin: top;
     }
 
-    .input-row {
+    .standards-app .input-row {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        max-width: 350px;
-        padding: 0;
+        align-items: stretch;
+        border-top: 1px solid #000;
+    }
+
+    .standards-app .input-row:first-of-type {
+        border-top: 0;
+    }
+
+    .standards-app .input-row span {
+        box-sizing: border-box;
+        flex: 1 1 50%;
+        min-width: 0;
         margin: 0;
-        line-height: 1;
+        padding: 2px 8px;
+        border-right: 1px solid #000;
+        font-size: inherit;
+    }
+
+    .standards-app .input-row input[type="text"] {
+        box-sizing: border-box;
+        flex: 1 1 50%;
+        width: 0;
+        min-width: 0;
+        padding: 2px 8px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: right;
+    }
+
+    .standards-app .input-row input[type="text"]:focus {
+        background: transparent;
+        outline: none;
+        box-shadow: none;
     }
 </style>
 
-<div x-data="standardsApp()" x-init="init()" id="print-container">
-    <h1>적용기준 관리</h1>
-
+<div class="standards-app" x-data="standardsApp()" x-init="init()" id="print-container">
     <!-- 프로젝트 선택 콤보박스 (activeProject와 양방향 바인딩) -->
     <div class="project-select-wrap">
-        <label for="projectSelect" class="tbl-text">프로젝트 선택:</label>
+        <label for="projectSelect" class="tbl-text">적용기준 : </label>
         <select id="projectSelect" x-model="activeProject" @change="onProjectChange()">
+            <option value="">프로젝트 선택</option>
             <template x-for="name in projectList" :key="name">
                 <option :value="name" x-text="name"></option>
             </template>
-            <template x-if="projectList.length === 0">
-                <option value="">등록된 프로젝트 없음</option>
-            </template>
         </select>
     </div>
+
+    <div x-show="!activeProject">프로젝트를 선택해주세요.</div>
 
     <!-- 컨텐츠 영역 (활성 프로젝트가 있을 때만 노출) -->
     <div id="contentArea" x-show="activeProject && standards">
@@ -135,14 +188,14 @@
                 }
 
                 this.saveOption();
+                this.fillEmptyApiValues();
             },
 
             // 옵션(프로젝트 목록 및 활성 프로젝트) 로컬스토리지 저장
             saveOption() {
-                const option = {
-                    projectList: this.projectList,
-                    activeProject: this.activeProject
-                };
+                const option = JSON.parse(localStorage.getItem('option') || '{}');
+                option.projectList = this.projectList;
+                option.activeProject = this.activeProject;
                 localStorage.setItem('option', JSON.stringify(option));
             },
 
@@ -153,6 +206,74 @@
 
             onProjectChange() {
                 this.saveOption();
+                this.fillEmptyApiValues();
+            },
+
+            fillEmptyApiValues() {
+                const standards = this.standards;
+                if (!standards || typeof standards !== 'object' || Array.isArray(standards)) return;
+                const fields = [
+                    { group: '유류단가', key: '휘발유', code: '휘발유' },
+                    { group: '유류단가', key: '경유', code: '자동차용경유' },
+                    { group: '환율', key: '달러', code: 'USD' },
+                    { group: '환율', key: '엔', code: 'JPY(100)' }
+                ].filter(({ group, key }) => {
+                    const values = standards[group];
+                    if (values != null && (typeof values !== 'object' || Array.isArray(values))) {
+                        console.error(`${group} 데이터 형식이 올바르지 않습니다.`);
+                        return false;
+                    }
+                    return values?.[key] == null || String(values[key]).trim() === '';
+                });
+                if (!fields.length) return;
+
+                const rawData = localStorage.getItem('api_data');
+                if (!rawData) return;
+                let apiData;
+                try {
+                    apiData = JSON.parse(rawData);
+                } catch (error) {
+                    console.error('API 데이터 파싱 실패:', error);
+                    return;
+                }
+                const fuelPrices = apiData?.data?.oil?.fuelPrices;
+                if (fuelPrices != null && !Array.isArray(fuelPrices)) {
+                    console.error('유류 API 가격 목록 형식이 올바르지 않습니다.');
+                }
+                const exchange = apiData?.data?.exchange;
+                const exchangeRates = exchange?.rates;
+                if (exchangeRates != null && !Array.isArray(exchangeRates)) {
+                    console.error('환율 API 목록 형식이 올바르지 않습니다.');
+                }
+
+                const updates = [];
+                fields.forEach(({ group, key, code }) => {
+                    const value = group === '유류단가'
+                        ? (Array.isArray(fuelPrices) ? fuelPrices.find(item => item?.fuelType === code)?.price : undefined)
+                        : (exchange?.byCode?.[code] ??
+                            (Array.isArray(exchangeRates) ? exchangeRates.find(item => item?.currency === code)?.rate : undefined));
+                    if (value == null || String(value).trim() === '') return;
+                    const number = typeof value === 'number' || typeof value === 'string'
+                        ? Number(String(value).replace(/,/g, ''))
+                        : NaN;
+                    if (!Number.isFinite(number) || number < 0) {
+                        console.error(`API ${code} 값이 올바르지 않습니다.`);
+                        return;
+                    }
+                    updates.push({ group, key, value });
+                });
+                if (!updates.length) return;
+
+                updates.forEach(({ group, key, value }) => {
+                    if (!standards[group]) standards[group] = {};
+                    standards[group][key] = value;
+                });
+                try {
+                    this.saveCost();
+                } catch (error) {
+                    console.error('API 적용기준 저장 실패:', error);
+                    alert('API 적용기준을 저장하지 못했습니다.');
+                }
             },
 
             formatNumber(value) {

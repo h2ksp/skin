@@ -39,7 +39,7 @@
 
     </div>
 
-    <div class="fileList">
+    <div class="fileList" x-show="activeProject">
 
         <div x-data="unitPriceSummaryExport()">
             <a href="#" :aria-disabled="!activeProject"
@@ -65,6 +65,7 @@
         </div>
     </div>
 
+    <div x-show="!activeProject">프로젝트를 선택해주세요.</div>
 
 
 

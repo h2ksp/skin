@@ -10,13 +10,9 @@
 
     .unit-price-list {
         color: #1e293b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 0.85rem;
         text-align: left;
-    }
-
-    .unit-price-list,
-    .unit-price-list * {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     .unit-price-list .toolbar {
@@ -33,16 +29,12 @@
 
     .unit-price-list select {
         min-width: 180px;
-        padding: 5px;
-        border: 1px solid #d1d5db;
+        padding: 5px 8px;
+        border: 1px solid #cbd5e1;
         border-radius: 4px;
         background: white;
         font-family: inherit;
-        font-size: inherit;
-    }
-
-    .unit-price-list .edit-btn:hover {
-        text-decoration: underline;
+        font-size: 0.9rem;
     }
 
     .unit-price-list .status-bar {
@@ -65,46 +57,62 @@
         width: 100%;
         table-layout: fixed;
         border-collapse: collapse;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #000;
+        padding: 0;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
+    }
+
+    @media print {
+        .unit-price-list .unit-price-table {
+            font-size: 0.6rem;
+        }
     }
 
     .unit-price-list .unit-price-table .col-unit { width: 5%; }
-    .unit-price-list .unit-price-table .col-material { width: 7%; }
-    .unit-price-list .unit-price-table .col-labor { width: 7%; }
-    .unit-price-list .unit-price-table .col-expense { width: 7%; }
-    .unit-price-list .unit-price-table .col-total { width: 8%; }
-    .unit-price-list .unit-price-table .col-note { width: 9%; }
-    .unit-price-list .unit-price-table .col-edit { width: 5%; }
+    .unit-price-list .unit-price-table .col-material { width: 10%; }
+    .unit-price-list .unit-price-table .col-labor { width: 10%; }
+    .unit-price-list .unit-price-table .col-expense { width: 10%; }
+    .unit-price-list .unit-price-table .col-total { width: 10%; }
+    .unit-price-list .unit-price-table .col-note { width: 6%; }
 
     .unit-price-list .unit-price-table th,
     .unit-price-list .unit-price-table td {
-        padding: 2px 4px;
-        border: 1px solid #cbd5e1;
+        padding: 2px 2px 2px 12px;
+        border: 1px solid #000;
         vertical-align: middle;
         box-sizing: border-box;
-    }
-
-    .unit-price-list .unit-price-table th:last-child,
-    .unit-price-list .unit-price-table td:last-child {
-        padding-right: 0;
+        font-size: inherit;
+        font-weight: normal;
     }
 
     .unit-price-list .unit-price-table th {
-        background: #f1f5f9;
-        color: #475569;
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1.2;
+        background: transparent;
         text-align: center;
+    }
+
+    .unit-price-list .unit-price-table tbody tr {
+        cursor: pointer;
+    }
+
+    .unit-price-list .unit-price-table tbody tr:hover {
+        background: #f1f5f9;
+    }
+
+    .unit-price-list .unit-price-table td.text-right {
+        padding-right: 12px;
     }
 
     .unit-price-list .unit-price-value {
         display: block;
         width: 100%;
         min-width: 0;
-        color: #4b5563;
-        padding: 5px 6px;
         box-sizing: border-box;
+        overflow-wrap: anywhere;
     }
 
     .unit-price-list .text-center {
@@ -119,21 +127,12 @@
         text-align: left;
     }
 
-    .unit-price-list .edit-btn {
-        color: inherit;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .unit-price-list .edit-cell {
-        text-align: center;
-    }
 </style>
 
 
 
 <div class="unit-price-list" x-data="unitPriceList()" x-init="init()" id="print-container"
-    style="margin-left: -140px; width: calc(100% + 140px);">
+    style="margin-left: -160px; width: calc(100% + 160px);">
     <h1>일위대가 목록</h1>
     <div class="toolbar">
         <label for="unitPriceProject">프로젝트:</label>
@@ -159,29 +158,23 @@
             <col class="col-expense">
             <col class="col-total">
             <col class="col-note">
-            <col class="col-edit">
         </colgroup>
         <thead>
             <tr>
                 <template x-for="col in columns" :key="col.key">
                     <th scope="col" x-text="col.label"></th>
                 </template>
-                <th scope="col">편집</th>
             </tr>
         </thead>
         <tbody>
             <template x-for="row in rows" :key="row.key">
-                <tr>
+                <tr @dblclick="handleOptionLink(row)">
                     <template x-for="col in columns" :key="col.key">
-                        <td>
+                        <td :class="{ 'text-right': col.valueClass.includes('text-right') }">
                             <span :class="col.valueClass" x-text="getRowValue(row, col)"
                                 :aria-label="col.label" :title="getRowValue(row, col)"></span>
                         </td>
                     </template>
-                    <td class="edit-cell">
-                        <a href="#" class="edit-btn" x-show="row.item.type && row.item.type !== '일반'"
-                            @click.prevent="handleOptionLink(row)">수정</a>
-                    </td>
                 </tr>
             </template>
         </tbody>

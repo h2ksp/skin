@@ -1,35 +1,71 @@
 <style>
     .project-drop-zone {
-        width: 120px;
-        height: 120px;
+        width: 300px;
+        max-width: 100%;
+        min-height: 88px;
         box-sizing: border-box;
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 8px;
-        border: 1px dashed #aaa;
+        gap: 14px;
+        margin-bottom: 16px;
+        padding: 16px;
+        border: 1px dashed #94a3b8;
         border-radius: 12px;
-        color: #666;
-        font-size: 13px;
-        text-align: center;
+        background: #f8fafc;
+        color: #475569;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        cursor: pointer;
+        transition: border-color 0.15s, background-color 0.15s;
     }
 
-    .project-drop-zone>* {
+    .project-drop-zone>*:not(input) {
         pointer-events: none;
     }
 
+    .project-drop-zone:hover,
+    .project-drop-zone:focus-within,
     .project-drop-zone.is-dragging {
-        border-color: #555;
-        background: #f5f5f5;
+        border-color: #3b82f6;
+        background: #dbeafe;
     }
 
-    .active-box {
-        margin: 18px 0;
+    .project-drop-zone input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
-    #activeDisplay {
-        font-weight: bold;
+    .project-drop-icon {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .project-drop-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .project-drop-text strong {
+        color: #1e293b;
+        font-size: 14px;
+    }
+
+    .project-drop-text span {
+        color: #64748b;
     }
 
     .input-row {
@@ -54,34 +90,62 @@
         width: 100%;
         border-collapse: collapse;
         table-layout: fixed;
+        border: 1px solid #000;
+        padding: 0;
+        color: #1e293b;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
     }
 
+    #projectTable th,
     #projectTable td {
-        border: none;
-        padding: 0 2px;
+        border: 1px solid #000;
+        padding: 2px 2px 2px 12px;
         vertical-align: middle;
+        box-sizing: border-box;
+        font-size: inherit;
+        font-weight: normal;
+        overflow-wrap: anywhere;
     }
 
-    .tbl-num {
-        width: 30px;
-        color: #666;
-        text-align: left;
+    #projectTable th {
+        background: transparent;
+        text-align: center;
     }
 
-    .is-active-project {
-        font-weight: bold;
+    #projectTable tbody tr:hover {
+        background: #f1f5f9;
     }
 
-    table button {
+    #projectTable tbody tr.project-row {
         cursor: pointer;
     }
 
-    .btn-group {
-        display: inline-flex;
+    #projectTable tbody tr.is-selected {
+        background: #dbeafe;
+    }
+
+    #projectTable td.tbl-num {
+        text-align: center;
+        padding-left: 2px;
+    }
+
+    .project-list-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .project-list-actions {
+        display: flex;
+        flex-wrap: wrap;
         gap: 4px;
-        white-space: nowrap;
-        justify-content: flex-end;
-        width: 100%;
     }
 </style>
 
@@ -89,24 +153,22 @@
 
 <div x-data="projectManager()" id="print-container">
 
-    <h1>새 프로젝트</h1>
-
-    <div class="project-drop-zone" x-data="{ dragging: false }" :class="{ 'is-dragging': dragging }"
+    <label class="project-drop-zone" x-data="{ dragging: false }" :class="{ 'is-dragging': dragging }"
         @dragenter.prevent="dragging = true" @dragover.prevent @dragleave.prevent="dragging = false"
         @drop.prevent="dragging = false; importProject($event)">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
-            <path d="M12 16V8m-3 3 3-3 3 3" />
-        </svg>
-        <span>프로젝트<br>여기에 놓기</span>
-    </div>
-
-    <!-- 현재 활성 프로젝트 표시 -->
-    <div class="active-box">
-        <span>현재 활성: </span>
-        <span id="activeDisplay" x-text="option.activeProject || '선택된 프로젝트 없음'"></span>
-    </div>
+        <input type="file" accept=".json,application/json" @change="importProject($event)">
+        <div class="project-drop-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 16V4m-4 4 4-4 4 4" />
+                <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
+        </div>
+        <div class="project-drop-text">
+            <strong>프로젝트 가져오기</strong>
+            <span>JSON 파일을 놓거나 클릭하여 선택</span>
+        </div>
+    </label>
 
     <!-- 프로젝트 입력 폼 및 샘플 추가 버튼 -->
     <div class="input-row" x-data="{ newName: '' }">
@@ -119,45 +181,53 @@
 
     <!-- 프로젝트 목록 테이블 -->
     <div style="margin-top: 50px;">
-        <div class="tbl-text">프로젝트 목록</div>
+        <div class="project-list-heading">
+            <div class="project-list-actions">
+                <button type="button" @click="moveUp(selectedIndex)"
+                    :disabled="selectedIndex === null || selectedIndex === 0" aria-label="위로 이동">▲</button>
+                <button type="button" @click="moveDown(selectedIndex)"
+                    :disabled="selectedIndex === null || selectedIndex === option.projectList.length - 1"
+                    aria-label="아래로 이동">▼</button>
+                <button type="button" @click="editProject(option.projectList[selectedIndex])"
+                    :disabled="selectedIndex === null">이름변경</button>
+                <button type="button" @click="downloadProject(option.projectList[selectedIndex])"
+                    :disabled="selectedIndex === null">파일저장</button>
+                <button type="button" @click="deleteProject(option.projectList[selectedIndex])"
+                    :disabled="selectedIndex === null">삭제</button>
+            </div>
+        </div>
         <table id="projectTable">
+            <colgroup>
+                <col style="width: 50px;">
+                <col>
+            </colgroup>
+            <thead>
+                <tr>
+                    <th scope="col">번호</th>
+                    <th scope="col">프로젝트명</th>
+                </tr>
+            </thead>
             <tbody id="projectList">
                 <template x-for="(project, index) in option.projectList" :key="project">
-                    <tr>
+                    <tr class="project-row" :class="{ 'is-selected': selectedIndex === index }" tabindex="0"
+                        role="button" :aria-pressed="selectedIndex === index" @click="toggleProjectSelection(index)"
+                        @keydown.enter.prevent="toggleProjectSelection(index)"
+                        @keydown.space.prevent="toggleProjectSelection(index)">
                         <!-- 1. 순번 -->
                         <td class="tbl-num" x-text="(index + 1) + '.'"></td>
 
                         <!-- 2. 프로젝트 이름 -->
                         <td>
-                            <div class="tbl-text" :class="{ 'is-active-project': project === option.activeProject }"
-                                x-text="project"></div>
+                            <div x-text="project"></div>
                         </td>
 
-                        <!-- 3. 선택, 편집, 다운로드, 삭제 버튼 -->
-                        <td style="width: 230px; text-align: right;">
-                            <div class="btn-group">
-                                <button @click="setActive(project)">선택</button>
-                                <button @click="editProject(project)">편집</button>
-                                <button @click="downloadProject(project)">파일저장</button>
-                                <button @click="deleteProject(project)">삭제</button>
-                            </div>
-                        </td>
-
-                        <!-- 4. 위아래(▲, ▼) 버튼 -->
-                        <td style="width: 90px; text-align: right;">
-                            <div class="btn-group">
-                                <button @click="moveUp(index)" :disabled="index === 0">▲</button>
-                                <button @click="moveDown(index)"
-                                    :disabled="index === option.projectList.length - 1">▼</button>
-                            </div>
-                        </td>
                     </tr>
                 </template>
 
                 <!-- 등록된 프로젝트가 없을 때 -->
                 <template x-if="option.projectList.length === 0">
                     <tr>
-                        <td colspan="4" style="color: gray; font-size: 17px; padding: 6px 2px;">등록된 프로젝트가 없습니다.</td>
+                        <td colspan="2">등록된 프로젝트가 없습니다.</td>
                     </tr>
                 </template>
             </tbody>
@@ -182,6 +252,7 @@
         const storedCost = readStoredObject('cost');
 
         return {
+            selectedIndex: null,
             option: {
                 projectList: [],
                 activeProject: null,
@@ -189,6 +260,10 @@
             },
 
             costData: storedCost,
+
+            toggleProjectSelection(index) {
+                this.selectedIndex = this.selectedIndex === index ? null : index;
+            },
 
             init() {
                 if (!Array.isArray(this.option.projectList)) {
@@ -237,8 +312,9 @@
             },
 
             async importProject(event) {
-                const files = event?.dataTransfer?.files;
-                if (!files || files.length !== 1) {
+                const files = Array.from(event?.dataTransfer?.files || event?.target?.files || []);
+                if (event?.target?.type === 'file') event.target.value = '';
+                if (files.length !== 1) {
                     alert('프로젝트 JSON 파일을 하나씩 놓아주세요.');
                     return;
                 }
@@ -456,6 +532,7 @@
                 if (!confirm(`"${name}" 프로젝트를 삭제할래?`)) return;
 
                 delete this.costData[name];
+                if (this.option.projectList[this.selectedIndex] === name) this.selectedIndex = null;
                 this.option.projectList = this.option.projectList.filter(p => p !== name);
 
                 if (this.option.activeProject === name) {
@@ -470,6 +547,8 @@
                 const temp = list[index];
                 list[index] = list[index - 1];
                 list[index - 1] = temp;
+                if (this.selectedIndex === index) this.selectedIndex--;
+                else if (this.selectedIndex === index - 1) this.selectedIndex++;
                 this.saveAll();
             },
 
@@ -479,11 +558,8 @@
                 const temp = list[index];
                 list[index] = list[index + 1];
                 list[index + 1] = temp;
-                this.saveAll();
-            },
-
-            setActive(name) {
-                this.option.activeProject = name;
+                if (this.selectedIndex === index) this.selectedIndex++;
+                else if (this.selectedIndex === index + 1) this.selectedIndex--;
                 this.saveAll();
             }
         };

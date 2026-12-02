@@ -1,0 +1,13 @@
+{
+    "samples": [
+        {
+            "id": "sample-project",
+            "name": "샘플프로젝트",
+            "category": "건축",
+            "description": "공종별 내역서와 적용기준을 포함한 예시 프로젝트입니다.",
+            "includes": "가설공사, 토공 및 지정공사 등",
+            "file": "sample_Project.json",
+            "projectKey": "샘플프로젝트"
+        }
+    ]
+}

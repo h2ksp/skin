@@ -1,0 +1,285 @@
+<style>
+    body {
+        margin: 0;
+    }
+
+    #print-container {
+        position: relative;
+        z-index: 200;
+    }
+
+    .machine-price-list {
+        color: #1e293b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    .machine-price-list .toolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+        padding: 5px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f9f9f9e7;
+    }
+
+    .machine-price-list select {
+        min-width: 180px;
+        padding: 5px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        background: white;
+        font-family: inherit;
+        font-size: 0.9rem;
+    }
+
+    .machine-price-list .status {
+        margin: 12px 0;
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .machine-price-list table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        border: 1px solid #000;
+        padding: 0;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
+    }
+
+    @media print {
+        .machine-price-list table {
+            font-size: 0.6rem;
+        }
+    }
+
+    .machine-price-list .col-unit { width: 5%; }
+    .machine-price-list .col-material,
+    .machine-price-list .col-labor,
+    .machine-price-list .col-expense,
+    .machine-price-list .col-total { width: 10%; }
+    .machine-price-list .col-note { width: 6%; }
+
+    .machine-price-list th,
+    .machine-price-list td {
+        padding: 2px 2px 2px 12px;
+        border: 1px solid #000;
+        vertical-align: middle;
+        box-sizing: border-box;
+        font-size: inherit;
+        font-weight: normal;
+    }
+
+    .machine-price-list th {
+        background: transparent;
+        text-align: center;
+    }
+
+    .machine-price-list tbody tr {
+        cursor: pointer;
+    }
+
+    .machine-price-list tbody tr:hover {
+        background: #f1f5f9;
+    }
+
+    .machine-price-list td.text-right {
+        padding-right: 12px;
+    }
+
+    .machine-price-list .value {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    .machine-price-list .text-left { text-align: left; }
+    .machine-price-list .text-center { text-align: center; }
+    .machine-price-list .text-right { text-align: right; }
+
+</style>
+
+<div class="machine-price-list" x-data="machinePriceList()" id="print-container"
+    style="margin-left: -160px; width: calc(100% + 160px);">
+    <h1>중기단가 산출리스트</h1>
+    <div class="toolbar">
+        <label for="machinePriceProject">프로젝트:</label>
+        <select id="machinePriceProject" x-model="activeProject" @change="saveActiveProject()">
+            <option value="">프로젝트 선택</option>
+            <template x-for="project in projectList" :key="project">
+                <option :value="project" x-text="project"></option>
+            </template>
+        </select>
+    </div>
+
+    <div class="status" x-text="statusMessage"></div>
+
+    <table x-show="rows.length > 0">
+        <colgroup>
+            <col>
+            <col>
+            <col class="col-unit">
+            <col class="col-material">
+            <col class="col-labor">
+            <col class="col-expense">
+            <col class="col-total">
+            <col class="col-note">
+        </colgroup>
+        <thead>
+            <tr>
+                <template x-for="col in columns" :key="col.key">
+                    <th scope="col" x-text="col.label"></th>
+                </template>
+            </tr>
+        </thead>
+        <tbody>
+            <template x-for="row in rows" :key="row.key">
+                <tr @dblclick="openItem(row)">
+                    <template x-for="col in columns" :key="col.key">
+                        <td :class="{ 'text-right': col.align === 'text-right' }">
+                            <span class="value" :class="col.align" x-text="row.item[col.key] ?? ''"
+                                :aria-label="col.label" :title="row.item[col.key] ?? ''"></span>
+                        </td>
+                    </template>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function machinePriceList() {
+        return {
+            projectList: [],
+            activeProject: '',
+            costData: {},
+
+            init() {
+                try {
+                    this.costData = JSON.parse(localStorage.getItem('cost') || '{}');
+                    const option = JSON.parse(localStorage.getItem('option') || '{}');
+                    const projects = Object.keys(this.costData);
+                    this.projectList = Array.isArray(option.projectList)
+                        ? option.projectList.filter(project => projects.includes(project))
+                        : [];
+                    projects.forEach(project => {
+                        if (!this.projectList.includes(project)) this.projectList.push(project);
+                    });
+                    this.activeProject = this.projectList.includes(option.activeProject)
+                        ? option.activeProject
+                        : this.projectList[0] || '';
+                } catch (error) {
+                    console.error('중기단가 목록을 불러오지 못했습니다.', error);
+                    alert('중기단가 목록을 불러오지 못했습니다. 저장된 데이터를 확인해 주세요.');
+                }
+            },
+
+            saveActiveProject() {
+                try {
+                    const option = JSON.parse(localStorage.getItem('option') || '{}');
+                    option.activeProject = this.activeProject;
+                    localStorage.setItem('option', JSON.stringify(option));
+                } catch (error) {
+                    console.error('프로젝트 선택을 저장하지 못했습니다.', error);
+                    alert('프로젝트 선택을 저장하지 못했습니다.');
+                }
+            },
+
+            get columns() {
+                return [
+                    { label: '품명', key: '품명', align: 'text-left' },
+                    { label: '규격', key: '규격', align: 'text-left' },
+                    { label: '단위', key: '단위', align: 'text-center' },
+                    { label: '재료비', key: '재료비단가', align: 'text-right' },
+                    { label: '노무비', key: '노무비단가', align: 'text-right' },
+                    { label: '경비', key: '경비단가', align: 'text-right' },
+                    { label: '합계', key: '단가합계', align: 'text-right' },
+                    { label: '비고', key: '비고', align: 'text-left' }
+                ];
+            },
+
+            get rows() {
+                const data = this.costData?.[this.activeProject]?.공종별내역서;
+                const rows = [];
+                const visit = (value, path) => {
+                    if (Array.isArray(value)) {
+                        value.forEach((item, index) => visit(item, [...path, index]));
+                    } else if (value && typeof value === 'object') {
+                        if (String(value.type ?? '').trim() === '건설기계') {
+                            rows.push({ item: value, path, key: JSON.stringify(path) });
+                        }
+                        if (Array.isArray(value.children)) visit(value.children, path);
+                    }
+                };
+                visit(data, []);
+                return rows;
+            },
+
+            get statusMessage() {
+                if (!this.activeProject) return '프로젝트를 선택해 주세요.';
+                return this.rows.length ? `건설기계 ${this.rows.length}건` : '건설기계 항목이 없습니다.';
+            },
+
+            openItem(row) {
+                try {
+                    if (row.path.length < 3 || !row.path.every(Number.isSafeInteger)) {
+                        throw new Error('항목 위치가 올바르지 않습니다.');
+                    }
+                    const projects = JSON.parse(localStorage.getItem('cost') || '{}');
+                    let target = projects[this.activeProject]?.공종별내역서?.[row.path[0]]?.[row.path[1]];
+                    for (const index of row.path.slice(2)) {
+                        target = target?.children?.[index];
+                    }
+                    if (JSON.stringify(target) !== JSON.stringify(row.item)) {
+                        throw new Error('선택한 항목이 변경되었습니다. 새로고침 후 다시 수정해 주세요.');
+                    }
+                    if (target.children != null && (!Array.isArray(target.children) ||
+                        target.children.some(child => !child || typeof child !== 'object' ||
+                            Array.isArray(child) || (!child.운전경비 && !child.시간당작업량)))) {
+                        throw new Error('기계 산출근거 형식이 아닙니다. 항목추가 화면에서 수정해 주세요.');
+                    }
+                    const option = JSON.parse(localStorage.getItem('option') || '{}');
+                    if (!option || typeof option !== 'object' || Array.isArray(option)) {
+                        throw new Error('option 데이터 형식이 올바르지 않습니다.');
+                    }
+                    const machineData = option.machineData ?? {};
+                    if (typeof machineData !== 'object' || Array.isArray(machineData)) {
+                        throw new Error('기계 데이터 형식이 올바르지 않습니다.');
+                    }
+                    option.activeProject = this.activeProject;
+                    option.machineData = {
+                        ...machineData,
+                        activeMode: 'edit-estimate',
+                        edit: target,
+                        estimateEdit: {
+                            projectKey: this.activeProject,
+                            categoryKey: row.path.slice(0, 2).join('-'),
+                            subItemKey: row.path.slice(2, -1).join('-'),
+                            rowIndex: row.path[row.path.length - 1],
+                            original: JSON.stringify(target)
+                        }
+                    };
+                    delete option.machineData.activeSource;
+                    delete option.machineData.editOriginPath;
+                    option.redirect = window.location.href;
+                    const editUrl = new URL('https://study-with-words.blogspot.com/2026/10/blog-post_12.html?group=group3&sub=sub3');
+                    editUrl.searchParams.set('edit', 'estimate');
+                    localStorage.setItem('option', JSON.stringify(option));
+                    window.location.href = editUrl.href;
+                } catch (error) {
+                    console.error('중기단가 항목을 열지 못했습니다.', error);
+                    alert(`중기단가 항목을 열지 못했습니다: ${error.message}`);
+                }
+            }
+        };
+    }
+</script>

@@ -1,0 +1,200 @@
+<style>
+    .machine-register-list {
+        margin-left: -160px;
+        width: calc(100% + 160px);
+        color: #1e293b;
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    .machine-register-list .list-heading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .machine-register-list .list-heading button {
+        margin-left: auto;
+    }
+
+    .machine-register-list table {
+        width: 100%;
+        margin-top: 16px;
+        table-layout: fixed;
+        border-collapse: collapse;
+        border: 1px solid #000;
+        padding: 0;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
+    }
+
+    @media print {
+        .machine-register-list table {
+            font-size: 0.6rem;
+        }
+    }
+
+    .machine-register-list .col-unit { width: 5%; }
+    .machine-register-list .col-material,
+    .machine-register-list .col-labor,
+    .machine-register-list .col-expense,
+    .machine-register-list .col-total { width: 10%; }
+
+    .machine-register-list th,
+    .machine-register-list td {
+        padding: 2px 2px 2px 12px;
+        border: 1px solid #000;
+        vertical-align: middle;
+        box-sizing: border-box;
+        font-size: inherit;
+        font-weight: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .machine-register-list th {
+        background: transparent;
+        text-align: center;
+    }
+
+    .machine-register-list tbody tr {
+        cursor: pointer;
+    }
+
+    .machine-register-list tbody tr:hover {
+        background: #f1f5f9;
+    }
+
+    .machine-register-list tbody tr.selected-row {
+        background: #dbeafe;
+    }
+
+    .machine-register-list .text-center {
+        text-align: center;
+    }
+
+    .machine-register-list .text-right {
+        padding-right: 12px;
+        text-align: right;
+    }
+
+</style>
+
+
+<div class="machine-register-list" x-data="myDataList()">
+    <div class="list-heading">
+        <div id="title">나의데이터 (중기단가)</div>
+        <button type="button" @click="removeSelected()" :disabled="selectedIndex === null">삭제</button>
+    </div>
+    <table x-show="machineItems.length > 0">
+        <colgroup>
+            <col>
+            <col>
+            <col class="col-unit">
+            <col class="col-material">
+            <col class="col-labor">
+            <col class="col-expense">
+            <col class="col-total">
+        </colgroup>
+        <thead>
+            <tr>
+                <th scope="col">품명</th>
+                <th scope="col">규격</th>
+                <th scope="col">단위</th>
+                <th scope="col">재료비</th>
+                <th scope="col">노무비</th>
+                <th scope="col">경비</th>
+                <th scope="col">합계</th>
+            </tr>
+        </thead>
+        <tbody>
+            <template x-for="row in machineItems" :key="row._idx">
+                <tr @click="selectItem(row._idx)" @dblclick="goEdit(row)"
+                    :class="{ 'selected-row': selectedIndex === row._idx }">
+                    <td x-text="row.품명 ?? row.name ?? ''"></td>
+                    <td x-text="row.규격 ?? row.spec ?? ''"></td>
+                    <td class="text-center" x-text="row.단위 ?? row.unit ?? ''"></td>
+                    <td class="text-right" x-text="row.재료비 ?? ''"></td>
+                    <td class="text-right" x-text="row.노무비 ?? ''"></td>
+                    <td class="text-right" x-text="row.경비 ?? ''"></td>
+                    <td class="text-right" x-text="row.합계 ?? row.price ?? ''"></td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('myDataList', () => ({
+            rawList: [],
+            machineItems: [],
+            selectedIndex: null,
+            editPageUrl: 'https://study-with-words.blogspot.com/2026/10/blog-post_12.html?group=group3&sub=sub3',
+            init() {
+                this.load();
+            },
+            load() {
+                try {
+                    const opt = JSON.parse(localStorage.getItem('option') || '{}');
+                    this.rawList = Array.isArray(opt['나의데이터']) ? opt['나의데이터'] : [];
+                } catch (e) {
+                    this.rawList = [];
+                }
+                this.rebuildList();
+            },
+            rebuildList() {
+                this.machineItems = this.rawList
+                    .map((item, idx) => ({ ...item, _idx: idx }))
+                    .filter(item => String(item.type ?? '').trim() === '건설기계');
+            },
+            selectItem(index) {
+                this.selectedIndex = this.selectedIndex === index ? null : index;
+            },
+            goEdit(row) {
+                const target = this.rawList[row._idx];
+                if (!target) return;
+
+                const opt = JSON.parse(localStorage.getItem('option') || '{}');
+                const currentMachineData =
+                    opt.machineData && typeof opt.machineData === 'object' ? opt.machineData : {};
+
+                opt.machineData = {
+                    ...currentMachineData,
+                    activeMode: `edit-${row._idx}`,
+                    edit: JSON.parse(JSON.stringify(target))
+                };
+
+                delete opt.machineData.activeSource;
+                delete opt.machineData.editOriginPath;
+                opt.redirect = window.location.href;
+                localStorage.setItem('option', JSON.stringify(opt));
+                const editUrl = new URL(this.editPageUrl);
+                editUrl.searchParams.set('edit', row._idx);
+                location.href = editUrl.href;
+            },
+            removeSelected() {
+                if (this.selectedIndex === null) return;
+                if (!confirm('정말 삭제할까?')) return;
+                try {
+                    const opt = JSON.parse(localStorage.getItem('option') || '{}');
+                    if (!Array.isArray(opt['나의데이터']) ||
+                        JSON.stringify(opt['나의데이터']) !== JSON.stringify(this.rawList)) {
+                        throw new Error('데이터가 변경되었습니다. 새로고침 후 다시 선택해 주세요.');
+                    }
+                    opt['나의데이터'].splice(this.selectedIndex, 1);
+                    localStorage.setItem('option', JSON.stringify(opt));
+                    this.rawList = opt['나의데이터'];
+                    this.selectedIndex = null;
+                    this.rebuildList();
+                } catch (error) {
+                    console.error('기계 삭제 실패:', error);
+                    alert(`기계를 삭제하지 못했습니다: ${error.message}`);
+                }
+            }
+        }));
+    });
+</script>

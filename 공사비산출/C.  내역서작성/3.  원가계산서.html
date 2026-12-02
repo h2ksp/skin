@@ -402,6 +402,8 @@
         <button type="button" class="open-popup-button" @click="openPopup()">팝업으로 열기</button>
     </div>
 
+    <div x-show="!activeProject">프로젝트를 선택해주세요.</div>
+
     <div class="tables-wrapper" id="print-container" x-data="{ s: null }" x-effect="s = summary(activeProject)">
         <table class="my-table" x-show="s">
             <colgroup class="print-width-columns">
@@ -1021,10 +1023,19 @@
 
             init() {
                 this.projectList = Object.keys(this.cost);
-                const savedProject = localStorage.getItem('activeProject');
+                const option = JSON.parse(localStorage.getItem('option') || '{}');
+                const legacyProject = localStorage.getItem('activeProject');
+                const savedProject = option.activeProject ?? legacyProject;
                 this.activeProject = this.projectList.includes(savedProject)
                     ? savedProject
                     : (this.projectList[0] || '');
+                if (legacyProject !== null) {
+                    if (option.activeProject == null && this.projectList.includes(legacyProject)) {
+                        option.activeProject = legacyProject;
+                        localStorage.setItem('option', JSON.stringify(option));
+                    }
+                    localStorage.removeItem('activeProject');
+                }
                 this.loadRates();
                 this.lastSavedCost = JSON.stringify(this.cost);
 
@@ -1093,7 +1104,7 @@
                 this.lastSyncedCost = serializedCost;
                 this.cost = updatedCost;
                 this.projectList = updatedProjects;
-                if (!this.projectList.includes(this.activeProject)) {
+                if (this.activeProject && !this.projectList.includes(this.activeProject)) {
                     this.activeProject = this.projectList[0];
                 }
                 this.loadRates();
@@ -1129,7 +1140,6 @@
             },
 
             saveActiveProject() {
-                localStorage.setItem('activeProject', this.activeProject || '');
                 const option = JSON.parse(localStorage.getItem('option') || '{}');
                 option.activeProject = this.activeProject || '';
                 localStorage.setItem('option', JSON.stringify(option));

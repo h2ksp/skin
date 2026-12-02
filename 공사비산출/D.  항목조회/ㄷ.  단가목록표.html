@@ -10,13 +10,9 @@
 
     .unit-price-list {
         color: #1e293b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 0.85rem;
         text-align: left;
-    }
-
-    .unit-price-list,
-    .unit-price-list * {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     .unit-price-list .toolbar {
@@ -52,14 +48,13 @@
     }
 
     .unit-price-list select {
-
         min-width: 180px;
-        padding: 5px;
-        border: 1px solid #d1d5db;
+        padding: 5px 8px;
+        border: 1px solid #cbd5e1;
         border-radius: 4px;
         background: white;
         font-family: inherit;
-        font-size: inherit;
+        font-size: 0.9rem;
     }
 
     .unit-price-list .status-bar {
@@ -82,43 +77,50 @@
         width: 100%;
         table-layout: fixed;
         border-collapse: collapse;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #000;
+        padding: 0;
+        font-family: "HCRBatang", "HCR Batang", "Batang", "바탕", serif;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: none;
+        transform: scaleY(1.1);
+        transform-origin: top;
+    }
+
+    @media print {
+        .unit-price-list .unit-price-table {
+            font-size: 0.6rem;
+        }
     }
 
     .unit-price-list .unit-price-table .col-category { width: 5%; }
-    
     .unit-price-list .unit-price-table .col-unit { width: 5%; }
-    .unit-price-list .unit-price-table .col-material { width: 7%; }
-    .unit-price-list .unit-price-table .col-labor { width: 7%; }
-    .unit-price-list .unit-price-table .col-expense { width: 7%; }
-    .unit-price-list .unit-price-table .col-total { width: 8%; }
-    .unit-price-list .unit-price-table .col-note { width: 9%; }
+    .unit-price-list .unit-price-table .col-material { width: 10%; }
+    .unit-price-list .unit-price-table .col-labor { width: 10%; }
+    .unit-price-list .unit-price-table .col-expense { width: 10%; }
+    .unit-price-list .unit-price-table .col-total { width: 10%; }
+    .unit-price-list .unit-price-table .col-note { width: 6%; }
 
     .unit-price-list .unit-price-table th,
     .unit-price-list .unit-price-table td {
-        padding: 2px 4px;
-        border: 1px solid #cbd5e1;
+        padding: 2px 2px 2px 12px;
+        border: 1px solid #000;
         vertical-align: middle;
         box-sizing: border-box;
-    }
-
-    .unit-price-list .unit-price-table th:last-child,
-    .unit-price-list .unit-price-table td:last-child {
-        padding-right: 0;
+        font-size: inherit;
+        font-weight: normal;
     }
 
     .unit-price-list .unit-price-table th {
-        background: #f1f5f9;
-        color: #475569;
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1.2;
+        background: transparent;
         text-align: center;
     }
 
+    .unit-price-list .unit-price-table td.text-right {
+        padding-right: 12px;
+    }
+
     .unit-price-list .unit-price-category {
-        color: #475569;
-        font-size: 0.75rem;
         text-align: center;
         white-space: nowrap;
     }
@@ -127,26 +129,23 @@
         display: block;
         width: 100%;
         min-width: 0;
-        border: 1px solid transparent;
-        border-radius: 2px;
+        border: 0;
+        border-radius: 0;
         background: transparent;
+        font-family: inherit;
         font-size: inherit;
+        font-weight: normal;
         font-style: normal;
-        height: 30px;
-        color: #4b5563;
-        padding: 5px 6px;
+        height: 1.45em;
+        line-height: inherit;
+        color: inherit;
+        padding: 0;
         box-sizing: border-box;
     }
 
     .unit-price-list .field-input:focus {
-        border-color: #93c5fd;
         outline: none;
-    }
-
-    .unit-price-list .field-input[readonly] {
-        background: transparent;
-        border-color: transparent;
-        color: #4b5563;
+        box-shadow: none;
     }
 
     .unit-price-list .text-center {
@@ -159,10 +158,6 @@
 
     .unit-price-list .text-left {
         text-align: left;
-    }
-
-    .unit-price-list .field-money {
-        color: #4b5563;
     }
 
 </style>
@@ -245,7 +240,7 @@
                 <tr>
                     <td class="unit-price-category" x-text="row.category"></td>
                     <template x-for="col in columns" :key="col.key">
-                        <td>
+                        <td :class="{ 'text-right': col.inputClass.includes('text-right') }">
                             <input type="text" :class="col.inputClass" :value="getRowValue(row, col)"
                                 :readonly="col.readonly" :aria-label="col.label" :title="col.label"
                                 @input="!col.readonly && updateGroupedField(row, col, $event)">
