@@ -1,0 +1,73 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        2-1-4 PVC덕트 설치('24년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '2-1-4 PVC덕트 설치('24년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            2-1-4 PVC덕트 설치('24년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+                <th style="width: 25%">시공량(㎡)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    덕 트 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>인
+                </td>
+                <td>
+                    3<br>1
+                </td>
+                <td>15</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 제작이 완료된 상태의 PVC덕트(호칭두께 3mm)를 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 지지물 설치, 보강재 설치, 덕트의 접합 및 설치 작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>덕트의 절단, 가공 및 보온은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>공구손료 및 경장비(드릴 등)의 기계경비는 인력품의 2%를 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>벽체통과 구간의 콘크리트 깨기(쪼아내기) 등이 필요한 경우에는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="PVC덕트" %}
+{% endblock %}

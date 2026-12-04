@@ -1,0 +1,55 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-3-2 경유보일러 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-3-2 경유보일러 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-3-2 경유보일러 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">규 격</th>
+                <th>배관공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    15,000 Kcal/hr
+                </td>
+                <td>
+                    1.00
+                </td>
+                <td>
+                    0.39
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>수압시험, 시운전품은 본 품에 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>소운반은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="경유보일러" %}
+{% endblock %}

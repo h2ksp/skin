@@ -1,0 +1,71 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-4-1 부대철골 설치('08, '18년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-4-1 부대철골 설치('08, '18년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-4-1 부대철골 설치('08, '18년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(ton당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구 분</th>
+                <th>규 격</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    철 골 공<br>
+                    특 별 인 부
+                </td>
+                <td></td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    1.67<br>
+                    0.42
+                </td>
+            </tr>
+            <tr>
+                <td>크 레 인</td>
+                <td>50ton</td>
+                <td>hr</td>
+                <td>2.50</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 중도리, 띠장, 캐노피 등 철골공사와 병행하여 시공되는 부대철골의 설치를 기준한 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 현장설치 및 볼트조임 작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>장비의 규격은 작업여건(작업범위, 위치 등)에 따라 변경할 수 있다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="부대철골 설치" %}
+{% endblock %}

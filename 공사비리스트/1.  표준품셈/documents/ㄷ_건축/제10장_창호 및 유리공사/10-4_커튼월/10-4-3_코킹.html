@@ -1,0 +1,79 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-4-3 코킹</h4>
+            <p>('14년 신설, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">코 킹 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>1.15<br>0.07</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 외벽 패널의 줄눈 및 수밀코킹 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 백업재 채움, 마스킹테이프 붙임, 코킹, 보양재 제거 및 마무리 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>비계매기 또는 고소작업차 비용은 필요시 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>
+                    외벽의 높이에 따라 다음 할증률에 의한 품을 가산할 수 있으며 19층 이상인 경우 매 3층마다 4%씩 가산할 수 있다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>
+                                <span style="vertical-align:sub">구 분</span>＼<span style="vertical-align:super">층</span>
+                            </th>
+                            <th>1~3층</th>
+                            <th>4~6층</th>
+                            <th>7~9층</th>
+                            <th style="width: 13%">10~12층</th>
+                            <th style="width: 13%">13~15층</th>
+                            <th style="width: 13%">16~18층</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>할증률(%)</td>
+                            <td>0</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>16</td>
+                            <td>20</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="코킹(" %}
+{% endblock %}

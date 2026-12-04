@@ -1,0 +1,54 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        4-2-5 레인지후드 설치('96년 신설, '16년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '4-2-5 레인지후드 설치('96년 신설, '16년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            4-2-5 레인지후드 설치('96년 신설, '16년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2" style="width: 25%">구 분</th>
+                <th rowspan="2" style="width: 25%">단 위</th>
+                <th colspan="2">수 량</th>
+            </tr>
+            <tr>
+                <th>700㎜이하</th>
+                <th>900㎜이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>기 계 설 비 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.119<br>0.038</td>
+                <td>0.142<br>0.046</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 가정용 주방에 설치하는 레인지후드(최대 풍량 6∼12㎥/분) 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 플랙시블 덕트의 연결, 후드 설치, 시운전 및 검사를 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="레인지후드" %}
+{% endblock %}

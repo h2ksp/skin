@@ -1,0 +1,79 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        10-2-1 알람밸브 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '10-2-1 알람밸브 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            10-2-1 알람밸브 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(조당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 24%">구 분</th>
+                <th style="width: 24%">규 격</th>
+                <th>배 관 공(인)</th>
+                <th>보통인부(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>알람밸브</td>
+                <td>
+                    ø 65<br>
+                    80<br>
+                    100<br>
+                    125<br>
+                    150
+                </td>
+                <td>
+                    1,230<br>
+                    1,510<br>
+                    1,660<br>
+                    1,820<br>
+                    2,020
+                </td>
+                <td>
+                    -<br>
+                    -<br>
+                    -<br>
+                    0.190<br>
+                    0.190
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 스프링클러 시스템의 설비별 설치 품 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 소운반, 설비별 설치품을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>경보밸브장치는 자동경종장치, 배수밸브, 작동시험밸브, 압력스위치, 압력계부착 등을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>템퍼스위치결선, 종단저항설치, 주위배관 및 보온은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="알람밸브" %}
+{% endblock %}

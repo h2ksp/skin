@@ -1,0 +1,78 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-3-5 전기보일러 설치('03년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-3-5 전기보일러 설치('03년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-3-5 전기보일러 설치('03년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">규 격</th>
+                <th>보일러공</th>
+                <th>비계공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    135,000kcal (30㎾)
+                </td>
+                <td>
+                    3.8
+                </td>
+                <td>
+                    2.3
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 축열식심야 전기보일러, 실내온도조절기 설치기준으로 시운전 및 소운반이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 팽창탱크, 안전핀, 순환펌프 설치가 포함되었으며, 기초공사, 전선관, 전기배선은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>
+                    사용장비는 다음기준에 따라 적용한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>장 비 명</th>
+                            <th style="width: 33%">규 격</th>
+                            <th style="width: 33%">사 용 기 간</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>트럭탑재형 크레인</td>
+                            <td>5톤</td>
+                            <td>3hr</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="전기보일러" %}
+{% endblock %}

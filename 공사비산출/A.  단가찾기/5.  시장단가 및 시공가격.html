@@ -1,4 +1,51 @@
+<script>
+    if (new URLSearchParams(window.location.search).get('marketPopup') === '1') {
+        document.documentElement.classList.add('market-search-popup');
+    }
+</script>
+
 <style>
+    html.market-search-popup #sidebar-left,
+    html.market-search-popup #sidebar,
+    html.market-search-popup #header,
+    html.market-search-popup .login-btn-area,
+    html.market-search-popup .bottom-love-bar,
+    html.market-search-popup .blogger-labels,
+    html.market-search-popup .open-popup-button {
+        display: none !important;
+    }
+
+    html.market-search-popup #content {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    html.market-search-popup #content-body,
+    html.market-search-popup #right-area {
+        display: block;
+        width: 100%;
+    }
+
+    html.market-search-popup #main {
+        float: none;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    html.market-search-popup .post {
+        margin: 0;
+        padding: 0;
+    }
+
+    html:not(.market-search-popup) .add-to-estimate-button,
+    html:not(.market-search-popup) .search-page-links {
+        display: none;
+    }
+
     .bottom-love-bar {
         visibility: visible;
         opacity: 1;
@@ -10,7 +57,6 @@
     #status {
         margin: 10px 0;
         font-size: 0.9rem;
-        font-weight: 500;
         color: #475569;
     }
 
@@ -28,6 +74,22 @@
         margin-bottom: 8px;
     }
 
+    .sticky-search-controls .search-page-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 0;
+        font-size: 0.85rem;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .search-page-links .cost-estimate-nav-right {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+    }
+
     .search-toolbar-fields {
         display: flex;
         align-items: center;
@@ -40,6 +102,32 @@
         align-items: center;
         gap: 6px;
         margin-left: auto;
+    }
+
+    .result-mode-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .result-mode-bar .open-popup-button {
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: #475569;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    .result-mode-bar .open-popup-button:hover {
+        background: transparent;
+        color: #475569;
+        text-decoration: underline;
     }
 
     .sticky-search-controls {
@@ -159,8 +247,9 @@
             <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
         <span style="line-height: 1.45;">
-            조달청 가격정보입니다.<br>
-            품명 또는 규격을 검색하고 결과를 선택한 뒤 등록하면 나의데이터에 저장됩니다.
+            시장단가 및 시공가격 정보입니다.<br>
+            품명 또는 규격을 검색하고 결과를 선택한 뒤 등록하면 나의데이터에 저장됩니다.<br>
+            팝업에서는 선택한 항목을 열린 항목추가 화면에 바로 추가할 수 있습니다.
         </span>
     </div>
     <span onclick="document.getElementById('noticeBanner').style.display='none'"
@@ -171,6 +260,27 @@
 
 <div x-data="materialSearch">
     <div class="sticky-search-controls">
+
+        <nav class="search-page-links" aria-label="단가 검색 페이지">
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;estimatePopup=1' : '')">표준품셈</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;standardMarketPopup=1' : '')">표준시장단가</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;materialPopup=1' : '')">시설공통자재</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;marketPopup=1' : '')">시장시공가격</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;marketPopup=1' : '')"
+                aria-current="page">시장단가 및 시공가격</a>
+            <span class="cost-estimate-nav-right">
+                <a href="https://study-with-words.blogspot.com/2026/10/blog-post_15.html?group=group3&amp;sub=sub1&amp;myDataPopup=1">나의데이터</a>
+            </span>
+        </nav>
 
         <!-- 1) 상단 검색 툴바 영역 (조달청 가격정보 분류 선택 + 품명/규격 검색) -->
         <div x-show="showSearchBar" class="search-toolbar">
@@ -190,20 +300,21 @@
             <div class="search-toolbar-actions">
                 <button type="button" @click="registerFinalItem(selectedItem)"
                     :disabled="loading || !selectedItem">등록하기</button>
-                <button type="button" @click="help_message()">&nbsp;도움말&nbsp;</button>
+                <button type="button" class="add-to-estimate-button" @click="addToEstimate()"
+                    :disabled="loading || !selectedItem || sendingToEstimate">항목추가</button>
             </div>
         </div>
 
         <!-- 2) 응답결과 모드 선택 바 (라디오 버튼) -->
-        <div x-show="shouldShowRadioBar()" style="margin-bottom: 10px;">
-            <span id="status" x-text="statusMessage"></span>&nbsp;　　&nbsp;
+        <div class="result-mode-bar" x-show="shouldShowRadioBar()">
+            <span id="status" x-text="statusMessage"></span>
             <template x-for="mode in currentApi.resultModes" :key="mode.id">
-                <label x-show="currentApi.resultModes.length > 1"
-                    style="margin-right: 12px; cursor: pointer; font-size: 0.85rem;">
+                <label style="margin-right: 12px; cursor: pointer; font-size: 0.85rem;">
                     <input type="radio" name="result_mode_group" :value="mode.id" x-model="selectedRegType">
                     <span x-text="mode.label"></span>
                 </label>
             </template>
+            <button type="button" class="open-popup-button" @click="openPopup()">팝업으로 열기</button>
         </div>
 
         <nav class="result-pagination" aria-label="검색 결과 페이지" x-show="totalPages > 1">
@@ -252,6 +363,44 @@
 
 <script>
     document.addEventListener('alpine:init', () => {
+        async function sendItemToEstimate(item) {
+            if (typeof BroadcastChannel === 'undefined' || !globalThis.crypto?.randomUUID) {
+                throw new Error('이 브라우저에서는 화면 간 항목 추가를 지원하지 않습니다.');
+            }
+            const channel = new BroadcastChannel('cost-estimate-add');
+            try {
+                const requestId = crypto.randomUUID();
+                const targets = new Set();
+                channel.onmessage = event => {
+                    if (event.data?.type === 'available' && event.data.requestId === requestId) {
+                        targets.add(event.data.targetId);
+                    }
+                };
+                channel.postMessage({ type: 'discover', requestId });
+                await new Promise(resolve => setTimeout(resolve, 500));
+                if (!targets.size) throw new Error('항목추가 페이지를 열고 프로젝트와 공종그룹을 선택해 주세요.');
+                if (targets.size > 1) throw new Error('항목추가 화면이 여러 개 열려 있습니다. 추가할 화면 하나만 남겨 주세요.');
+                const targetId = [...targets][0];
+                const response = await new Promise((resolve, reject) => {
+                    const timeout = setTimeout(() => reject(new Error('추가 결과를 확인하지 못했습니다. 다시 시도하기 전에 내역서를 확인해 주세요.')), 5000);
+                    channel.onmessage = event => {
+                        if (event.data?.type !== 'result' || event.data.requestId !== requestId || event.data.targetId !== targetId) return;
+                        clearTimeout(timeout);
+                        resolve(event.data);
+                    };
+                    try {
+                        channel.postMessage({ type: 'add', requestId, targetId, item: JSON.parse(JSON.stringify(item)) });
+                    } catch (error) {
+                        clearTimeout(timeout);
+                        reject(error);
+                    }
+                });
+                if (!response.success) throw new Error(response.error);
+            } finally {
+                channel.close();
+            }
+        }
+
         const baseColumns = [
             { key: "pblctDate", label: "공고일시", class: "cell-center" },
             { key: "prdnm", label: "품명" },
@@ -318,6 +467,17 @@
 
             init() {
                 this.loadData();
+            },
+
+            openPopup() {
+                const url = new URL(window.location.href);
+                url.searchParams.set('marketPopup', '1');
+                const popup = window.open(url.href, '_blank', 'popup=yes,width=1200,height=800');
+                if (!popup) {
+                    alert('팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.');
+                    return;
+                }
+                popup.opener = null;
             },
 
             get selectedItem() {
@@ -499,25 +659,13 @@
                     return;
                 }
 
-                const title = item.prdctClsfcNoNm || item.품명 || item.명칭 || '해당 자재';
-                const spec = (item.krnPrdctNm || item.규격) ? ` (${item.krnPrdctNm || item.규격})` : '';
+                const customItem = this.makeMaterialItem(item);
+                const title = customItem.품명;
+                const spec = customItem.규격 ? ` (${customItem.규격})` : '';
 
                 if (!confirm(`'${title}${spec}' 자재를 나의데이터에 등록하시겠습니까?`)) {
                     return;
                 }
-
-                const price = Number(String(item.prce ?? '').replace(/,/g, ''));
-                const customItem = {
-                    고시일시: item.nticeDt ? item.nticeDt.split(' ')[0] : '',
-                    분류번호: item.prdctClsfcNo,
-                    식별번호: item.prdctIdntNo,
-                    type: '자재',
-                    품명: title,
-                    규격: item.krnPrdctNm || item.규격 || '',
-                    단위: item.unit || item.단위 || '',
-                    수량: 1,
-                    재료비단가: Number.isFinite(price) ? price : 0,
-                };
 
                 try {
                     const option = JSON.parse(localStorage.getItem('option') || '{}');
@@ -534,6 +682,40 @@
                 } catch (error) {
                     console.error('나의데이터 등록 실패:', error);
                     alert('나의데이터 등록에 실패했습니다.');
+                }
+            },
+
+            makeMaterialItem(item) {
+                const parsePrice = value => {
+                    const price = Number(String(value ?? '').replace(/,/g, ''));
+                    return Number.isFinite(price) ? price : 0;
+                };
+                return {
+                    고시일시: item.pblctDate ?? '',
+                    type: '자재',
+                    품명: item.prdnm || '',
+                    규격: item.spec || '',
+                    단위: item.unit || '',
+                    수량: 1,
+                    재료비단가: parsePrice(item.mtrlcstUprc),
+                    노무비단가: parsePrice(item.lbrcstUprc),
+                    경비단가: parsePrice(item.gnrexpnsUprc),
+                };
+            },
+
+            async addToEstimate() {
+                const item = this.selectedItem;
+                if (!item || this.sendingToEstimate) return;
+                this.sendingToEstimate = true;
+                try {
+                    const customItem = this.makeMaterialItem(item);
+                    await sendItemToEstimate(customItem);
+                    this.statusMessage = `'${customItem.품명}' 자재를 항목추가했습니다.`;
+                } catch (error) {
+                    console.error('항목추가 실패:', error);
+                                        alert(`항목추가에 실패했습니다: ${error.message}`);
+                } finally {
+                    this.sendingToEstimate = false;
                 }
             },
         }));

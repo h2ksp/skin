@@ -1,0 +1,60 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-1-6 천장점검구 설치</h4>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th colspan="2">규 격(mm)</th>
+            </tr>
+            <tr>
+                <th>450×450</th>
+                <th>600×600</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>내 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.308<br>0.057</td>
+                <td>0.343<br>0.063</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 천장점검구(규격 0.6×0.6m 이하)의 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 천장타공, 점검구 보강, 점검구 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>천장점검구 보강을 위한 천장틀과 천장틀받이재는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>잡재료 및 소모재료(고정철물 등)는 주재료비의 3%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="천장점검구" %}
+{% endblock %}

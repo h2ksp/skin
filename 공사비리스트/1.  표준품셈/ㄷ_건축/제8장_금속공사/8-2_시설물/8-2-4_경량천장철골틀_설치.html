@@ -1,0 +1,66 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-2-4 경량천장철골틀 설치</h4>
+            <p>('02, '07, '16, '22, '24년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 20%">구 분</th>
+                <th>규 격</th>
+                <th>단 위</th>
+                <th style="width: 20%">BAR간격</th>
+                <th style="width: 20%">시공량(m)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>내 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>1</td>
+                <td>300mm<br>450mm<br>600mm</td>
+                <td>60<br>62<br>65</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 10px;">
+                    - 톱니형 달대볼트로 시공할 경우에는 시공량의 41%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 경량철골(M-BAR, T-BAR, Clip-BAR)을 사용한 천장틀 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 인서트, 달대 및 행거, 천장틀(채널, BAR 등) 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>천장마감(텍스류, 석고보드 등) 및 몰딩 설치는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>특수구조의 천장(우물천장 등)은 별도 계상할 수 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비(절단기, 전동드릴 등)의 기계경비는 인력품의 6%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="경량천장철골틀" %}
+{% endblock %}

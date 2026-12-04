@@ -1,0 +1,88 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-1-1 목재창호 설치</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2" colspan="2">구 분</th>
+                <th rowspan="2" style="width: 10%">단 위</th>
+                <th colspan="4">수 량</th>
+            </tr>
+            <tr>
+                <th>1.0㎡이하</th>
+                <th style="width: 15%">1.0~3.0㎡이하</th>
+                <th style="width: 15%">3.0∼6.0㎡이하</th>
+                <th style="width: 15%">6.0∼8.0㎡이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>여 닫 이</td>
+                <td>창 호 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.261<br>0.056</td>
+                <td>0.313<br>0.064</td>
+                <td>0.431<br>0.088</td>
+                <td>0.554<br>0.113</td>
+            </tr>
+            <tr>
+                <td>미 서 기<br>(단 창 )</td>
+                <td>창 호 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.248<br>0.054</td>
+                <td>0.297<br>0.061</td>
+                <td>0.409<br>0.084</td>
+                <td>0.526<br>0.108</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 10px;">
+                    - 문선을 설치하는 경우 다음 품을 추가 계상한다.
+                    <div style="text-align: right; margin-bottom: -5px;">(m당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 34%">구 분</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>창 호 공</td>
+                            <td>인</td>
+                            <td>0.010</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 목재창호의 조립 및 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 창호틀(내틀, 스토퍼, 레일 등) 조립 및 설치, 창호짝 설치, 부속철물(경첩, 문달기) 설치 및 마무리 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(전동대패, 전동드라이버 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="목재창호 설치" %}
+{% endblock %}

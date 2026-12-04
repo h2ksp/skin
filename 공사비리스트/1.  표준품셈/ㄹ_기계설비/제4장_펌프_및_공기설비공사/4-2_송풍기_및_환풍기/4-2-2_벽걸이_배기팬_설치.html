@@ -1,0 +1,55 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        4-2-2 벽걸이 배기팬 설치('16, '21년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '4-2-2 벽걸이 배기팬 설치('16, '21년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            4-2-2 벽걸이 배기팬 설치('16, '21년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>규 격</th>
+                <th>단 위</th>
+                <th>200mm</th>
+                <th>300mm</th>
+                <th>400mm</th>
+                <th>600mm</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>기 계 설 비 공</td>
+                <td>인</td>
+                <td>0.30</td>
+                <td>0.40</td>
+                <td>0.50</td>
+                <td>0.80</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 전동기 직결형 배기팬의 벽걸이형 설치작업을 기준한 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>형틀 설치가 필요한 경우에는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="벽걸이 배기팬" %}
+{% endblock %}

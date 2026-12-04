@@ -1,0 +1,104 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-1-4 인서트(Insert) 설치</h4>
+            <p>('16년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th colspan="3">설치대상</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">거푸집</th>
+                <th style="width: 20%">데크플레이트</th>
+                <th style="width: 20%">콘크리트</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>내 장 공</td>
+                <td>인</td>
+                <td>0.004</td>
+                <td>0.007</td>
+                <td>0.009</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품의 거푸집은 거푸집에 못으로 고정하며, 데크플레이트와 콘크리트는 구멍을 뚫어 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 위치측정, 구멍뚫기, 인서트 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 다음과 같다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 30%">구분</th>
+                            <th style="width: 33%">데크플레이트</th>
+                            <th>콘크리트</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>인력품의(%)</td>
+                            <td>4%</td>
+                            <td>4%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>재료량은 다음을 참고한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <div style="text-align: right; margin-top: -15px;">(개당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 25%">구분</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                            <th>비 고</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>인 서 트</td>
+                            <td>개</td>
+                            <td>1.03</td>
+                            <td style="width: 35%">인서트 고정용 못 포함</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 위 재료량은 할증이 포함되어 있다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="인서트" %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        9-4-2 시험점화
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '9-4-2 시험점화' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            9-4-2 시험점화
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(호당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th>배 관 공(인)</th>
+                <th>보 통 인 부(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>단 독 주 택<br>집 단 아 파 트</td>
+                <td>0.10<br>0.10</td>
+                <td>0.10<br>0.05</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 단독주택 10호당 1조 및 집단아파트 20호당 1조를 기준한 품이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 관 내부의 공기를 가스로 완전 치환하여 연소기구로서 점화상태를 시험하는데 필요한 품이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료는 인력품의(연소기 및 호스) 2%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="시험점화" %}
+{% endblock %}

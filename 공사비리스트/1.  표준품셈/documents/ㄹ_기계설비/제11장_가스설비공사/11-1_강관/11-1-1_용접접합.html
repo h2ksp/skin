@@ -1,0 +1,98 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        11-1-1 용접접합('15년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '11-1-1 용접접합('15년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            11-1-1 용접접합('15년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(용접개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">규 격(㎜)</th>
+                <th>플랜트용접공(인)</th>
+                <th style="width: 25%">규 격(㎜)</th>
+                <th>플랜트용접공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    ø15<br>
+                    20<br>
+                    25<br>
+                    32<br>
+                    40<br>
+                    50<br>
+                    65<br>
+                    80
+                </td>
+                <td>
+                    0.044<br>
+                    0.049<br>
+                    0.058<br>
+                    0.069<br>
+                    0.076<br>
+                    0.091<br>
+                    0.111<br>
+                    0.127
+                </td>
+                <td>
+                    100<br>
+                    125<br>
+                    150<br>
+                    200<br>
+                    250<br>
+                    300<br>
+                    350<br>
+                    400
+                </td>
+                <td>
+                    0.159<br>
+                    0.191<br>
+                    0.223<br>
+                    0.287<br>
+                    0.351<br>
+                    0.415<br>
+                    0.462<br>
+                    0.526
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 15px;">
+                    - 아크용접으로 가스용 강관을 접합하는 경우는 본 품의 5%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 알곤용접으로 가스용 강관을 접합하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>용접접합에 필요한 부자재는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(용접기 등)의 기계경비는 인력품의 3%를 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="가스용 강관 용접" li="[32]" %}
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-2-3 철조망 울타리 설치</h4>
+            <p>('02, '18, '24년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">규 격</th>
+                <th rowspan="2">단 위</th>
+                <th rowspan="2">수 량</th>
+                <th colspan="2">시공량(m)</th>
+            </tr>
+            <tr>
+                <th style="width: 17%">일자형 지주</th>
+                <th style="width: 17%">Y자형 지주</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>특 별 인 부<br>보 통 인 부</td>
+                <td></td>
+                <td>인<br>인</td>
+                <td>3<br>1</td>
+                <td rowspan="2">40</td>
+                <td rowspan="2">30</td>
+            </tr>
+            <tr>
+                <td>굴 착 기</td>
+                <td>0.2㎥</td>
+                <td>대</td>
+                <td>1</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 철조망 울타리(높이 3m이하, 경간 2m)의 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>Y자형 지주는 상부 원형 철조망 및 가시철선 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>본 품은 터파기 및 되메우기, 지주 및 보조기둥 매립, 띠장설치, 철조망 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>본 품은 평지 기준으로 지형에 따라서 품을 20%까지 가산할 수 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>기초콘크리트의 제작 및 타설 작업은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>공구손료 및 경장비(그라인더, 전동드릴 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="철조망 울타리" %}
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-3-4 온수보일러 설치('98년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-3-4 온수보일러 설치('98년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-3-4 온수보일러 설치('98년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">규 격</th>
+                <th>보일러공</th>
+                <th>특별인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    70×1,000kcal/hr이하<br>
+                    120 〃 <br>
+                    150 〃 <br>
+                    240 〃 <br>
+                    360 〃
+                </td>
+                <td>
+                    1.46<br>
+                    2.06<br>
+                    2.47<br>
+                    3.03<br>
+                    3.85
+                </td>
+                <td>
+                    0.58<br>
+                    0.83<br>
+                    0.99<br>
+                    1.22<br>
+                    1.54
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 온수보일러를 조립 및 설치하는 품으로 수압시험이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>기초공사, 반입 및 시운전은 현장여건에 따라 필요시 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="온수보일러" %}
+{% endblock %}

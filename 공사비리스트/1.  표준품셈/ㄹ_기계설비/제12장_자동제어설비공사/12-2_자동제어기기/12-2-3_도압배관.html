@@ -1,0 +1,140 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-2-3 도압배관
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-2-3 도압배관' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-2-3 도압배관
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>명 칭</th>
+                <th>규 격</th>
+                <th style="width: 9%">단위</th>
+                <th>계장공</th>
+                <th>배관공</th>
+                <th>보통인부</th>
+                <th>비고</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 20px;">
+                    유량(액면)계<br>
+                    배 관<br>
+                    압력계배관<br>
+                    <br>
+                    Valve 조립<br>
+                    DRAIN POT<br>
+                    SEAL POT<br>
+                    CONDENSER POT<br>
+                    3-WAY VALVE<br>
+                    STEAM TRAP
+                </td>
+                <td>
+                    SGP STPG 38<br>
+                    (SCH40)1/2B<br>
+                    SGP STPG38<br>
+                    (SCH40)1/2B<br>
+                    용접<br>
+                    1/2B<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    m<br>
+                    <br>
+                    〃<br>
+                    <br>
+                    개<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    0.1<br>
+                    <br>
+                    0.1<br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    0.1<br>
+                    <br>
+                    <br>
+                </td>
+                <td>
+                    0.1<br>
+                    <br>
+                    0.15<br>
+                    <br>
+                    0.1<br>
+                    0.1<br>
+                    0.1<br>
+                    <br>
+                    0.2<br>
+                    0.1
+                </td>
+                <td>
+                    0.2<br>
+                    <br>
+                    0.2<br>
+                    <br>
+                    0.1<br>
+                    0.1<br>
+                    0.1<br>
+                    0.1<br>
+                    0.2<br>
+                    0.1
+                </td>
+                <td>
+                    SCH 80은<br>
+                    10%가산<br>
+                    SUS27은<br>
+                    30%가산<br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 15px;">
+                    - Loop 시험(LEAK TEST 포함)은 20%를 가산한다.<br>
+                    - 화기사용 금지구역은 본 품의 1.5배를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품에는 관의 절단, 나사내기, 체결, 용접, 구부림 등의 품이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>Union, Elbow, Tee 부속품 취부품이 포함되어 있다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="도압 배관" %}
+{% endblock %}

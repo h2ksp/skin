@@ -1,0 +1,63 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>6-1-3 방수층보호재 붙임</h4>
+            <p>('18년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th colspan="2">PE필름</th>
+                <th colspan="2">발포 PE시트</th>
+            </tr>
+            <tr>
+                <th>바닥</th>
+                <th>수직부</th>
+                <th>바닥</th>
+                <th>수직부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    방 수 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.011<br>
+                    0.003
+                </td>
+                <td>
+                    0.013<br>
+                    0.004
+                </td>
+                <td>
+                    0.012<br>
+                    0.004
+                </td>
+                <td>
+                    0.016<br>
+                    0.005
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td>본 품은 방수층 보호재(PE필름, 발포 PE시트) 붙임을 기준한 것이다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="방수층보호재" %}
+{% endblock %}

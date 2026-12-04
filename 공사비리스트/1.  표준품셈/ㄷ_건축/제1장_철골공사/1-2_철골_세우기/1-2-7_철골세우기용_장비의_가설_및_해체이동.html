@@ -1,0 +1,112 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-2-7 철골세우기용 장비의 가설 및 해체이동
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-2-7 철골세우기용 장비의 가설 및 해체이동' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-2-7 철골세우기용 장비의 가설 및 해체이동
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">기 종</th>
+                <th>공 종 별</th>
+                <th>비계공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    타 워 크 레 인
+                </td>
+                <td>
+                    가설<br>
+                    해체정비<br>
+                    수직이동(1회당)
+                </td>
+                <td>
+                    42.0<br>
+                    42.0<br>
+                    6.0
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>타워크레인 규격은 8ton(권상능력)×50m(작업반경)이고 가설높이는 32.5m일 때의 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>타워크레인의 가설이동 해체의 장비와 자재운반(부속자재포함)의 기계경비는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>타워크레인의 기초설치 및 철거에 소요되는 재료 및 품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>타워크레인의 가설이동 해체에 소요되는 공구손료는 인력품에 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>본 품의 타워크레인은 건물 외부 고정식일 경우이며 브레이싱 설치 해체에 대한 재료 및 품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥&nbsp;</td>
+                <td>본 품의 타워크레인의 가설･해체정비, 수직 이동품은 특수 비계공이며 이외의 필요한 품(전공 등)은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑦&nbsp;</td>
+                <td>
+                    타워크레인의 가설이동 해체 소요일수 표준은 다음과 같다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 30%">구 분</th>
+                            <th>소요일수</th>
+                            <th style="width: 30%">비 고</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                가 설<br>
+                                정 비<br>
+                                수 직 이 동<br>
+                                해 체
+                            </td>
+                            <td>
+                                5~8일<br>
+                                100ton시마다 1일<br>
+                                1일<br>
+                                4~7일
+                            </td>
+                            <td></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="철골세우기용" %}
+{% endblock %}

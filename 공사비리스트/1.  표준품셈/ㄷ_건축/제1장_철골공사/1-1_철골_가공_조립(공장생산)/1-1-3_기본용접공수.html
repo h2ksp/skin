@@ -1,0 +1,203 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-1-3 기본용접공수
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-1-3 기본용접공수' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-1-3 기본용접공수
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <tr>
+                <td style="background-color: #f0f0f0; width: 100px;">
+                    환산용접길이<br>
+                    (m/t)
+                </td>
+                <td>20<br>미만</td>
+                <td>20<br>이상</td>
+                <td>30<br>이상</td>
+                <td>40<br>이상</td>
+                <td>50<br>이상</td>
+                <td>60<br>이상</td>
+                <td>70<br>이상</td>
+                <td>80<br>이상</td>
+                <td>90<br>이상</td>
+                <td>100<br>이상</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    기본용접공수<br>
+                    (인･일/t)
+                </td>
+                <td>0.22</td>
+                <td>0.37</td>
+                <td>0.51</td>
+                <td>0.63</td>
+                <td>0.73</td>
+                <td>0.85</td>
+                <td>0.95</td>
+                <td>1.05</td>
+                <td>1.15</td>
+                <td>1.24</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    환산용접길이<br>
+                    (m/t)
+                </td>
+                <td>110<br>이상</td>
+                <td>120<br>이상</td>
+                <td>130<br>이상</td>
+                <td>140<br>이상</td>
+                <td>150<br>이상</td>
+                <td>160<br>이상</td>
+                <td>170<br>이상</td>
+                <td>180<br>이상</td>
+                <td>190<br>이상</td>
+                <td>200<br>이상</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    기본용접공수<br>
+                    (인･일/t)
+                </td>
+                <td>1.34</td>
+                <td>1.43</td>
+                <td>1.51</td>
+                <td>1.60</td>
+                <td>1.69</td>
+                <td>1.77</td>
+                <td>1.85</td>
+                <td>1.93</td>
+                <td>2.02</td>
+                <td>2.09</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    비고
+                </td>
+                <td colspan="10" style="text-align: left; padding-left: 10px;">
+                    - 전용접부재(Built up) 제작을 기준으로 한 공수로써 H형강부재 (Rolled shape) 제작의 경우는 기본용접공수× 0.73으로 산정한다.
+                </td>
+            </tr>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>1ton당 필릿 용접 각장 6㎜ 환산수량이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>공장제작에 따른 제경비는 기본용접공수의 60%이며, 기본용접공수에 포함되지 않았다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>산재보험료･기타경비･간접노무비･일반관리비･이윤 등은 공장제작에 따른 제경비에 포함되지 않았다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>환산용접길이는 ‘용접길이×환산계수'로 산출한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>특수 구조물의 경우, 세부적인 용접과 절단작업에 대하여, 기계설비부문 플랜트용접공사의 세부 항목을 참조할 수 있다.</td>
+            </tr>
+        </table>
+        <br>
+        <p>　&lt; 필릿용접시의 환산계수 &gt;</p>
+        <table class="custom-table">
+            <tr>
+                <td style="background-color: #f0f0f0; width: 100px;">
+                    판 두 께 ( ㎜ )<br>
+                    환 산 계 수
+                </td>
+                <td>5<br>0.55</td>
+                <td>6<br>0.68</td>
+                <td>7<br>0.81</td>
+                <td>8<br>0.94</td>
+                <td>9<br>1.06</td>
+                <td>10<br>1.17</td>
+                <td>11<br>1.29</td>
+                <td>12<br>1.40</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    판 두 께 ( ㎜ )<br>
+                    환 산 계 수
+                </td>
+                <td>13<br>1.50</td>
+                <td>14<br>1.60</td>
+                <td>15<br>1.70</td>
+                <td>16<br>1.79</td>
+                <td>17<br>1.87</td>
+                <td>18<br>2.0</td>
+                <td>19<br>2.04</td>
+                <td>20<br>2.11</td>
+            </tr>
+        </table>
+        <p>　&lt; V, K, X용접시의 환산계수 &gt;</p>
+        <table class="custom-table">
+            <tr>
+                <td style="background-color: #f0f0f0; width: 100px;">
+                    판 두 께 ( ㎜ )<br>
+                    환 산 계 수
+                </td>
+                <td>6<br>2.86</td>
+                <td>7<br>2.94</td>
+                <td>8<br>3.03</td>
+                <td>9<br>3.12</td>
+                <td>10<br>3.22</td>
+                <td>11<br>3.32</td>
+                <td>12<br>3.43</td>
+                <td>13<br>3.54</td>
+                <td>14<br>3.66</td>
+                <td>15<br>3.78</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    판 두 께 ( ㎜ )<br>
+                    환 산 계 수
+                </td>
+                <td>16<br>3.90</td>
+                <td>18<br>4.17</td>
+                <td>20<br>4.45</td>
+                <td>22<br>4.75</td>
+                <td>24<br>5.07</td>
+                <td>26<br>5.41</td>
+                <td>28<br>5.77</td>
+                <td>30<br>6.14</td>
+                <td>32<br>6.53</td>
+                <td>34<br>6.95</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    판 두 께 ( ㎜ )<br>
+                    환 산 계 수
+                </td>
+                <td>35<br>7.16</td>
+                <td>40<br>8.29</td>
+                <td>45<br>9.54</td>
+                <td>50<br>10.90</td>
+                <td>55<br>12.58</td>
+                <td>60<br>13.97</td>
+                <td>65<br>15.68</td>
+                <td>70<br>17.50</td>
+                <td>75<br>19.44</td>
+                <td>80<br>21.49</td>
+            </tr>
+        </table>
+    </div>
+{% endblock %}

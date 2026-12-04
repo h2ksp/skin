@@ -1,0 +1,85 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-2-3 전면 마감</h4>
+            <p>('14, '19, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th colspan="2">구 분</th>
+                <th style="width: 18%">단 위</th>
+                <th style="width: 18%">수 량</th>
+                <th style="width: 18%">시공량(㎡)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 17%">시공높이<br>3.6m 이하</td>
+                <td style="width: 17%">미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>1</td>
+                <td>120</td>
+            </tr>
+            <tr>
+                <td>시공높이<br>3.6m 초과<br>~7.2m이하</td>
+                <td>미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>2</td>
+                <td>115</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 10px;">
+                    - 천장은 시공량의 17%를 감한다.<br>
+                    - 비계사용 시 높이 7.2m초과하는 경우 3.6m마다 시공량(시공높이 3.6m초과 ~7.2m이하)의 3%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 콘크리트 바탕 전면에 시멘트페이스트로 전면마감하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>홈메우기, 시멘트페이스트 바름, 붓칠 및 마무리 작업을 포함한다.</td>
+            </tr>
+        </table>
+        <p style="margin-top: 20px">[참고자료] 전면 마감 재료량</p>
+        <table class="box-table">
+            <thead>
+            <tr>
+                <th rowspan="2" style="width: 35%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    시 멘 트<br>
+                    혼 화 제
+                </td>
+                <td>
+                    kg<br>
+                    g
+                </td>
+                <td>
+                    14.3<br>
+                    22.7
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        ※ 혼화재는 필요에 따라 사용한다.
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="전면 마감" %}
+{% endblock %}

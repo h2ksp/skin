@@ -1,0 +1,136 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-2-3 철골세우기 장비의 작업능력('18, '23년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-2-4 고장력 볼트 본조임('08, '18, '23년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-2-4 고장력 볼트 본조임('08, '18, '23년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(강재 ton당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 17%">구 분</th>
+                <th>단위</th>
+                <th>30본/t<br>미만</th>
+                <th>50본/t<br>미만</th>
+                <th>70본/t<br>미만</th>
+                <th>90본/t<br>미만</th>
+                <th>110본/t<br>미만</th>
+                <th>110본/t<br>이상</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td rowspan="3" style="text-align: left; padding-left: 10px;">
+                    철 골 공<br>
+                    특 별 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+                <td>
+                    0.43<br>
+                    0.12
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 철골세우기 완료 후 볼트 조임을 완료하는 작업 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 고장력 볼트(육각볼트, 토크-전단형볼트)의 본조임 및 조임검사가 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>공구손료 및 경장비(전기드릴 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>본 품은 철골설계수량 300ton 미만을 표준으로 한 것이며 300ton 이상인 고장력 볼트 본조임은 다음의 보정치를 적용한다.</td>
+            </tr>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td>　</td>
+                <td>
+                    <p>&nbsp;　※ 볼트본조임비=표준단가×K</p>
+                    <p>　　　보정계수 K=a(고장력 볼트조임 보정계수)</p>
+                    <p style="text-align: center">&lt; 고장력 볼트조임 보정계수표(a) &gt;</p>
+                    <table class="box-table">
+                        <thead>
+                        <tr>       <span style="vertical-align:sub">강재 총사용량</span>＼<span style="vertical-align:super">1ton당 볼트 본수</span>
+                            <th style="width: 35%">
+
+                            </th>
+                            <th>50본 미만</th>
+                            <th>50본 이상</th>
+                            <th>90본 이상</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>300t이상 ∼ 500t미만</td>
+                            <td>0.91</td>
+                            <td>0.92</td>
+                            <td>0.93</td>
+                        </tr>
+                        <tr>
+                            <td>500t이상 ∼ 1,000t미만</td>
+                            <td>0.87</td>
+                            <td>0.88</td>
+                            <td>0.89</td>
+                        </tr>
+                        <tr>
+                            <td>1,000t이상</td>
+                            <td>0.84</td>
+                            <td>0.85</td>
+                            <td>0.86</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="고장력 볼트" %}
+{% endblock %}

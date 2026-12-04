@@ -1,0 +1,103 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-3-1 보일러 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-3-1 보일러 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-3-1 보일러 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th colspan="2">규 격</th>
+                <th>단 위</th>
+                <th>보일러공</th>
+                <th>특별인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 10%">
+                    주철제<br>보일러
+                </td>
+                <td style="width: 40%; text-align: left; padding-left: 20px">
+                    1호(20∼60미만) 1,000Kcal/hr<br>
+                    2호(60∼135미만) 〃<br>
+                    3호(135∼230미만) 〃<br>
+                    4호(230∼330미만) 〃<br>
+                    5호(330∼640미만) 〃<br>
+                    6호(640∼1,180미만)
+                </td>
+                <td>
+                    인/절<br>
+                    〃 <br>
+                    〃 <br>
+                    〃 <br>
+                    〃 <br>
+                    〃
+                </td>
+                <td>
+                    0.90<br>
+                    1.10<br>
+                    1.10<br>
+                    2.10<br>
+                    3.0<br>
+                    4.5
+                </td>
+                <td>
+                    0.30<br>
+                    0.30<br>
+                    0.30<br>
+                    0.50<br>
+                    0.70<br>
+                    0.70
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">강판제보일러</td>
+                <td>인/중량톤</td>
+                <td>1.2</td>
+                <td>0.8</td>
+            </tr>
+            <tr>
+                <td colspan="2">패키지형수관식보일러</td>
+                <td>인/중량톤</td>
+                <td>6.0</td>
+                <td>2.0</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>각 보일러 품은 지면과 동일한 평면에 설치하는 경우이며 운반자동차가 설치위치까지 들어가지 못할 시는 하치장에서의 반입비는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>조립, 설치, 수압시험 및 시운전 등을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>강판제 및 패키지형 보일러는 내화시설품이 포함되었다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>산업용 보일러 설치는 ‘[기계설비부문] 13-5-1 보일러 설치’를 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="보일러 설치" li="[8]" %}
+{% endblock %}

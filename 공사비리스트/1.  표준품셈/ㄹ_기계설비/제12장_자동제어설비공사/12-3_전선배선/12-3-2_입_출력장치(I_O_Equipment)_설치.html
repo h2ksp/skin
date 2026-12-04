@@ -1,0 +1,82 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-3-2 입･출력장치(I/O Equipment) 설치('03년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-3-2 입･출력장치(I/O Equipment) 설치('03년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-3-2 입･출력장치(I/O Equipment) 설치('03년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 30%">공 정</th>
+                <th>단 위</th>
+                <th>기 사</th>
+                <th>계 장 공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    설 치<br>점 검 ･ 시 험
+                </td>
+                <td>
+                    인/Point<br>인/Point
+                </td>
+                <td>
+                    0.008<br>0.046
+                </td>
+                <td>
+                    0.042<br>0.080
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 DDC(단자함내의 결선포함)을 설치하고, 점검･시험 및 소운반이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 프로그램으로 DDC와 현장계기 사이를 연결하고, Hardware와 프로그램 Setting 하는 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>DDC와 현장계기 사이의 전선, 통신선 설치품과 DDC외함 설치품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td style="width: 100%">
+                    시설물 준공후, 시스템 운영･관리에 지원이 필요한 경우 다음기준에 따라 별도 가산한다.
+                    <table class="box-table">
+                        <tr>
+                            <td style="background-color: #f0f0f0; width: 27%">기 간</td>
+                            <td>3 개 월</td>
+                            <td>6 개 월</td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #f0f0f0">가 산 율</td>
+                            <td>점검･시험품의 20%</td>
+                            <td>점검･시험품의 40%</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="출력장치" %}
+{% endblock %}

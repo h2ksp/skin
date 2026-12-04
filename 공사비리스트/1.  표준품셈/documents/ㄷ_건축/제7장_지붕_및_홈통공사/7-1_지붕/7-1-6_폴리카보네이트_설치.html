@@ -1,0 +1,103 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>7-1-6 폴리카보네이트 설치</h4>
+            <p>('03년 신설, '16년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 33%">
+                    지 붕 잇 기 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.15<br>
+                    0.03
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 폴리카보네이트(두께 16mm이하) 지붕을 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 몰딩 설치, 폴리카보네이트 절단 및 설치, 덮개Bar 설치, 실리콘 마감(코킹) 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>가시설물(비계, 안전발판 등)이 필요한 경우 작업여건(경사도 등) 및「지붕공사 안전보건작업 기술지침」을 고려하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>공구손료 및 경장비(전동드릴, 절단기 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>
+                    재료량은 다음을 참고한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 50%">구분</th>
+                            <th>규 격</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                폴리카보네이트<br>
+                                잡재료 및 소모재료<br>
+                                (몰딩, 실리콘, 덮개 Bar 등 )
+                            </td>
+                            <td>
+                                -<br>
+                                주재료비의<br>
+                                <br>
+                            </td>
+                            <td>
+                                ㎡<br>
+                                %<br>
+                                <br>
+                            </td>
+                            <td>
+                                1.1<br>
+                                10<br>
+                                <br>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 위 재료량은 할증(3%)이 포함되어 있다.<br>
+                    ※ 용마루 및 골에 사용하는 싱글의 재료량은 별도계상한다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="폴리카보네이트" %}
+{% endblock %}

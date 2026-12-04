@@ -2392,10 +2392,10 @@ const menuData = {
               {
                 secTitle: "2-1　도로포장공사",
                 items: [
-                  { text: "2-1-1　교통통제 및 안전처리", url: "#1-1" },
-                  { text: "2-1-2　포장 절단", url: "#1-1" },
-                  { text: "2-1-3　아스팔트 포장 절삭 후 덧씌우기(1회 절삭, 1회 포장)", url: "#1-1" },
-                  { text: "2-1-4　아스팔트 포장 절삭 후 덧씌우기(1회 절삭, 2회 포장)", url: "#1-1" },
+                  { text: "2-1-1　교통통제 및 안전처리", url: "https://study-with-words.blogspot.com/2026/12/2-1-1.html?group=group1&sub=sub5" },
+                  { text: "2-1-2　포장 절단", url: "https://study-with-words.blogspot.com/2026/12/2-1-2.html?group=group1&sub=sub5" },
+                  { text: "2-1-3　아스팔트 포장 절삭 후 덧씌우기(1회 절삭, 1회 포장)", url: "https://study-with-words.blogspot.com/2026/12/2-1-3-1.html?group=group1&sub=sub5" },
+                  { text: "2-1-4　아스팔트 포장 절삭 후 덧씌우기(1회 절삭, 2회 포장)", url: "https://study-with-words.blogspot.com/2026/12/2-1-4-2.html?group=group1&sub=sub5" },
                   { text: "2-1-5　절삭 후 콘크리트 덧씌우기", url: "#1-1" },
                   { text: "2-1-6　아스팔트 절삭 및 덧씌우기", url: "#1-1" },
                   { text: "2-1-7　콘크리트 포장 절삭 후 아스팔트 덧씌우기", url: "#1-1" },
@@ -2432,40 +2432,40 @@ const menuData = {
               {
                 secTitle: "2-2　궤도공사",
                 items: [
-                  { text: "2-2-1　철도안전처리", url: "#1-2" },
-                  { text: "2-2-2　궤광철거", url: "#1-2" },
-                  { text: "2-2-3　분기기 철거", url: "#1-2" },
-                  { text: "2-2-4　레일교환(인력)", url: "#1-2" },
-                  { text: "2-2-5　레일교환(기계)", url: "#1-2" },
-                  { text: "2-2-6　침목교환(인력)", url: "#1-2" },
-                  { text: "2-2-7　침목교환(기계)", url: "#1-2" },
-                  { text: "2-2-8　분기기교환(인력)", url: "#1-2" },
-                  { text: "2-2-9　분기기교환(기계)", url: "#1-2" },
-                  { text: "2-2-10　분기기+침목교환", url: "#1-2" },
-                  { text: "2-2-11　도상자갈철거(인력)", url: "#1-2" },
-                  { text: "2-2-12　도상자갈철거(기계)", url: "#1-2" },
-                  { text: "2-2-13　도상갱환", url: "#1-2" },
-                  { text: "2-2-14　궤도정정 및 이설", url: "#1-2" },
-                  { text: "2-2-15　교상가드레일 철거", url: "#1-2" },
-                  { text: "2-2-16　목침목 탄성체결장치 철거", url: "#1-2" },
+                  { text: "2-2-1　철도안전처리", url: "https://study-with-words.blogspot.com/2026/12/2-2-1.html?group=group1&sub=sub5" },
+                  { text: "2-2-2　궤광철거", url: "https://study-with-words.blogspot.com/2026/12/2-2-2.html?group=group1&sub=sub5" },
+                  { text: "2-2-3　분기기 철거", url: "https://study-with-words.blogspot.com/2026/12/2-2-3.html?group=group1&sub=sub5" },
+                  { text: "2-2-4　레일교환(인력)", url: "https://study-with-words.blogspot.com/2026/12/2-2-4.html?group=group1&sub=sub5" },
+                  { text: "2-2-5　레일교환(기계)", url: "https://study-with-words.blogspot.com/2026/12/2-2-5.html?group=group1&sub=sub5" },
+                  { text: "2-2-6　침목교환(인력)", url: "https://study-with-words.blogspot.com/2026/12/2-2-6.html?group=group1&sub=sub5" },
+                  { text: "2-2-7　침목교환(기계)", url: "https://study-with-words.blogspot.com/2026/12/2-2-7.html?group=group1&sub=sub5" },
+                  { text: "2-2-8　분기기교환(인력)", url: "https://study-with-words.blogspot.com/2026/12/2-2-8.html?group=group1&sub=sub5" },
+                  { text: "2-2-9　분기기교환(기계)", url: "https://study-with-words.blogspot.com/2026/12/2-2-9.html?group=group1&sub=sub5" },
+                  { text: "2-2-10　분기기+침목교환", url: "https://study-with-words.blogspot.com/2026/12/2-2-10.html?group=group1&sub=sub5" },
+                  { text: "2-2-11　도상자갈철거(인력)", url: "https://study-with-words.blogspot.com/2026/12/2-2-11.html?group=group1&sub=sub5" },
+                  { text: "2-2-12　도상자갈철거(기계)", url: "https://study-with-words.blogspot.com/2026/12/2-2-12.html?group=group1&sub=sub5" },
+                  { text: "2-2-13　도상갱환", url: "https://study-with-words.blogspot.com/2026/12/2-2-13.html?group=group1&sub=sub5" },
+                  { text: "2-2-14　궤도정정 및 이설", url: "https://study-with-words.blogspot.com/2026/12/2-2-14.html?group=group1&sub=sub5" },
+                  { text: "2-2-15　교상가드레일 철거", url: "https://study-with-words.blogspot.com/2026/12/2-2-15.html?group=group1&sub=sub5" },
+                  { text: "2-2-16　목침목 탄성체결장치 철거", url: "https://study-with-words.blogspot.com/2026/12/2-2-16.html?group=group1&sub=sub5" },
                 ]
               },
               {
                 secTitle: "2-3　교량공사",
                 items: [
-                  { text: "2-3-1　강교보수 바탕처리(인력)", url: "#1-1" },
-                  { text: "2-3-2　강교보수 바탕처리(장비)", url: "#1-1" },
+                  { text: "2-3-1　강교보수 바탕처리(인력)", url: "https://study-with-words.blogspot.com/2026/12/2-3-1.html?group=group1&sub=sub5" },
+                  { text: "2-3-2　강교보수 바탕처리(장비)", url: "https://study-with-words.blogspot.com/2026/12/2-3-2.html?group=group1&sub=sub5" },
                 ]
               },
               {
                 secTitle: "2-4　관부설 및 접합",
                 items: [
-                  { text: "2-4-1　상수관 세척", url: "#1-1" },
-                  { text: "2-4-2　하수관 세정", url: "#1-1" },
-                  { text: "2-4-3　관세관(스크레이퍼+워터젯트 병행 방법)", url: "#1-1" },
-                  { text: "2-4-4　하수관 수밀시험", url: "#1-1" },
-                  { text: "2-4-5　하수관 공기압시험", url: "#1-1" },
-                  { text: "2-4-6　하수관 준설(버킷식)", url: "#1-1" },
+                  { text: "2-4-1　상수관 세척", url: "https://study-with-words.blogspot.com/2026/12/2-4-1.html?group=group1&sub=sub5" },
+                  { text: "2-4-2　하수관 세정", url: "https://study-with-words.blogspot.com/2026/12/2-4-2.html?group=group1&sub=sub5" },
+                  { text: "2-4-3　관세관(스크레이퍼+워터젯트 병행 방법)", url: "https://study-with-words.blogspot.com/2026/12/2-4-3.html?group=group1&sub=sub5" },
+                  { text: "2-4-4　하수관 수밀시험", url: "https://study-with-words.blogspot.com/2026/12/2-4-4.html?group=group1&sub=sub5" },
+                  { text: "2-4-5　하수관 공기압시험", url: "https://study-with-words.blogspot.com/2026/12/2-4-5.html?group=group1&sub=sub5" },
+                  { text: "2-4-6　하수관 준설(버킷식)", url: "https://study-with-words.blogspot.com/2026/12/2-4-6.html?group=group1&sub=sub5" },
                   { text: "2-4-7　하수관 준설(흡입식)", url: "https://study-with-words.blogspot.com/2026/11/2-4-7.html?group=group1&sub=sub5" },
                   { text: "2-4-8　하수로 수로암거 준설(흡입식)", url: "https://study-with-words.blogspot.com/2026/11/2-4-8.html?group=group1&sub=sub5" },
                   { text: "2-4-9　빗물받이 준설(흡입식)", url: "https://study-with-words.blogspot.com/2026/11/2-4-9.html?group=group1&sub=sub5" },
@@ -3322,7 +3322,7 @@ const menuData = {
                 items:
                   [
                     { text: "1. 표준품셈", url: "https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&sub=sub1" },
-                    { text: "2. 표준시장단가", url: "#1-1" },
+                    { text: "2. 표준시장단가", url: "https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&sub=sub1" },
                   ]
               },
 

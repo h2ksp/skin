@@ -1,0 +1,125 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-2-5 압축공기 발생장치 및 공기관 배관
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-2-5 압축공기 발생장치 및 공기관 배관' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-2-5 압축공기 발생장치 및 공기관 배관
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 29%">명 칭</th>
+                <th style="width: 29%">규 격</th>
+                <th>단 위</th>
+                <th>계장공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>압 축 공 기 발 생 장 치</td>
+                <td>
+                    5㎏/㎠이하<br>
+                    10㎏/㎠이하<br>
+                    30㎏/㎠이하
+                </td>
+                <td>
+                    조당<br>〃<br>〃
+                </td>
+                <td>
+                    1.40<br>2.90<br>8.50
+                </td>
+                <td>0.40<br>0.90<br>2.50</td>
+            </tr>
+            <tr>
+                <td>주 공 기 T a n k</td>
+                <td>
+                    500ℓ 이하<br>700ℓ 이하<br>700ℓ 이상
+                </td>
+                <td>
+                    조당<br>〃<br>〃
+                </td>
+                <td>
+                    2.60<br>3.0<br>4.5
+                </td>
+                <td>
+                    0.80<br>1.5<br>2.5
+                </td>
+            </tr>
+            <tr>
+                <td>유 니 온 엘 보</td>
+                <td>20~25mm</td>
+                <td>개당</td>
+                <td>0.25</td>
+                <td>0.05</td>
+            </tr>
+            <tr>
+                <td>유압 Cylinder</td>
+                <td>60K<br>90K<br>130K</td>
+                <td>대<br>〃<br>〃</td>
+                <td>0.7<br>0.8<br>1.0</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Oil Pump</td>
+                <td>0.75kW<br>1.50kW<br>2.25kW<br>3.00kW</td>
+                <td>대<br>〃<br>〃<br>〃</td>
+                <td>1.5<br>1.6<br>1.7<br>1.8</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Air Cylinder</td>
+                <td>100ø 이하<br>100ø 이상</td>
+                <td>대<br>〃</td>
+                <td>1.0<br>1.2</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Air Compressor</td>
+                <td>소형<br>대형</td>
+                <td>대<br>〃</td>
+                <td>1.5<br>2.0</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>제 습 기</td>
+                <td></td>
+                <td>대</td>
+                <td>1.5</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>공 기 압 축 기 시 험</td>
+                <td></td>
+                <td>조당</td>
+                <td>1.0</td>
+                <td>1.0</td>
+            </tr>
+            <tr>
+                <td>조 작 함 ( 설 비 물 )</td>
+                <td>분전반, 계기, 스위치 기타</td>
+                <td>조당</td>
+                <td>2.0</td>
+                <td>1.0</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 15px;">
+                    - 시험시 기계 기술자 1인을 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="압축공기" %}
+{% endblock %}

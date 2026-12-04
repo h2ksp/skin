@@ -1,0 +1,99 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-4-1 알루미늄 프레임 설치</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10kg당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th colspan="2">수 량</th>
+            </tr>
+            <tr>
+                <th>현장가공</th>
+                <th>공장가공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>창 호 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.23<br>0.20</td>
+                <td>0.08<br>0.07</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 스틱월방식 커튼월의 알루미늄 프레임을 조립해서 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>현장가공은 현장 가공장에서 프레임을 가공, 제작하여 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공장가공은 공장에서 가공, 제작한 프레임을 반입하여 조립하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>본 품은 먹매김, 앵커설치, 프레임 제작 및 조립, 커튼월 설치를 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>비계매기 또는 고소작업차 비용은 필요시 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>공구손료 및 경장비(절단기, 전동드릴 등)의 기계경비는 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑦</td>
+                <td>
+                    외벽의 높이에 따라 다음 할증률에 의한 품을 가산할 수 있으며 19층 이상인 경우 매 3층마다 4%씩 가산할 수 있다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>
+                                <span style="vertical-align:sub">구 분</span>＼<span style="vertical-align:super">층</span>
+                            </th>
+                            <th>1~3층</th>
+                            <th>4~6층</th>
+                            <th>7~9층</th>
+                            <th style="width: 13%">10~12층</th>
+                            <th style="width: 13%">13~15층</th>
+                            <th style="width: 13%">16~18층</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>할증률(%)</td>
+                            <td>0</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>16</td>
+                            <td>20</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="알루미늄 프레임" %}
+{% endblock %}

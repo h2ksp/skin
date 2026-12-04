@@ -1,0 +1,53 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-2-1 콘크리트면 정리</h4>
+            <p>('14, '19, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 23%">단 위</th>
+                <th colspan="2">수 량(높이)</th>
+            </tr>
+            <tr>
+                <th style="width: 26%">3.6m이하</th>
+                <th style="width: 26%">3.6m초과~7.2m이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>견 출 공</td>
+                <td>인</td>
+                <td>0.11</td>
+                <td>0.14</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 10px;">
+                    - 천장은 본 품의 20%를 가산한다.<br>
+                    - 비계사용 시 높이 7.2m초과하는 경우 3.6m마다 시공량(시공높이 3.6m초과 ~7.2m이하)의 3%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 콘크리트 바탕면에 연마기를 사용하여 면정리하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>공구손료 및 경장비(연마기 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="콘크리트면 정리" %}
+{% endblock %}

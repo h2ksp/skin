@@ -1,0 +1,118 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-1-4 용접공수 산정방법
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-1-4 용접공수 산정방법' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-1-4 용접공수 산정방법
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <p>　용접공수=기본용접공수×강재총사용량에 의한 보정계수</p>
+        <p>　&lt; 강재총사용량에 의한 보정계수 &gt;</p>
+        <table class="custom-table">
+            <tr>
+                <td style="background-color: #f0f0f0;">
+                    강 재 총 사 용 량<br>
+                    (t)
+                </td>
+                <td>30<br>미만</td>
+                <td>30<br>이상</td>
+                <td>60<br>이상</td>
+                <td>100<br>이상</td>
+                <td>200<br>이상</td>
+                <td>300<br>이상</td>
+                <td>400<br>이상</td>
+                <td>500<br>이상</td>
+                <td>600<br>이상</td>
+                <td>700<br>이상</td>
+                <td>800<br>이상</td>
+                <td>900<br>이상</td>
+                <td>1,000<br>이상</td>
+                <td>1,500<br>이상</td>
+                <td>2,000<br>이상</td>
+            </tr>
+            <tr>
+                <td style="background-color: #f0f0f0 ">
+                    보 정 계 수
+                </td>
+                <td>1.36</td>
+                <td>1.31</td>
+                <td>1.22</td>
+                <td>1.16</td>
+                <td>1.08</td>
+                <td>1.04</td>
+                <td>1.01</td>
+                <td>0.99</td>
+                <td>0.97</td>
+                <td>0.96</td>
+                <td>0.94</td>
+                <td>0.93</td>
+                <td>0.92</td>
+                <td>0.89</td>
+                <td>0.86</td>
+            </tr>
+        </table>
+        <br>
+        <p>　&lt; 소요 용접재료량 &gt;</p>
+        <div style="text-align: right; margin-top: -5px;">(m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 30%">재 료</th>
+                <th>단 위</th>
+                <th>수용접</th>
+                <th style="width: 20%">반자동용접</th>
+                <th>자동용접</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 20px;">
+                    용 접 봉<br>
+                    CO₂ 와 이 어<br>
+                    탄 산 가 스<br>
+                    잠호용접와이어<br>
+                    F L U X
+                </td>
+                <td>
+                    kg<br>
+                    kg<br>
+                    kg<br>
+                    kg<br>
+                    kg
+                </td>
+                <td>
+                    0.42<br>
+                    -<br>
+                    -<br>
+                    -<br>
+                    -
+                </td>
+                <td>
+                    -<br>
+                    0.23<br>
+                    0.12<br>
+                    -<br>
+                    -
+                </td>
+                <td>
+                    -<br>
+                    -<br>
+                    -<br>
+                    0.21<br>
+                    0.21
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p>※ 필릿 용접 6㎜ 환산수량으로 반자동용접을 표준으로 함.</p>
+    </div>
+{% endblock %}

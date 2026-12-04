@@ -1,0 +1,64 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        2-2-5 일반댐퍼(원형) 설치('21년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '2-2-5 일반댐퍼(원형) 설치('21년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            2-2-5 일반댐퍼(원형) 설치('21년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">구 분</th>
+                <th style="width: 33%">규 격</th>
+                <th>덕트공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>방 화 댐 퍼</td>
+                <td>
+                    ø100mm이하<br>
+                    200mm이하<br>
+                    300mm이하
+                </td>
+                <td>
+                    0.292<br>
+                    0.346<br>
+                    0.403
+                </td>
+            </tr>
+            <tr>
+                <td>풍량조절댐퍼( 수동식)</td>
+                <td>
+                    ø100mm이하<br>
+                    200mm이하<br>
+                    300mm이하
+                </td>
+                <td>
+                    0.264<br>
+                    0.313<br>
+                    0.364
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td>본 품은 덕트 타공 및 연결, 댐퍼 설치 및 고정 작업을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="일반댐퍼(원형)" %}
+{% endblock %}

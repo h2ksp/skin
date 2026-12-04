@@ -1,0 +1,78 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-1-5 조이너 및 몰딩 설치</h4>
+            <p>('16년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th>단 위</th>
+                <th>조이너</th>
+                <th>몰딩</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>내 장 공</td>
+                <td>인</td>
+                <td>0.020</td>
+                <td>0.035</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]</td>
+                <td style="vertical-align: top;">①</td>
+                <td>본 품에서 몰딩은 천장갓둘레 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 자재 절단 및 설치 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 인력품의 4%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>재료량은 다음을 참고한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <div style="text-align: right; margin-top: -15px;">(m당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 25%">구 분</th>
+                            <th>규 격</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>조이너 및 몰딩<br>잡재료 및 소모재료</td>
+                            <td>-<br>주재료비의</td>
+                            <td>m<br>%</td>
+                            <td>1.1<br>5</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 위 재료량은 할증이 포함되어 있다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="조이너" %}
+{% endblock %}

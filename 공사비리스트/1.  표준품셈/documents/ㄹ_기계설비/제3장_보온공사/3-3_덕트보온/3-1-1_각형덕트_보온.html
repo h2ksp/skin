@@ -1,0 +1,70 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        3-3-1 각형덕트 보온('14, '20, '24년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '3-3-1 각형덕트 보온('14, '20, '24년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            3-3-1 각형덕트 보온('14, '20, '24년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2" style="width: 13%">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th rowspan="2">수 량</th>
+                <th rowspan="2" style="width: 13%">보온두께<br>(mm)</th>
+                <th colspan="2">시공량(㎡)</th>
+            </tr>
+            <tr>
+                <th style="width: 25%">고무발포보온재<br>발포폴리에틸렌보온재</th>
+                <th style="width: 25%">유리면보온재<br>(글라스울)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    보 온 공<br>보 통 인 부
+                </td>
+                <td>
+                    인<br>인
+                </td>
+                <td>
+                    2<br>1
+                </td>
+                <td>
+                    25이하<br>50이하
+                </td>
+                <td>
+                    9.5<br>8.5
+                </td>
+                <td>
+                    8.0<br>7.0
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 접착제가 부착된 고무발포 보온재, 발포 폴리에틸렌 보온재와 접착제가 부착되지 않은 유리면보온재(글라스울)를 사용한 각형덕트 보온 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 보온재의 소운반, 보온재 재단, 보온재 및 알루미늄밴드 설치, 마무리 작업을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="각형덕트" %}
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-1-1 용접접합('93, '13, '15, '19, '25년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '1-1-1 용접접합('93, '13, '15, '19, '25년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-1-1 용접접합('93, '13, '15, '19, '25년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(용접개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">규격(mm)</th>
+                <th style=" border-right: 3px double black;">용접공(인)</th>
+                <th>규격(mm)</th>
+                <th>용접공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    ø15<br>
+                    20<br>
+                    25<br>
+                    32<br>
+                    40<br>
+                    50<br>
+                    65<br>
+                    80
+                </td>
+                <td>
+                    0.036<br>
+                    0.043<br>
+                    0.052<br>
+                    0.062<br>
+                    0.070<br>
+                    0.085<br>
+                    0.105<br>
+                    0.121
+                </td>
+                <td style="border-left: 3px double black;">
+                    100<br>
+                    125<br>
+                    150<br>
+                    200<br>
+                    250<br>
+                    300<br>
+                    350<br>
+                    400
+                </td>
+                <td>
+                    0.152<br>
+                    0.184<br>
+                    0.216<br>
+                    0.281<br>
+                    0.345<br>
+                    0.409<br>
+                    0.456<br>
+                    0.519
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 15px;">
+                    - 자체 추진 고소작업대(시저형)시공의 경우 20%를 감한다.<br>
+                    - TIG용접으로 시공하는 경우 본 품의 10%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 배관용 탄소 강관 및 압력 배관용 탄소 강관을 아크용접으로 접합하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>공구손료 및 경장비(절단기, 자체 추진 고소작업대(시저형) 등) 기계경비는 3%를 계상하고, 고소작업대(시저형)시공의 경우 13%를 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>용접접합에 필요한 자재는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>자체 추진 고소작업대(시저형)의 이동을 위한 크레인, 지게차 등의 비용은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="용접 접합(아크용접)" li="[32]" %}
+{% endblock %}

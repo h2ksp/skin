@@ -1,0 +1,51 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        10-4-1 일반송수구 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '10-4-1 일반송수구 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            10-4-1 일반송수구 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(조당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 24%">구 분</th>
+                <th style="width: 24%">규 격</th>
+                <th>배 관 공(인)</th>
+                <th>보통인부(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>방수구</td>
+                <td>
+                    40㎜<br>65㎜
+                </td>
+                <td>
+                    0.078<br>0.115
+                </td>
+                <td>
+                    -<br>-
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td>본 품은 소운반, 설비 설치품을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="방수구" %}
+{% endblock %}

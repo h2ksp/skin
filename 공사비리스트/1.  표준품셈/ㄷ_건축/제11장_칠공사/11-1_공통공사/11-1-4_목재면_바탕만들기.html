@@ -1,0 +1,60 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-1-4 목재면 바탕만들기</h4>
+            <p>('21년 신설)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width:25%">구 분</th>
+                <th style="width:25%">단 위</th>
+                <th>불순물 제거</th>
+                <th>퍼티 및 연마</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">
+                    도 장 공<br>보 통 인 부
+                </td>
+                <td>인<br>인</td>
+                <td>0.006<br>0.001</td>
+                <td>0.009<br>0.001</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 목재면의 도장 전 바탕처리하는 기준으로 필요한 경우 적용한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>불순물 제거는 도장 전 먼지, 오염 등 부착된 불순물을 제거하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>퍼티 및 연마는 합판목재 등 시공 후 이음자리, 못구멍 등에 도장 전 퍼티 및 연마하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>공구손료 및 잡재료비(연마지 등)는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>재료량(퍼티 등)은 도료 종류에 따라 시방서 및 제조사에서 제시하고 있는 수량을 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="목재면 바탕만들기" %}
+{% endblock %}

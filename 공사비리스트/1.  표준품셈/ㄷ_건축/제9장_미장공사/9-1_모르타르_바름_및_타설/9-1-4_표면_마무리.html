@@ -1,0 +1,90 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-1-4 표면 마무리</h4>
+            <p>('14, '15, '19년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(100㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 20%">규 격</th>
+                <th rowspan="2" style="width: 20%">단 위</th>
+                <th colspan="2">수 량</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">인력마감</th>
+                <th style="width: 20%">기계마감</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>미 장 공</td>
+                <td>-</td>
+                <td>인</td>
+                <td>0.30</td>
+                <td>0.22</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 10px;">
+                    - 현장 조건에 따라 작업대기 등이 발생되는 경우, 다음 할증까지 가산하여 적용한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 33%">구 분</th>
+                            <th>인력마감</th>
+                            <th>기계마감</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>할증(인력품의 %)</td>
+                            <td>55</td>
+                            <td>75</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 바닥 모르타르 타설 후 표면을 마감하는 것으로 연속적인 작업이 가능하여 대기시간이 발생되지 않는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>
+                    공구손료 및 경장비(미장기계 등)의 기계경비는 다음을 계상한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>구 분</th>
+                            <th style="width: 25%">규 격</th>
+                            <th>인력마감</th>
+                            <th>기계마감</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>기계경비</td>
+                            <td>인력품의 %</td>
+                            <td>-</td>
+                            <td style="width: 23%">-</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="표면 마무리" %}
+{% endblock %}

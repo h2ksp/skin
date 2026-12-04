@@ -1,6 +1,71 @@
+<script>
+    if (new URLSearchParams(window.location.search).get('myDataPopup') === '1') {
+        document.documentElement.classList.add('my-data-popup');
+    }
+</script>
+
 <style>
+    html.my-data-popup #sidebar-left,
+    html.my-data-popup #sidebar,
+    html.my-data-popup #header,
+    html.my-data-popup .login-btn-area,
+    html.my-data-popup .bottom-love-bar,
+    html.my-data-popup .blogger-labels,
+    html.my-data-popup .my-data-open-popup,
+    html.my-data-popup #title {
+        display: none !important;
+    }
+
+    html.my-data-popup #content {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    html.my-data-popup #content-body,
+    html.my-data-popup #right-area {
+        display: block;
+        width: 100%;
+    }
+
+    html.my-data-popup #main {
+        float: none;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    html.my-data-popup .post {
+        margin: 0;
+        padding: 0;
+    }
+
+    .search-page-links {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 0;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    html.my-data-popup .search-page-links {
+        display: flex;
+    }
+
+    .search-page-links .cost-estimate-nav-right {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+    }
+
     .my-data-filters {
         display: flex;
+        align-items: center;
         flex-wrap: wrap;
         gap: 6px;
         margin-bottom: 12px;
@@ -8,6 +73,24 @@
 
     .my-data-filters button.is-active {
         font-weight: bold;
+    }
+
+    .my-data-filters .my-data-open-popup {
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: inherit;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    .my-data-filters .my-data-open-popup:hover {
+        background: transparent;
+        color: inherit;
+        text-decoration: underline;
     }
 
     .my-data-table-container {
@@ -116,11 +199,33 @@
 <div x-data="optionMyData">
     <div id="title" style="margin-bottom: 22px;">나의 데이터</div>
 
+        <nav class="search-page-links" aria-label="단가 검색 페이지">
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('my-data-popup') ? '&amp;estimatePopup=1' : '')">표준품셈</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('my-data-popup') ? '&amp;standardMarketPopup=1' : '')">표준시장단가</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('my-data-popup') ? '&amp;materialPopup=1' : '')">시설공통자재</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('my-data-popup') ? '&amp;marketPopup=1' : '')">시장시공가격</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('my-data-popup') ? '&amp;marketPopup=1' : '')">시장단가 및 시공가격</a>
+            <span class="cost-estimate-nav-right">
+                <a href="https://study-with-words.blogspot.com/2026/10/blog-post_15.html?group=group3&amp;sub=sub1&amp;myDataPopup=1"
+                    aria-current="page">나의데이터</a>
+            </span>
+        </nav>
+
     <div class="my-data-filters">
         <template x-for="filter in visibleFilters" :key="filter">
             <button type="button" @click="selectFilter(filter)" :class="{ 'is-active': selectedType === filter }"
                 :aria-pressed="selectedType === filter" x-text="filter"></button>
         </template>
+        <button type="button" class="my-data-open-popup" @click="openPopup()">팝업으로 열기</button>
     </div>
 
     <div class="my-data-message my-data-error" x-show="errorMessage" x-text="errorMessage"></div>
@@ -153,6 +258,8 @@
                             <td colspan="5">
                                 <div class="my-data-editor" @resize.window="editing && resizeEditor($refs.jsonEditor)">
                                     <div class="my-data-editor-actions">
+                                        <button type="button" x-show="!editing" @click="addToEstimate()"
+                                            :disabled="sendingToEstimate">항목추가</button>
                                         <button type="button"
                                             x-show="!editing && showEditButtonByType[row.item.type] !== false"
                                             @click="startEditing(row)">수정하기</button>
@@ -178,6 +285,44 @@
 
 <script>
     document.addEventListener('alpine:init', () => {
+        async function sendItemToEstimate(item) {
+            if (typeof BroadcastChannel === 'undefined' || !globalThis.crypto?.randomUUID) {
+                throw new Error('이 브라우저에서는 화면 간 항목 추가를 지원하지 않습니다.');
+            }
+            const channel = new BroadcastChannel('cost-estimate-add');
+            try {
+                const requestId = crypto.randomUUID();
+                const targets = new Set();
+                channel.onmessage = event => {
+                    if (event.data?.type === 'available' && event.data.requestId === requestId) {
+                        targets.add(event.data.targetId);
+                    }
+                };
+                channel.postMessage({ type: 'discover', requestId });
+                await new Promise(resolve => setTimeout(resolve, 500));
+                if (!targets.size) throw new Error('항목추가 페이지를 열고 프로젝트와 공종그룹을 선택해 주세요.');
+                if (targets.size > 1) throw new Error('항목추가 화면이 여러 개 열려 있습니다. 추가할 화면 하나만 남겨 주세요.');
+                const targetId = [...targets][0];
+                const response = await new Promise((resolve, reject) => {
+                    const timeout = setTimeout(() => reject(new Error('추가 결과를 확인하지 못했습니다. 다시 시도하기 전에 내역서를 확인해 주세요.')), 5000);
+                    channel.onmessage = event => {
+                        if (event.data?.type !== 'result' || event.data.requestId !== requestId || event.data.targetId !== targetId) return;
+                        clearTimeout(timeout);
+                        resolve(event.data);
+                    };
+                    try {
+                        channel.postMessage({ type: 'add', requestId, targetId, item: JSON.parse(JSON.stringify(item)) });
+                    } catch (error) {
+                        clearTimeout(timeout);
+                        reject(error);
+                    }
+                });
+                if (!response.success) throw new Error(response.error);
+            } finally {
+                channel.close();
+            }
+        }
+
         Alpine.data('optionMyData', () => ({
             filterTypes: ['전체', '자재', '건설기계', '일위대가'],
             hideEmptyTypes: true,
@@ -194,8 +339,20 @@
             selectedOriginal: '',
             jsonDraft: '',
             editing: false,
+            sendingToEstimate: false,
             editError: '',
             saveMessage: '',
+
+            openPopup() {
+                const url = new URL(window.location.href);
+                url.searchParams.set('myDataPopup', '1');
+                const popup = window.open(url.href, '_blank', 'popup=yes,width=1200,height=800');
+                if (!popup) {
+                    alert('팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.');
+                    return;
+                }
+                popup.opener = null;
+            },
 
             init() {
                 try {
@@ -285,6 +442,31 @@
                 this.editing = false;
                 this.editError = '';
                 this.saveMessage = '';
+            },
+
+            async addToEstimate() {
+                if (this.selectedIndex === null || this.sendingToEstimate) return;
+                this.sendingToEstimate = true;
+                this.editError = '';
+                this.saveMessage = '';
+                try {
+                    const option = JSON.parse(localStorage.getItem('option') || '{}');
+                    if (!option || typeof option !== 'object' || Array.isArray(option) ||
+                        !Array.isArray(option['나의데이터'])) {
+                        throw new Error('저장된 나의데이터 형식이 올바르지 않습니다.');
+                    }
+                    const item = option['나의데이터'][this.selectedIndex];
+                    if (JSON.stringify(item) !== this.selectedOriginal) {
+                        throw new Error('선택한 항목이 변경되었습니다. 새로고침 후 다시 추가해 주세요.');
+                    }
+                    await sendItemToEstimate(item);
+                    alert(`'${item.품명 || '선택한 항목'}'을(를) 내역서에 추가했습니다.`);
+                } catch (error) {
+                    console.error('내역서 항목 추가 실패:', error);
+                    alert(`내역서 항목 추가에 실패했습니다: ${error.message}`);
+                } finally {
+                    this.sendingToEstimate = false;
+                }
             },
 
             resizeEditor(element) {
@@ -401,7 +583,17 @@
                     this.editError = '항목은 JSON 객체여야 합니다.';
                     return;
                 }
-                window.migrateItemNames(edited);
+                if (typeof window.migrateItemNames === 'function') {
+                    try {
+                        window.migrateItemNames(edited);
+                    } catch (error) {
+                        console.error('JSON 항목명 변환 실패:', error);
+                        this.editError = `항목명 변환에 실패했습니다: ${error.message}`;
+                        return;
+                    }
+                } else {
+                    console.warn('항목명 변환 함수를 사용할 수 없어 변환 없이 저장합니다.');
+                }
 
                 try {
                     const option = JSON.parse(localStorage.getItem('option') || '{}');

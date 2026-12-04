@@ -1,0 +1,76 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        2-2-2 흡입구 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '2-2-2 흡입구 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            2-2-2 흡입구 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구분</th>
+                <th colspan="2">규격(mm)</th>
+                <th style="width: 25%">덕트공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>그릴(도어그릴)</td>
+                <td style="width: 25%">
+                    흡입구<br>장변길이
+                </td>
+                <td>
+                    1m미만<br>1m이상
+                </td>
+                <td>
+                    0.525<br>0.840
+                </td>
+            </tr>
+            <tr>
+                <td>점검구</td>
+                <td colspan="2">300㎜×300㎜ 이하</td>
+                <td>0.355</td>
+            </tr>
+            <tr>
+                <td>후드</td>
+                <td>
+                    일반<br>
+                    2중<br>
+                    그리스필터<br>
+                    2중 그리스필터
+                </td>
+                <td>
+                    투영면적 ㎡당<br>
+                    　　″　&nbsp; ㎡당<br>
+                    　　″　&nbsp; ㎡당<br>
+                    　　″　&nbsp; ㎡당
+                </td>
+                <td>
+                    0.800<br>
+                    0.960<br>
+                    0.860<br>
+                    1.000
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td>본 품은 덕트 타공, 기기의 설치 및 고정 작업을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="흡입구" %}
+{% endblock %}

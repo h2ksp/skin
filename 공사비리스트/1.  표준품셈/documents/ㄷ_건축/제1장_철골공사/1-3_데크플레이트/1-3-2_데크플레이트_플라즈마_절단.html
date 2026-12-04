@@ -1,0 +1,54 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-3-2 데크플레이트 플라즈마 절단('18년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-3-2 데크플레이트 플라즈마 절단('18년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-3-2 데크플레이트 플라즈마 절단('18년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(절단길이 10m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>용 접 공<br>특 별 인 부</td>
+                <td>인<br>인</td>
+                <td>0.05<br>0.02</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 플라즈마 절단기를 사용하여 데크플레이트를 절단하는 기준으로 일반 데크플레이트와 철근일체형 데크플레이트에 동일하게 적용한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 절단위치 확인, 데크플레이트 절단작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>공구손료 및 경장비(플라즈마 절단기 등)의 기계경비는 인력품의 10%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="데크플레이트 플라즈마" %}
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        9-5-1 시운전
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '9-5-1 시운전' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            9-5-1 시운전
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 17%">명칭</th>
+                <th style="width: 34%">적용</th>
+                <th>단위</th>
+                <th>배관공</th>
+                <th>덕트공</th>
+                <th>비고</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>배관계통</td>
+                <td>배관, 밸브류의 조정</td>
+                <td>m</td>
+                <td>0.026</td>
+                <td></td>
+                <td>주관연장</td>
+            </tr>
+            <tr>
+                <td>
+                    덕트계통<br>(공조, 환기 배연)
+                </td>
+                <td>
+                    풍량조정댐퍼, 방화댐퍼의 조정, 풍량,<br>
+                    풍속, 소음의 측정, 필요개소의 온습도<br>
+                    측정
+                </td>
+                <td>㎡<br>m</td>
+                <td></td>
+                <td>0.021<br>0.012</td>
+                <td>
+                    각형덕트<br>스파이럴덕트
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    주기계<br>실내기기
+                </td>
+                <td>
+                    보일러, 냉동기 등의 점검, 조정,<br>
+                    계기측정 기록 기타 건물 연면적<br>
+                    5,000㎡이하<br>
+                    6,000∼15,000㎡<br>
+                    16,000∼30,000㎡
+                </td>
+                <td>
+                    <br>
+                    <br>
+                    1식<br>
+                    1식<br>
+                    1식
+                </td>
+                <td>
+                    <br>
+                    <br>
+                    8.0(4.0)<br>
+                    12.0(6.0)<br>
+                    16.0(8.0)
+                </td>
+                <td></td>
+                <td>
+                    ()는<br>
+                    온풍난방의<br>
+                    경우
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    각층기계<br>실내기기
+                </td>
+                <td>에어헨들링 유닛의 조정 등</td>
+                <td>대</td>
+                <td>1.2</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    팬코일<br>유닛
+                </td>
+                <td>조정</td>
+                <td>대</td>
+                <td>0.08</td>
+                <td></td>
+                <td></td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 난방 및 공조계통에 대한 각각의 설비를 완료하고 시운전 및 조정을 실시할 경우 적용한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>배관계통에 있어서 주관이란 시운전 및 조정을 요하는 보일러 또는 냉동기와 에어핸들링 유닛 또는 냉각탑(공냉식 옥외기 포함)을 연결하는 증기, 냉온수 및 냉각수 배관을 말하며 방열기
+                    또는 팬코일 유닛을 설치하는 경우에는 입상관에서의 분기관 또는 수평 주기관에서의 분기관을 제외한다.
+                </td>
+            </tr>
+        </table>
+    </div>
+{% endblock %}

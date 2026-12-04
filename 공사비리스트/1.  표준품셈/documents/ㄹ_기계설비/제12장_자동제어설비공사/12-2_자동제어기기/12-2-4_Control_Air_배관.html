@@ -1,0 +1,95 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-2-4 Control Air 배관
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-2-4 Control Air 배관' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-2-4 Control Air 배관
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">명 칭</th>
+                <th rowspan="2">규 격</th>
+                <th>Screw형</th>
+                <th>용접</th>
+            </tr>
+            <tr>
+                <th>계 장 공</th>
+                <th>계 장 공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    SGP 및 STPG<br>38( SCH40)
+                </td>
+                <td>
+                    1/2B<br>
+                    3/4B<br>
+                    1B<br>
+                    1 1/2B<br>
+                    2B
+                </td>
+                <td>
+                    0.18<br>
+                    0.21<br>
+                    0.24<br>
+                    0.36<br>
+                    0.48
+                </td>
+                <td>
+                    0.21<br>
+                    0.26<br>
+                    0.29<br>
+                    0.43<br>
+                    0.58
+                </td>
+            </tr>
+            <tr>
+                <td>Valve (개당)</td>
+                <td>각종</td>
+                <td>0.15</td>
+                <td>0.20</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 15px;">
+                    - 화기사용 금지구역은 1.5배 가산한다.<br>
+                    - Flange 접속, 고압 및 특수강관은 20% 가산한다.<br>
+                    - Stainless관은 30% 가산한다.<br>
+                    - Loop 시험은 25%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>도압배관 및 Process 배관에는 적용치 않는다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>배관지지물은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>관의 절관, 나사내기, 구부림, Union, Elbow, Tee 부속품 설치품은 포함되어 있다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="Control" %}
+{% endblock %}

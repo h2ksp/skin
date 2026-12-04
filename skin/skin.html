@@ -556,19 +556,6 @@
                   </a>
                 </li>
 
-                <!-- 3. 공사원가 책 아이콘 -->
-                <!-- <li>
-                  <a href="https://npccs.g2b.go.kr:8785/portal/main/main/portalMainForm.do" target="_blank"
-                    rel="noopener noreferrer" title="공사원가통합관리시스템">
-                    <svg viewBox="0 0 40 40">
-                      <path d="M 6 13 C 11 11, 16 12, 20 14 C 24 12, 29 11, 34 13" />
-                      <path d="M 6 28 C 11 26, 16 27, 20 29 C 24 27, 29 26, 34 28" />
-                      <path d="M 6 13 L 6 28" />
-                      <path d="M 20 14 L 20 29" />
-                      <path d="M 34 13 L 34 28" />
-                    </svg>
-                  </a>
-                </li> -->
                 <!-- 4. 네이버 아이콘 (DOM 우측 전환용으로 변경) -->
                 <li>
                   <a href="https://cafe.naver.com/f-e/cafes/29103235/menus/25?viewType=L" target="_blank"
@@ -579,17 +566,6 @@
                     </svg>
                   </a>
                 </li>
-                <!-- 5. 작업창 아이콘 -->
-                <!-- <li id="workspace-sticky-btn">
-                  <a href="#" target="_blank" rel="noopener noreferrer" title="공종별내역서">
-                    <svg viewBox="0 0 40 40">
-                      <path
-                        d="M 15 8 L 9 8 C 7.5 8, 6 9.5, 6 11 L 6 27 C 6 28.5, 7.5 30, 9 30 L 25 30 C 26.5 30, 28 28.5, 28 27 L 28 21" />
-                      <path d="M 18 22 L 32 8" />
-                      <path d="M 24 8 L 32 8 L 32 16" />
-                    </svg>
-                  </a>
-                </li> -->
 
                 <!-- 6. 수정 아이콘 -->
                 <li id="admin-edit-btn" style="display: none;">
@@ -607,7 +583,6 @@
           </div>
         </div>
       </div>
-
 
 
       <!-- 오른쪽 넓은 영역 -->
@@ -630,6 +605,7 @@
             </div>
             <div class="tab-group-right">
               <a class="cat-tab" href="?group=group3&sub=sub1" data-target="group3">공사비산출</a>
+              <a class="cat-tab" href="?group=group4&sub=sub1" data-target="group4">자재 카테고리</a>
             </div>
           </div>
         </div>
@@ -1020,6 +996,16 @@
 
 
 
+    function updateSearchParam(url, searchInput) {
+      if (!searchInput) return;
+      const search = searchInput.value.trim();
+      if (search) {
+        url.searchParams.set("search", search);
+      } else {
+        url.searchParams.delete("search");
+      }
+    }
+
     function renderSidebar(groupKey, subKey) {
       if (typeof menuData === "undefined") return;
 
@@ -1043,7 +1029,8 @@
         subKey = Object.keys(data.subTabs)[0];
       }
 
-      const searchEnabled = groupKey === "group1" || groupKey === "group2";
+      const searchEnabled = groupKey === "group1" || groupKey === "group2" || groupKey === "group4";
+      let searchInput = null;
 
       for (const sKey in data.subTabs) {
         const btn = document.createElement("button");
@@ -1060,14 +1047,13 @@
           const newUrl = new URL(window.location);
           newUrl.searchParams.set("group", groupKey);
           newUrl.searchParams.set("sub", sKey);
+          updateSearchParam(newUrl, searchInput);
           window.history.pushState({}, "", newUrl);
           initSidebar();
         });
 
         subTabsContainer.appendChild(btn);
       }
-
-      let searchInput = null;
 
       if (searchEnabled) {
         searchInput = document.createElement("input");
@@ -1135,13 +1121,19 @@
 
             const a = document.createElement("a");
 
-            let finalItemUrl = item.url;
-            if (finalItemUrl && !finalItemUrl.startsWith("#")) {
-              const sep = finalItemUrl.includes("?") ? "&" : "?";
-              finalItemUrl = `${finalItemUrl}${sep}group=${groupKey}&sub=${subKey}`;
-            }
-
-            a.href = finalItemUrl;
+            const isHashLink = item.url.startsWith("#");
+            const updateItemUrl = () => {
+              if (isHashLink) {
+                a.href = item.url;
+              } else {
+                const url = new URL(item.url, window.location.href);
+                url.searchParams.set("group", groupKey);
+                url.searchParams.set("sub", subKey);
+                updateSearchParam(url, searchInput);
+                a.href = url.href;
+              }
+            };
+            updateItemUrl();
             a.textContent = item.text;
 
             const isPopup = item.isNewWindow === true;
@@ -1150,12 +1142,15 @@
               e.preventDefault();
               e.stopPropagation();
 
-              if (finalItemUrl.startsWith("#")) {
-                window.location.hash = finalItemUrl;
+              if (isHashLink) {
+                const url = new URL(window.location);
+                updateSearchParam(url, searchInput);
+                window.history.replaceState(window.history.state, "", url);
+                window.location.hash = item.url;
               } else if (isPopup) {
-                openMenuPopup(finalItemUrl, item);
+                openMenuPopup(a.href, item);
               } else {
-                window.location.href = finalItemUrl;
+                window.location.href = a.href;
               }
             };
 
@@ -1166,6 +1161,7 @@
 
             sectionEntry.items.push({
               element: li,
+              updateUrl: updateItemUrl,
               code: codeMatch ? codeMatch[1] : "",
               searchText: `${cat.catTitle} ${sec.secTitle} ${item.text}`.toLowerCase()
             });
@@ -1181,6 +1177,12 @@
         const applySearch = () => {
           const query = searchInput.value.trim().toLowerCase();
           const isCodeQuery = /^\d+(?:-\d+)*$/.test(query);
+
+          categoryEntries.forEach(category => {
+            category.sections.forEach(section => {
+              section.items.forEach(item => item.updateUrl());
+            });
+          });
 
           if (!query) {
             categoryEntries.forEach(category => {
@@ -1237,6 +1239,7 @@
         const newUrl = new URL(window.location);
         newUrl.searchParams.set("group", targetGroup);
         newUrl.searchParams.set("sub", "sub1");
+        updateSearchParam(newUrl, document.querySelector('#sub-tabs-container input[type="search"]'));
         window.history.pushState({}, '', newUrl);
 
         document.body.classList.add("show-sidebar");

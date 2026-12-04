@@ -1,0 +1,37 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        10-2-4 관말시험밸브 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '10-2-4 관말시험밸브 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            10-2-4 관말시험밸브 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">구 분</th>
+                <th>배 관 공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>관말시험밸브</td>
+                <td>0.356</td>
+                <td>0.144</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="관말시험밸브" %}
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-3-3 석재도료칠</h4>
+            <p>('14년 신설)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(100㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th style="width: 20%">규 격</th>
+                <th style="width: 20%">단 위</th>
+                <th>줄눈무늬(無)</th>
+                <th>줄눈무늬(有)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    도 장 공<br>
+                    보 통 인 부
+                </td>
+                <td></td>
+                <td>인<br>인</td>
+                <td>0.620<br>0.100</td>
+                <td>0.810<br>0.130</td>
+            </tr>
+            <tr>
+                <td>
+                    고소작업차
+                </td>
+                <td>3ton</td>
+                <td>hr</td>
+                <td>3.270</td>
+                <td>4.280</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 석재가 포함된 도료를 1회 뿜칠하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 도료 배합, 스프레이칠1회, 보조 붓칠, 줄눈테이프 부착 및 제거 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>바탕만들기, 페인트칠(하도), 보양작업은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>공구손료 및 경장비(에어콤프레샤, 스프레이건 등)의 기계경비는 인력품의 3%를 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>재료량(페인트 등)은 도료 종류에 따라 시방서 및 제조사에서 제시하고 있는 수량을 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="석재도료칠" %}
+{% endblock %}

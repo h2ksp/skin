@@ -1,0 +1,96 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-2-4 천장형 에어컨 설치('20년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-2-4 천장형 에어컨 설치('20년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-2-4 천장형 에어컨 설치('20년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="3" style="width: 20%">규 격</th>
+                <th rowspan="3">단 위</th>
+                <th colspan="3">수량 (냉방능력 kW)</th>
+            </tr>
+            <tr>
+                <th>실내기</th>
+                <th colspan="2">실외기</th>
+            </tr>
+            <tr>
+                <th>16이하</th>
+                <th style="width: 20%">6~12이하</th>
+                <th>16이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    기 계 설 비 공<br>보 통 인 부
+                </td>
+                <td>
+                    인<br>인
+                </td>
+                <td>
+                    0.45<br>0.22
+                </td>
+                <td>
+                    1.00<br>0.50
+                </td>
+                <td>
+                    1.33<br>0.67
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 15px;">
+                    - 본 품의 실외기는 실내기 1대 연결기준이며, 실내기 추가로 인해 실외기에 배관접합이 추가되는 경우, 실내기 대당 실외기 품의 15%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 천장에 설치하는 에어컨 실내기와 바닥에 상치하는 에어컨 실외기 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>실내기는 위치선정, 앵커 및 달대 설치, 실내기 및 커버 설치, 제어부 결선, 배관접합 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>실외기는 위치선정, 실외기 설치, 배관접합, 냉매진공 및 충전, 작동시험을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>배관 설치 및 보온, 전기･통신배선 작업은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>장비(크레인, 냉매가스 충전기 등)는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>공구손료 및 경장비(전동드릴 등) 기계경비는 인력품의 2%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="에어컨" %}
+{% endblock %}

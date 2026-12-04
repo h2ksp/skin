@@ -1,0 +1,106 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-1-2 모르타르 바름</h4>
+            <p>('14, '15, '19, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2" colspan="2" style="width: 15%">구 분</th>
+                <th rowspan="2" style="width: 14%">단 위</th>
+                <th rowspan="2" style="width: 14%">수 량</th>
+                <th colspan="3">시공량(㎡)</th>
+            </tr>
+            <tr>
+                <th>1회</th>
+                <th>2회</th>
+                <th>3회</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 14%">시공높이<br>3.6m 이하</td>
+                <td style="width: 14%">미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>1</td>
+                <td>40</td>
+                <td>29</td>
+                <td>20</td>
+            </tr>
+            <tr>
+                <td>시공높이<br>3.6m 초과<br>~7.2m이하</td>
+                <td>미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>2</td>
+                <td>37</td>
+                <td>27</td>
+                <td>19</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 10px;">
+                    - 바탕의 폭 30㎝이하이거나 원주 바름면일 때에는 시공량의 17%를 감한다.<br>
+                    - 비계사용 시 높이 7.2m초과하는 경우 3.6m마다 시공량(시공높이 3.6m초과 ~7.2m이하)의 3%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 벽체에 바름 두께 24mm이하로 모르타르를 바르고 쇠흙손으로 마감하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>
+                    바름 횟수에 따른 기준은 다음과 같다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 20%">구 분</th>
+                            <th>바름기준</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                1회<br>
+                                2회<br>
+                                3회
+                            </td>
+                            <td style="text-align: left; padding-left: 10px;">
+                                바탕면에 페이스트를 바르고 정벌 바름하여 마무리하는 기준<br>
+                                초벌바름 후 정벌 바름하여 마무리하는 기준<br>
+                                초벌바름 후 재벌하고 정벌 바름하여 마무리하는 기준
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>바탕 청소(물뿌리기), 페이스트 바르기, 모르타르 비빔 및 바름, 쇠갈퀴 긁기, 고름질, 쇠흙손마감을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>본 품 배합이 완료된 상태의 건조시멘트모르타르 기준이며, 모르타르 배합(시멘트, 모래)이 필요할 경우 ‘[건축부문] 9-1-1 모르타르 배합’을 따른다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비(비빔기 등)의 기계경비는 인력품의 2%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="모르타르 바름" li=8 %}
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        2-1-6 플렉시블덕트 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '2-1-6 플렉시블덕트 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            2-1-6 플렉시블덕트 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">규격(mm)</th>
+                <th style=" border-right: 3px double black;">덕트공(인)</th>
+                <th>규격(mm)</th>
+                <th>덕트공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    ø100<br>
+                    125<br>
+                    150<br>
+                    175<br>
+                    200<br>
+                    225
+                </td>
+                <td>
+                    0.050<br>
+                    0.060<br>
+                    0.080<br>
+                    0.090<br>
+                    0.100<br>
+                    0.110
+                </td>
+                <td style="border-left: 3px double black;">
+                    250<br>
+                    275<br>
+                    300<br>
+                    350<br>
+                    400<br>
+                    <br>
+                </td>
+                <td>
+                    0.120<br>
+                    0.140<br>
+                    0.170<br>
+                    0.210<br>
+                    0.250<br>
+                    <br>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 플렉시블 덕트를 일반 덕트에 연결하여 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 덕트 타공 및 절단, 플렉시블 덕트 접합 및 설치 작업을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="플렉시블덕트" %}
+{% endblock %}

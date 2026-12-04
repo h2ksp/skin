@@ -1,0 +1,128 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-2-2 계량기 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-2-2 계량기 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-2-2 계량기 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">명 칭</th>
+                <th>규 격</th>
+                <th style="width: 12%">단위</th>
+                <th>계장공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>H o p p e r S c a l e</td>
+                <td>
+                    대(30Ton이상)<br>
+                    중(15∼29Ton)<br>
+                    소(14Ton이하)
+                </td>
+                <td>
+                    대<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    10.8<br>
+                    9.0<br>
+                    7.2
+                </td>
+                <td>
+                    7.2<br>
+                    6.0<br>
+                    4.8
+                </td>
+            </tr>
+            <tr>
+                <td>C o n v e y o r S c a l e</td>
+                <td>
+                    대(500T/H이상)<br>
+                    중(100∼400Ton)<br>
+                    소(90Ton이하)
+                </td>
+                <td>
+                    대<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    12.0<br>
+                    9.0<br>
+                    7.2
+                </td>
+                <td>
+                    8.0<br>
+                    6.0<br>
+                    4.8
+                </td>
+            </tr>
+            <tr>
+                <td>대 형 개 량 장 치</td>
+                <td>
+                    대(50Ton이상)<br>
+                    중(10∼40Ton)<br>
+                    소(9Ton이하)
+                </td>
+                <td>
+                    대<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    15.0<br>
+                    10.8<br>
+                    7.2
+                </td>
+                <td>
+                    10.0<br>
+                    7.2<br>
+                    4.8
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 15px;">
+                    - 옥외 노출 공사시 본 품의 10%를 가산한다.<br>
+                    - 시험조정(분동시험)시는 HOPPER SCALE 30%를 가산한다.<br>
+                    　　CONVEYOR SCALE 20%를 가산한다.<br>
+                    　　대형개량장치 25%를 가산한다.<br>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>기계설치는 제외되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>분동, TEST CHAIN 운반 및 사용료는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>관청인가 검정료는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="계량기" %}
+{% endblock %}

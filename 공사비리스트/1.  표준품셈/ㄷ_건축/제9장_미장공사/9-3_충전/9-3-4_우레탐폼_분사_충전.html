@@ -1,0 +1,63 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-3-4 우레탄폼 분사 충전</h4>
+            <p>('15년 신설, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 20%">단 위</th>
+                <th rowspan="2" style="width: 20%">수 량</th>
+                <th colspan="2">시공량(㎥)</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">벽</th>
+                <th style="width: 20%">천장</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>내 장 공<br>특 별 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>2</td>
+                <td rowspan="2">22</td>
+                <td rowspan="2">19</td>
+            </tr>
+            <tr>
+                <td>우 레 탐 폼<br>분 사 용 기 구</td>
+                <td>대</td>
+                <td>1</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 우레탄폼 분사장비로 바탕면 공간에 단열재를 분사하여 충전하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 장비 조립 및 해체, 단열재 충전, 시공면 정리 작업을 포함한다.</td>
+            </tr>
+                        <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>보양 작업은 별도 계상한다.</td>
+            </tr>
+                        <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>우레탄폼 분사용기구의 기계경비는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="우레탄폼 분사" %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        10-7-1 스프링클러 헤드설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '10-7-1 스프링클러 헤드설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            10-7-1 스프링클러 헤드설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구 분</th>
+                <th>규 격</th>
+                <th>배 관 공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>스프링클러 헤드</td>
+                <td>인</td>
+                <td>0.092</td>
+                <td>0.037</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 스프링클러 시스템의 설비별 설치 품 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 소운반, 설비별 설치품을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="스프링클러 헤드설치" %}
+{% endblock %}

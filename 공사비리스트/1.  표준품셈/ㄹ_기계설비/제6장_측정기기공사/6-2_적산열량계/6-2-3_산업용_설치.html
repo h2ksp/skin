@@ -1,0 +1,85 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        6-2-3 산업용 설치('19년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '6-2-3 산업용 설치('19년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            6-2-3 산업용 설치('19년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 10%">단 위</th>
+                <th colspan="4">수 량 (규격)</th>
+            </tr>
+            <tr>
+                <th style="width: 11%">ø32mm</th>
+                <th style="width: 11%">ø50mm</th>
+                <th style="width: 11%">ø100mm</th>
+                <th style="width: 11%">ø150mm</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 15%">
+                    플랜트 배관공<br>특 별 인 부<br>계 장 공
+                </td>
+                <td>
+                    인<br>인<br>인
+                </td>
+                <td>
+                    0.71<br>0.71<br>0.71
+                </td>
+                <td>
+                    0.75<br>0.75<br>0.75
+                </td>
+                <td>
+                    0.85<br>0.85<br>0.85
+                </td>
+                <td>
+                    0.95<br>0.95<br>0.95
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 가배관을 철거하고, 지역난방공사와 같이 산업용으로 적산열량계를 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>배관세정작업, 유량계, 온도감지기, 열량지시계, 단자함 설치, 전기배선 및 결선, 시험을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>전선관, 밸브, 스트레이너 설치품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>열량지시계는 노출기준이며 매립 시는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비의 기계경비는 인력품의 1%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="산업용" %}
+{% endblock %}

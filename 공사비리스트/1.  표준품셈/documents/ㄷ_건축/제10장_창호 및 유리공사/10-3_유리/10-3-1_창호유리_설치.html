@@ -1,0 +1,80 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-3-1 창호유리 설치</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2" colspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th colspan="9">수 량</th>
+            </tr>
+            <tr>
+                <th>3mm<br>이하</th>
+                <th>5mm<br>이하</th>
+                <th>9mm<br>이하</th>
+                <th>12mm<br>이하</th>
+                <th>16mm<br>이하</th>
+                <th>18mm<br>이하</th>
+                <th>22mm<br>이하</th>
+                <th>24mm<br>이하</th>
+                <th>28mm<br>이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>판유리</td>
+                <td>유 리 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.072<br>0.011</td>
+                <td>0.083<br>0.013</td>
+                <td>0.095<br>0.015</td>
+                <td>0.124<br>0.017</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+            </tr>
+            <tr>
+                <td>판유리</td>
+                <td>유 리 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+                <td>-<br>-</td>
+                <td>0.103<br>0.016</td>
+                <td>0.113<br>0.017</td>
+                <td>0.118<br>0.018</td>
+                <td>0.120<br>0.019</td>
+                <td>0.124<br>0.020</td>
+                <td>0.133<br>0.021</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="vertical-align: top;">[주]</td>
+                <td style="vertical-align: top;">①</td>
+                <td>본 품은 일반창호의 유리끼우기 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 유리끼우기, 누름대 설치, 실링재 도포, 유리닦기 및 마무리 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>특수창호 및 특수유리(접합유리, 3중유리 등)인 경우에는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="창호유리" %}
+{% endblock %}

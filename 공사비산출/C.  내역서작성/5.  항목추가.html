@@ -1368,7 +1368,11 @@
                 if (!this._targetContainer || !this._availableProjects) {
                     throw new Error('항목추가 화면에서 프로젝트와 공종그룹을 선택해 주세요.');
                 }
-                if (!item || !['일위대가', '자재'].includes(item.type)) {
+                if (!item || typeof item !== 'object' || Array.isArray(item)) {
+                    throw new Error('추가할 항목 데이터가 올바르지 않습니다.');
+                }
+                const type = String(item.type || item.타입 || item.구분 || '자재').trim();
+                if (!this.cycleTypes.includes(type)) {
                     throw new Error('추가할 항목 데이터가 올바르지 않습니다.');
                 }
                 if (localStorage.getItem('cost') !== this._storedCostSnapshot) {
@@ -1377,7 +1381,7 @@
 
                 const projects = JSON.parse(JSON.stringify(this._availableProjects));
                 const { target, parents } = this.resolveCurrentTarget(projects);
-                const newItem = { ...item, ...this.createItemFields(item, item.type) };
+                const newItem = { ...item, ...this.createItemFields(item, type) };
                 this.updateRowCosts(newItem);
                 target.push(newItem);
                 this.recalculateEstimateParents(parents);

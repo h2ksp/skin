@@ -1,0 +1,62 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-1-1 계단논슬립 설치</h4>
+            <p>('07, '18, '24년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 20%" rowspan="2">구 분</th>
+                <th rowspan="2">단 위</th>
+                <th rowspan="2">수 량</th>
+                <th colspan="2">시공량(m)</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">목조계단</th>
+                <th style="width: 20%">콘크리트계단</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    내 장 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    2<br>
+                    1
+                </td>
+                <td>145</td>
+                <td>110</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품에 나사볼트를 사용한 계단논슬립의 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 바탕면갈기, 접착제 바름, 논슬립 설치 및 마감 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>공구손료 및 경장비(전동드릴, 그라인더 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="계단논슬립" %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-1-1 기본철골공수('08, '13년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-1-1 기본철골공수('08, '13년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-1-1 기본철골공수('08, '13년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 15%">강재<br>총 사용량(t)</th>
+                <th>60<br>미만</th>
+                <th>60<br>이상</th>
+                <th>100<br>이상</th>
+                <th>300<br>이상</th>
+                <th>1,000<br>이상</th>
+                <th>2,000<br>이상</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    기본 철골 공수<br>
+                    ( 인 ･일 / t )
+                </td>
+                <td>
+                    2.48
+                </td>
+                <td>
+                    2.31
+                </td>
+                <td>
+                    2.20
+                </td>
+                <td>
+                    1.97
+                </td>
+                <td>
+                    1.75
+                </td>
+                <td>
+                    1.63
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 10px;">
+                    - 전용접부재(Built up) 제작을 기준으로 한 공수로써 H형강부재 (Rolled shape) 제작의 경우는 기본 철골공수×0.71로 산정한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>기본철골공수에는 비계 및 보조공이 포함되었다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>공장제작에 따른 제경비는 기본철골공수의 60%이며, 기본철골공수에 포함되지 않았다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>산재보험료･기타경비･간접노무비･일반관리비･이윤 등은 공장제작에 따른 제경비에 포함되지 않았다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>용접품은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="기본철골공수" %}
+{% endblock %}
+

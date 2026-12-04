@@ -1,0 +1,171 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-3-1 용접접합('92, '13, '19년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '1-3-1 용접접합('92, '13, '19년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-3-1 용접접합('92, '13, '19년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(용접개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">규격(mm)</th>
+                <th style=" border-right: 3px double black;">용접공(인)</th>
+                <th>규격(mm)</th>
+                <th>용접공(인)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    ø6<br>
+                    8<br>
+                    10<br>
+                    15<br>
+                    20<br>
+                    25<br>
+                    32<br>
+                    40<br>
+                    50
+                </td>
+                <td>
+                    0.036<br>
+                    0.040<br>
+                    0.045<br>
+                    0.050<br>
+                    0.057<br>
+                    0.066<br>
+                    0.077<br>
+                    0.084<br>
+                    0.099
+                </td>
+                <td style="border-left: 3px double black;">
+                    65<br>
+                    80<br>
+                    90<br>
+                    100<br>
+                    125<br>
+                    150<br>
+                    200<br>
+                    250<br>
+                    300
+                </td>
+                <td>
+                    0.119<br>
+                    0.135<br>
+                    0.151<br>
+                    0.167<br>
+                    0.199<br>
+                    0.231<br>
+                    0.295<br>
+                    0.359<br>
+                    0.423
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 15px;">
+                    - 자체 추진 고소작업대(시저형)시공의 경우 20%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 TIG용접으로 배관용 스테인리스 강관을 접합하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>공구손료 및 경장비(절단기, 자체 추진 고소작업대(시저형) 등) 기계경비는 4%를 계상하고, 고소작업대(시저형)시공의 경우 13%를 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>용접접합에 필요한 자재는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>자체 추진 고소작업대(시저형)의 이동을 위한 크레인, 지게차 등의 비용은 별도 계상한다.</td>
+            </tr>
+        </table>
+
+        <p>[참고자료]<br>　　◦ TIG용접 소모재료</p>
+        <div style="text-align: right; margin-top: -20px;">(용접개소당)</div>
+        <table class="box-table">
+            <thead>
+            <tr>
+                <th>규 격(㎜)</th>
+                <th>용접봉(kg)</th>
+                <th>Argon(ℓ)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    ø15<br>
+                    20<br>
+                    25<br>
+                    40<br>
+                    50<br>
+                    65<br>
+                    80<br>
+                    90<br>
+                    100<br>
+                    125<br>
+                    150<br>
+                    200<br>
+                    250<br>
+                    300
+                </td>
+                <td>
+                    0.007<br>
+                    0.013<br>
+                    0.020<br>
+                    0.040<br>
+                    0.055<br>
+                    0.168<br>
+                    0.213<br>
+                    0.257<br>
+                    0.313<br>
+                    0.443<br>
+                    0.601<br>
+                    1.007<br>
+                    1.455<br>
+                    2.070
+                </td>
+                <td>
+                    64<br>
+                    95<br>
+                    129<br>
+                    191<br>
+                    265<br>
+                    343<br>
+                    430<br>
+                    565<br>
+                    699<br>
+                    1,098<br>
+                    1,285<br>
+                    2,170<br>
+                    3,060<br>
+                    3,945
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="스텐관 용접 접합" %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-1-3 알루미늄창호 설치</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 10%">단 위</th>
+                <th colspan="5">수 량</th>
+            </tr>
+            <tr>
+                <th style="width: 12%">1.0㎡이하</th>
+                <th style="width: 12%">1.0~3.0㎡<br>이하</th>
+                <th style="width: 12%">3.0∼6.0㎡<br>이하</th>
+                <th style="width: 12%">6.0∼9.0㎡<br>이하</th>
+                <th style="width: 12%">9.0∼12.0㎡<br>이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>창 호 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.208<br>0.047</td>
+                <td>0.283<br>0.063</td>
+                <td>0.403<br>0.084</td>
+                <td>0.471<br>0.108</td>
+                <td>0.512<br>0.116</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 여닫이 강재창호 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 앵커 및 연결철물 설치, 창호(틀, 짝) 설치, 마무리 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>공구손료 및 경장비(전동드라이버 등)의 기계경비는 인력품의 2%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="알루미늄창호 설치" %}
+{% endblock %}

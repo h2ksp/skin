@@ -1,0 +1,94 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-3-1 중앙처리장치(CPU) 설치('03년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-3-1 중앙처리장치(CPU) 설치('03년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-3-1 중앙처리장치(CPU) 설치('03년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 30%">공 정</th>
+                <th>단 위</th>
+                <th>기 사</th>
+                <th>계 장 공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    설 치<br>통 신 상 태 점 검<br>점 검 ･ 시 험
+                </td>
+                <td>
+                    인/Point<br>인/DDC<br>인/Point
+                </td>
+                <td>
+                    0.061<br>-<br>0.005
+                </td>
+                <td>
+                    0.029<br>0.718<br>0.019
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 개발되어 있는 프로그램을 중앙처리장치에 설치하고 현장특성에 맞추어 프로그램을 수정･보완하는 것으로 소운반이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 프로그램으로 중앙처리장치와 DDC(Direct Digital Controller)사이를 연결하는 것이다. 다만 Service Module이 설치된 통신상태점검은 DDC에
+                    포함된 것으로 본다.
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>중앙처리장치와 DDC사이의 전선, 통신선 설치품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>본 품은 중앙처리장치에 Control 등록, 입･출력 Point 등록을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>그래픽작업은 장비별로, 보고서는 일간, 월간, 연간 각각 작성하는 것을 기준한 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>
+                    시설물 준공후, 시스템 운영･관리에 지원이 필요한 경우 다음기준에 따라 별도 가산한다.
+                    <table class="box-table">
+                        <tr>
+                            <td style="background-color: #f0f0f0; width: 27%">기 간</td>
+                            <td>3 개 월</td>
+                            <td>6 개 월</td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #f0f0f0">가 산 율</td>
+                            <td>점검･시험품의 15%</td>
+                            <td>점검･시험품의 30%</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="중앙처리장치" %}
+{% endblock %}

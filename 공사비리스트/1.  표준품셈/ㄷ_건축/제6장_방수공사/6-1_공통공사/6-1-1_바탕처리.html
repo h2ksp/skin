@@ -1,0 +1,97 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>6-1-1 바탕처리</h4>
+            <p>('18, '23년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구분</th>
+                <th rowspan="2">단위</th>
+                <th colspan="2">보통</th>
+                <th colspan="2">불량</th>
+            </tr>
+            <tr>
+                <th>바닥</th>
+                <th>수직부</th>
+                <th>바닥</th>
+                <th>수직부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    방 수 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.030<br>
+                    0.012
+                </td>
+                <td>
+                    0.032<br>
+                    0.014
+                </td>
+                <td>
+                    0.036<br>
+                    0.015
+                </td>
+                <td>
+                    0.040<br>
+                    0.017
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 방수공사를 위한 바탕면(콘크리트)을 정리하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 들뜸 및 요철 제거, 홈메우기, 불순물 청소, 퍼티 작업을 포함하고 있으며, 들뜸 및 레이턴스 등 과다로 바탕전면에 연마를 수행해야하는 경우 불량을 적용한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>
+                    공구손료 및 경장비(엔진송풍기, 연마기 등)의 기계경비는 인력품의 요율로 다음과 같이 계상한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 30%">구분</th>
+                            <th>보통</th>
+                            <th style="width: 30%">불량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>요율(%)</td>
+                            <td>4</td>
+                            <td>6</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>바탕처리에 사용되는 재료(퍼티, 방수테이프 등)는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="바탕처리" li=4 %}
+{% endblock %}

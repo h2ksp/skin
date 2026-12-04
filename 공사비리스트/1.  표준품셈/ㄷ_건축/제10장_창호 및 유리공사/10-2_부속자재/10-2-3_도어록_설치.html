@@ -1,0 +1,80 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-2-3 도어록 설치</h4>
+            <p>('20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="3">구 분</th>
+                <th rowspan="3">단 위</th>
+                <th colspan="3">수 량</th>
+            </tr>
+            <tr>
+                <th colspan="2">일반도어록</th>
+                <th>디지털도어록</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">목재창호</th>
+                <th style="width: 20%">강재창호</th>
+                <th style="width: 20%">강재창호</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>창 호 공</td>
+                <td>인</td>
+                <td>0.31</td>
+                <td>0.24</td>
+                <td>0.43</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="vertical-align: top;">[주]</td>
+                <td style="vertical-align: top;">①</td>
+                <td>본 품은 목재 및 강재창호의 도어록 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>일반도어록은 레버형, 원형 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>본 품은 손잡이 및 캐치박스 설치를 포함하며, 목재창호는 구멍뚫기를 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>
+                    공구손료 및 경장비(전동드릴, 절단기 등)의 기계경비는 다음을 계상한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>구 분</th>
+                            <th>목재창호</th>
+                            <th>강재창호</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>인력품의</td>
+                            <td>4%</td>
+                            <td>2%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="도어록" %}
+{% endblock %}

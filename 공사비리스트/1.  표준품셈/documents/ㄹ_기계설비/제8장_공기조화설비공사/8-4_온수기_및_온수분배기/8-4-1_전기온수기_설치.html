@@ -1,0 +1,55 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-4-1 전기온수기 설치('03년 신설)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-4-1 전기온수기 설치('03년 신설)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-4-1 전기온수기 설치('03년 신설)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">규 격</th>
+                <th>보 일 러 공</th>
+                <th>비 계 공</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    350ℓ
+                </td>
+                <td>
+                    2.0
+                </td>
+                <td>
+                    0.3
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 축열식심야 전기온수기 설치기준으로 시운전 및 소운반이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 안전핀, 감압밸브 설치가 포함되었으며 기초공사, 전선관, 전기배선은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="전기온수기" li="[1]" %}
+{% endblock %}

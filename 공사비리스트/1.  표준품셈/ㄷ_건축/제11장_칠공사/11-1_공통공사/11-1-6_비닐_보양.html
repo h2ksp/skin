@@ -1,0 +1,57 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-1-6 비닐 보양</h4>
+            <p>('21년 신설)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(보양길이 100m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width:20%">구 분</th>
+                <th>규 격</th>
+                <th>단 위</th>
+                <th style="width:20%">창호 및 난간류</th>
+                <th>배관류</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">
+                    보 통 인 부
+                </td>
+                <td></td>
+                <td>인</td>
+                <td>0.625</td>
+                <td>0.912</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 도장 전 창호, 배관 등 시설물의 오염을 방지하기 위해 보양하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>보양길이는 비닐보양 테이프의 접착길이를 적용한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>차량 등 다면으로 보양이 필요한 시설물은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>현장여건에 따라 비계 또는 장비가 필요한 경우에는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="비닐 보양" %}
+{% endblock %}

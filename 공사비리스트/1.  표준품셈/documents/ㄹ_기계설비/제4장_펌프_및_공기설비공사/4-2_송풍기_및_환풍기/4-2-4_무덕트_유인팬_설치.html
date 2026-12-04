@@ -1,0 +1,51 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        4-2-4 무덕트 유인팬 설치('01년 신설, '21년)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '4-2-4 무덕트 유인팬 설치('01년 신설, '21년)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            4-2-4 무덕트 유인팬 설치('01년 신설, '21년)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구 분</th>
+                <th style="width: 25%">단 위</th>
+                <th>풍량 1,600㎥/h이하</th>
+                <th>풍량 2,400㎥/h이하</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>기 계 설 비 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.230<br>0.170</td>
+                <td>0.246<br>0.182</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 천장에 무덕트 유인팬을 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 앵커설치, 가대조립, 유인팬 설치, 작동시험을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="유인팬" %}
+{% endblock %}

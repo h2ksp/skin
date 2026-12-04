@@ -1,0 +1,89 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-2-5 유성페인트 롤러칠</h4>
+            <p>('02, '04, '15년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th colspan="2">구 분</th>
+                <th rowspan="2" style="width: 25%">단 위</th>
+                <th rowspan="2">수 량</th>
+            </tr>
+            <tr>
+                <th style="width: 25%">바탕면</th>
+                <th style="width: 25%">인 력</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">
+                    철 재 면
+                </td>
+                <td>
+                    도 장 공<br>
+                    보 통 인 부
+                </td>
+                <td>인<br>인</td>
+                <td>0.011<br>0.002</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">
+                    콘크리트 ･ 모르타르면<br>
+                    석고보드면
+                </td>
+                <td>
+                    도 장 공<br>
+                    보 통 인 부
+                </td>
+                <td>인<br>인</td>
+                <td>0.013<br>0.003</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 15px;">
+                    - 천장은 본 품의 20%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 유성페인트를 1회 칠하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 보조붓칠 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>바탕만들기는 ‘11-1 바탕만들기’에 준하여 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>비계사용시 높이별 품 할증은 ‘[건축부문] 11-1-1 콘크리트･모르타르면 바탕만들기’에 준하여 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 잡재료비는 인력품의 2%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>재료량(페인트 등)은 도료 종류에 따라 시방서 및 제조사에서 제시하고 있는 수량을 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="유성페인트 롤러칠" %}
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>7-1-7 후레싱 설치('16년 신설)</h4>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 33%">
+                    지 붕 잇 기 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인
+                </td>
+                <td>
+                    0.02
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="2" style="text-align: left; padding-left: 20px">
+                    - 급경사(3/4이상, 35°이상)일 경우 본 품의 20%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 금속재 후레싱(설치폭 0.25m 이하)을 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 후레싱 현장 절단 및 설치, 실리콘 마감 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>가시설물(비계, 안전발판 등)이 필요한 경우 작업여건(경사도 등) 및「지붕공사 안전보건작업 기술지침」을 고려하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 인력품의 5%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>
+                    재료량은 다음을 참고한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 50%">구분</th>
+                            <th>규 격</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                후 레 싱<br>
+                                잡재료 및 소모재료<br>
+                                (못, 실리콘 등 )
+                            </td>
+                            <td>
+                                -<br>
+                                주재료비의<br>
+                                <br>
+                            </td>
+                            <td>
+                                m<br>
+                                %<br>
+                                <br>
+                            </td>
+                            <td>
+                                1.1<br>
+                                3<br>
+                                <br>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 위 재료량은 할증이 포함되어 있다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="후레싱" %}
+{% endblock %}

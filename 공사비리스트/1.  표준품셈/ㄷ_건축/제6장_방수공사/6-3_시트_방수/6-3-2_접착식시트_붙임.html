@@ -1,0 +1,70 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>6-3-2 접착식시트 붙임</h4>
+            <p>('18, '23년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구분</th>
+                <th>단위</th>
+                <th>바닥</th>
+                <th>수직부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    방 수 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.034<br>
+                    0.020
+                </td>
+                <td>
+                    0.046<br>
+                    0.025
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 방수시트를 접착제로 1겹 붙임하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>방수시트는 두께 1.0~2.0㎜, 폭 1.0m 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>본 품은 치켜올림 부위, 드레인 주위, 시트접합부 등에 방수재 덧바름 및 덧붙임 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>공구손료는 인력품의 2%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>재료량은 ‘[건축부문] 6-3-1 가열식시트 붙임’을 참고하여 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="접착식시트" %}
+{% endblock %}

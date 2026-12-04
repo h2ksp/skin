@@ -1,0 +1,97 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        9-2-1 바탕만들기
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '9-2-1 바탕만들기' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            9-2-1 바탕만들기
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구분</th>
+                <th colspan="3">자 재</th>
+                <th colspan="2">인 력</th>
+            </tr>
+            <tr>
+                <th style="width: 16%">규격</th>
+                <th style="width: 16%">단위</th>
+                <th>수량</th>
+                <th style="width: 16%">도 장 공</th>
+                <th style="width: 16%">보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Shot<br>Blast</td>
+                <td>steel shot<br>ø1㎜ 기준</td>
+                <td>kg<br><br></td>
+                <td>0.215<br>0.415</td>
+                <td><br>0.0375</td>
+                <td><br>0.0125</td>
+            </tr>
+            <tr>
+                <td>Sand<br>Blast</td>
+                <td>규사함유량<br>80%</td>
+                <td>㎥<br><br></td>
+                <td>0.0508</td>
+                <td>0.0329<br>(모래분사공)</td>
+                <td>0.036<br><br></td>
+            </tr>
+            <tr>
+                <td>Power<br>Tool</td>
+                <td>동력<br>Brush</td>
+                <td>개<br><br></td>
+                <td>0.03</td>
+                <td>0.1<br><br></td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Wire<br>Brush</td>
+                <td>Gasolin<br>Wire Brush</td>
+                <td>ℓ<br>개</td>
+                <td>0.05<br>0.016</td>
+                <td>-</td>
+                <td>0.05</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품에는 모래의 현장 소운반 shot의 소운반 및 회수가 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>모래 및 shot의 수량은 녹의 정도 및 회수 조건에 따라 조정 적용한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>모래의 채집, 적사, 운반, 굵기는 채집조건에 따라 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>장비 및 공구손료 소모재료는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>소형 형강(100㎜ 미만) 구조일 경우 50% 가산한다.</td>
+            </tr>
+        </table>
+    </div>
+{% endblock %}

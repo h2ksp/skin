@@ -1,0 +1,64 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        11-3-4 원격식 가스미터 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '11-3-4 원격식 가스미터 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            11-3-4 원격식 가스미터 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">구 분</th>
+                <th style="width: 25%">단 위</th>
+                <th>ø15㎜</th>
+                <th style="width: 25%">ø20 ∼ 25㎜</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    배 관 공<br>보 통 인 부
+                </td>
+                <td>
+                    인<br>인
+                </td>
+                <td>
+                    0.230<br>0.057
+                </td>
+                <td>
+                    0.270<br>0.068
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 원격식 가스미터를 세대내에 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>가스미터 설치 및 고정, 전선관 결선, 작동시험 및 마무리 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>전선관 배관 및 입선, 지시부 설치는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="원격식 가스미터" %}
+{% endblock %}

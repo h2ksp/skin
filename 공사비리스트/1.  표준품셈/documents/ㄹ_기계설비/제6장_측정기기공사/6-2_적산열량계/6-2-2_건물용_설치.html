@@ -1,0 +1,89 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        6-2-2 건물용 설치('14, '19년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '6-2-2 건물용 설치('14, '19년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            6-2-2 건물용 설치('14, '19년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 10%">단 위</th>
+                <th colspan="5">수 량 (규격)</th>
+            </tr>
+            <tr>
+                <th style="width: 11%">ø50mm</th>
+                <th style="width: 11%">ø65mm</th>
+                <th style="width: 11%">ø80mm</th>
+                <th style="width: 11%">ø125mm</th>
+                <th style="width: 11%">ø150mm</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 15%">
+                    배 관 공<br>보 통 인 부
+                </td>
+                <td>
+                    인<br>인
+                </td>
+                <td>
+                    0.424<br>0.424
+                </td>
+                <td>
+                    0.478<br>0.478
+                </td>
+                <td>
+                    0.489<br>0.489
+                </td>
+                <td>
+                    0.521<br>0.521
+                </td>
+                <td>
+                    0.634<br>0.634
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 가배관을 철거하고, 건물입구(지하층 또는 기계실)에 적산열량계를 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>배관세정작업, 적산열량계 및 온도감지기 설치, 전선관 결선, 시험･점검을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>밸브, 스트레이너 및 연결배관 조립 품은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>전선관 배관 및 입선, 지시부 설치는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비의 기계경비는 인력품의 1%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="건물용" %}
+{% endblock %}

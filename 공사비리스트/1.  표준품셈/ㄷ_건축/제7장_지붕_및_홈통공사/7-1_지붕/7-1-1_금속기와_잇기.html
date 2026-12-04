@@ -1,0 +1,83 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>7-1-1 금속기와 잇기</h4>
+            <p>('16년 신설, '22년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구분</th>
+                <th rowspan="2">단위</th>
+                <th colspan="2">개당 면적</th>
+            </tr>
+            <tr>
+                <th>1.0㎡이하</th>
+                <th>1.0㎡초과</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 20px">
+                    지 붕 잇 기 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.050<br>
+                    0.010
+                </td>
+                <td>
+                    0.040<br>
+                    0.010
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-left: 20px">비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 10px">- 급경사(3/4이상, 35°이상)일 경우 본 품의 20%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 피스로 고정하는 금속기와 지붕재의 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 금속기와 절단 및 잇기 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>후레싱 설치는 ‘[건축부문] 7-1-7 후레싱 설치’를 따른다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>가시설물(비계, 안전발판 등)이 필요한 경우 작업여건(경사도 등) 및「지붕공사 안전보건작업 기술지침」을 고려하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 인력품의 2%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥&nbsp;</td>
+                <td>잡재료 및 소모재료(고정철물 등)는 주재료비의 2%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="금속기와 잇기" %}
+{% endblock %}

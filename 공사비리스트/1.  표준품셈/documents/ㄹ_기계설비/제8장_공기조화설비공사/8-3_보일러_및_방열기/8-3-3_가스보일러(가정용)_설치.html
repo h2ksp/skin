@@ -1,0 +1,71 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        8-3-3 가스보일러(가정용) 설치('92년 신설, '16, '20년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '8-3-3 가스보일러(가정용) 설치('92년 신설, '16, '20년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            8-3-3 가스보일러(가정용) 설치('92년 신설, '16, '20년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(대당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2">규 격</th>
+                <th colspan="5">수 량</th>
+            </tr>
+            <tr>
+                <th>13,000<br>Kcal/hr</th>
+                <th>16,000<br>Kcal/hr</th>
+                <th>20,000<br>Kcal/hr</th>
+                <th>25,000<br>Kcal/hr</th>
+                <th>30,000<br>Kcal/hr</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>보 일 러 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.845<br>0.164</td>
+                <td>0.952<br>0.184</td>
+                <td>1.028<br>0.199</td>
+                <td>1.123<br>0.217</td>
+                <td>1.218<br>0.236</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td style="text-align: left;padding-left: 15px;" colspan="6">
+                    - 바닥설치형은 본 품에 15%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 세대내 벽걸이형 가스보일러 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 보일러 설치, 연도용 슬리브, 배기팬 설치 및 접속부의 기밀유지, 수압시험 및 시운전을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>보일러 하부 마감재(배관 커버 등)가 필요한 경우 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="가스보일러" %}
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        10-7-2 스프링클러 전기설비설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '10-7-2 스프링클러 전기설비설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            10-7-2 스프링클러 전기설비설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 20%">구 분</th>
+                <th style="width: 20%">규 격</th>
+                <th style="width: 20%">단 위</th>
+                <th>배 관 공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>펌 프 기 동 반</td>
+                <td>
+                    7.5㎾ 이하<br>
+                    11 ∼ 19㎾<br>
+                    22㎾
+                </td>
+                <td>
+                    면<br>
+                    면<br>
+                    면
+                </td>
+                <td>
+                    2.580<br>
+                    2.890<br>
+                    3.400
+                </td>
+                <td>
+                    -<br>
+                    -<br>
+                    -
+                </td>
+            </tr>
+            <tr>
+                <td>벨</td>
+                <td></td>
+                <td>개</td>
+                <td>0.210</td>
+                <td>-</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 스프링클러 시스템의 설비별 설치 품 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품에는 소운반, 설비별 설치품을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>템퍼스위치결선, 종단저항설치, 주위배관 및 보온은 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="스프링클러 전기설비" %}
+{% endblock %}

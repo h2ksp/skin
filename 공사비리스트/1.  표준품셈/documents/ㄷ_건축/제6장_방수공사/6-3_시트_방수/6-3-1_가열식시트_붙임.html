@@ -1,0 +1,90 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>6-3-1 가열식시트 붙임</h4>
+            <p>('18, '23년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구분</th>
+                <th>단위</th>
+                <th>바닥</th>
+                <th>수직부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    방 수 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.060<br>
+                    0.030
+                </td>
+                <td>
+                    0.080<br>
+                    0.040
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 토치로 가열하여 접착시키는 시트 1겹 붙임 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>방수시트는 두께 2.5~3.0㎜, 폭 1.0m 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>본 품은 치켜올림 부위, 드레인 주위, 시트접합부 등에 방수재 덧바름 및 덧붙임 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>공구손료 및 경장비(토치 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>
+                    재료량은 다음을 참고하여 적용한다.
+                    <div style="text-align: right; margin-top: -10px;">(㎡당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 30%">구분</th>
+                            <th>단 위</th>
+                            <th style="width: 30%">수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>시 트</td>
+                            <td>㎡</td>
+                            <td>1.2</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 재료량은 할증이 포함된 것이며, 연료는 별도 계상한다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="가열식시트" %}
+{% endblock %}

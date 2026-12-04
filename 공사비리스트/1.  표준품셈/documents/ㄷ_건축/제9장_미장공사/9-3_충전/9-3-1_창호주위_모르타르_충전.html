@@ -1,0 +1,86 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-3-1 창호주위 모르타르 충전</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th>구 분</th>
+                <th style="width: 33%">단 위</th>
+                <th style="width: 33%">수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.14<br>0.04</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 97%;">
+            <tr>
+                <td style="vertical-align: top;">[주]</td>
+                <td style="vertical-align: top;">①</td>
+                <td>본 품은 창호틀 주위에 모르타르를 사용하여 충전하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 바탕정리, 모르타르 비빔 및 충전, 마무리작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>방수 코킹은 ‘6-6-1 수밀코킹’을 따른다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>공구손료 및 경장비(비빔기 등)의 기계경비는 인력품의 2%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>모르타르 재료량은 다음을 참고한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td colspan="2">
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th rowspan="2" style="width: 35%">구 분</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                시 멘 트<br>
+                                모 래
+                            </td>
+                            <td>
+                                kg<br>
+                                ㎥
+                            </td>
+                            <td>
+                                27.3<br>
+                                0.06
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="창호주위 모르타르" %}
+{% endblock %}

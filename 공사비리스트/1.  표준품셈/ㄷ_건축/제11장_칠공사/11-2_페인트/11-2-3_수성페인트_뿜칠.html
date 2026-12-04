@@ -1,0 +1,74 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-2-3 수성페인트 뿜칠</h4>
+            <p>('15년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width:33%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">
+                    도 장 공<br>보 통 인 부
+                </td>
+                <td>인<br>인</td>
+                <td>0.027<br>0.013</td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">비 고</td>
+                <td colspan="2" style="text-align: left; padding-left: 15px;">
+                    - 천장은 본 품의 20%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 수성페인트를 1회 칠하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 보조 붓칠 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>바탕만들기는 ‘11-1 바탕만들기’에 준하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>비계사용시 높이별 품 할증은 ‘[건축부문] 11-1-1 콘크리트･모르타르면 바탕만들기’에 준하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>스프레이 도장 시 분진방지용 시설비용은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>공구손료 및 경장비(엔진식 도장기 등)의 기계경비와 잡재료비는 인력품의 12%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑦</td>
+                <td>재료량(페인트 등)은 도료 종류에 따라 시방서 및 제조사에서 제시하고 있는 수량을 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="수성페인트 뿜칠" %}
+{% endblock %}

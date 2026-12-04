@@ -57,7 +57,6 @@
     #status {
         margin: 10px 0;
         font-size: 0.9rem;
-        font-weight: 500;
         color: #475569;
     }
 
@@ -91,15 +90,17 @@
 
     .sticky-search-controls .search-page-links {
         display: flex;
+        align-items: center;
         gap: 12px;
         padding: 4px 0;
         font-size: 0.85rem;
+        overflow-x: auto;
+        white-space: nowrap;
     }
 
     .search-page-links .cost-estimate-nav-right {
         display: flex;
         align-items: center;
-        gap: 12px;
         margin-left: auto;
     }
 
@@ -255,16 +256,20 @@
             <a href="https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1"
                 :href="'https://study-with-words.blogspot.com/2026/11/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;estimatePopup=1' : '')">표준품셈</a>
             <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/12/blog-post.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;standardMarketPopup=1' : '')">표준시장단가</a>
+            <span aria-hidden="true">|</span>
             <a href="https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1"
                 :href="'https://study-with-words.blogspot.com/2026/11/blog-post_10.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;materialPopup=1' : '')">시설공통자재</a>
             <span aria-hidden="true">|</span>
             <a href="https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1"
                 :href="'https://study-with-words.blogspot.com/2026/11/blog-post_25.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;marketPopup=1' : '')"
                 aria-current="page">시장시공가격</a>
+            <span aria-hidden="true">|</span>
+            <a href="https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1"
+                :href="'https://study-with-words.blogspot.com/2026/11/blog-post_26.html?group=group3&amp;sub=sub1' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;marketPopup=1' : '')">시장단가 및 시공가격</a>
             <span class="cost-estimate-nav-right">
-                <span aria-hidden="true">|</span>
-                <a href="https://study-with-words.blogspot.com/2026/10/blog-post_749.html?group=group3&amp;sub=sub4"
-                    :href="'https://study-with-words.blogspot.com/2026/10/blog-post_749.html?group=group3&amp;sub=sub4' + (document.documentElement.classList.contains('market-search-popup') ? '&amp;costEstimatePopup=1' : '')">원가계산서</a>
+                <a href="https://study-with-words.blogspot.com/2026/10/blog-post_15.html?group=group3&amp;sub=sub1&amp;myDataPopup=1">나의데이터</a>
             </span>
         </nav>
 
@@ -287,8 +292,7 @@
                 <button type="button" @click="registerFinalItem(selectedItem)"
                     :disabled="loading || !selectedItem">등록하기</button>
                 <button type="button" class="add-to-estimate-button" @click="addToEstimate()"
-                    :disabled="loading || !selectedItem || sendingToEstimate">내역서에 추가</button>
-                <button type="button" @click="help_message()">&nbsp;도움말&nbsp;</button>
+                    :disabled="loading || !selectedItem || sendingToEstimate">항목추가</button>
             </div>
         </div>
 
@@ -586,7 +590,7 @@
                     if (this.searchNm.trim() !== "") {
                         this.filterItems();
                     } else {
-                        this.statusMessage = "데이터 준비 완료";
+                        this.statusMessage = "시장시공가격 _ 데이터 준비 완료";
                     }
                 } catch (error) {
                     if (requestId !== this.requestId) return;
@@ -689,10 +693,10 @@
                 try {
                     const customItem = this.makeMaterialItem(item);
                     await sendItemToEstimate(customItem);
-                    this.statusMessage = `'${customItem.품명}' 자재를 내역서에 추가했습니다.`;
+                    this.statusMessage = `'${customItem.품명}' 자재를 항목추가했습니다.`;
                 } catch (error) {
-                    console.error('내역서 항목 추가 실패:', error);
-                    alert(`내역서 항목 추가에 실패했습니다: ${error.message}`);
+                    console.error('항목추가 실패:', error);
+                                        alert(`항목추가에 실패했습니다: ${error.message}`);
                 } finally {
                     this.sendingToEstimate = false;
                 }

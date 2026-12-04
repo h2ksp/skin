@@ -1,0 +1,109 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-2-5 현장용접('08, '18, '23년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-2-5 현장용접('08, '18, '23년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-2-5 현장용접('08, '18, '23년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(각장 6㎜ 환산용접 길이 1m당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    용 접 공
+                </td>
+                <td>
+                    인
+                </td>
+                <td>
+                    0.04
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 철골부재를 CO2 용접으로 반자동 용접하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 용접 준비, 용접 및 정리작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>공구손료 및 경장비(용접기 등)의 기계경비는 인력품의 4%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>별도의 방풍설비가 필요한 경우 별도로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>본 품은 용접 준비, 용접 및 정리작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥&nbsp;</td>
+                <td>재료량은 다음을 참고하여 적용한다.</td>
+            </tr>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td>　</td>
+                <td>
+                    <div style="text-align: right; margin-top: -5px;">(각장 6㎜ 환산용접 길이 1m당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 30%">구 분</th>
+                            <th>단 위</th>
+                            <th>수 량</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                CO₂ 와이어<br>
+                                탄산가스
+                            </td>
+                            <td>
+                                kg<br>
+                                kg
+                            </td>
+                            <td>
+                                0.28<br>
+                                0.14
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="현장용접" %}
+{% endblock %}

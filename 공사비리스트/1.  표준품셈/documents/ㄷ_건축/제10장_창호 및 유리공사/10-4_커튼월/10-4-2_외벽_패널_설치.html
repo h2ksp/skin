@@ -1,0 +1,102 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>10-4-2 외벽 패널 설치</h4>
+            <p>('14, '20년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(10㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="3">구 분</th>
+                <th rowspan="3">단 위</th>
+                <th colspan="4">수 량</th>
+            </tr>
+            <tr>
+                <th colspan="2">트러스 설치</th>
+                <th colspan="2">패널 설치</th>
+            </tr>
+            <tr>
+                <th style="width: 19%">벽</th>
+                <th style="width: 19%">천장 및 지붕</th>
+                <th style="width: 19%">벽</th>
+                <th style="width: 19%">천장 및 지붕</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 15px;">용 접 공<br>철 공<br>보 통 인 부</td>
+                <td>인<br>인<br>인</td>
+                <td>1.30<br>0.72<br>-</td>
+                <td>1.56<br>0.86<br>-</td>
+                <td>-<br>0.39<br>0.47</td>
+                <td>-<br>0.24<br>0.29</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width:100%">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 강재(각관) 트러스 및 AL 패널 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 앵커철물 설치, 트러스 절단 및 설치, 패널 설치, 마무리작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>단열재를 설치하는 경우 ‘[건축부문] 5-4 단열’를 따른다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>비계매기 또는 고소작업차 비용은 필요시 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비(절단기, 용접기 등)의 기계경비는 인력품의 3%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>
+                    외벽의 높이에 따라 다음 할증률에 의한 품을 가산할 수 있으며 19층 이상인 경우 매 3층마다 4%씩 가산할 수 있다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>
+                                <span style="vertical-align:sub">구 분</span>＼<span style="vertical-align:super">층</span>
+                            </th>
+                            <th>1~3층</th>
+                            <th>4~6층</th>
+                            <th>7~9층</th>
+                            <th style="width: 13%">10~12층</th>
+                            <th style="width: 13%">13~15층</th>
+                            <th style="width: 13%">16~18층</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>할증률(%)</td>
+                            <td>0</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>16</td>
+                            <td>20</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="외벽 패널" %}
+{% endblock %}

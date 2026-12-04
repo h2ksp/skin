@@ -1,0 +1,96 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-1-3 모르타르 타설</h4>
+            <p>('14, '15, '19, '22, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 20%">단 위</th>
+                <th rowspan="2" style="width: 20%">수 량</th>
+                <th colspan="2">시공량(㎡)</th>
+            </tr>
+            <tr>
+                <th style="width: 20%">모르타르</th>
+                <th style="width: 20%">경량기포콘크리트</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 20px;">
+                    미 장 공<br>기 계 설 비 공<br>보 통 인 부
+                </td>
+                <td>인<br>인<br>인</td>
+                <td>2<br>1<br>2</td>
+                <td rowspan="2">50</td>
+                <td rowspan="2">65</td>
+            </tr>
+            <tr>
+                <td>모르타르 타설장비</td>
+                <td>대</td>
+                <td>1</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]</td>
+                <td style="vertical-align: top;">①</td>
+                <td>본 품은 모르타르 타설장비를 이용한 바닥 모르타르 타설 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>준비작업(바탕청소, 보양 등), 압송관 조립 및 철거, 모르타르 타설 및 고르기 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>
+                    모르타르 타설장비의 기계조합은 다음을 기준으로 한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th>구 분</th>
+                            <th style="width: 25%">기 계 명</th>
+                            <th>규 격</th>
+                            <th>비 고</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <br>
+                                모 르 타 르<br>
+                                타 설 장 비<br>
+                                <br>
+                            </td>
+                            <td>
+                                모르타르 펌프<br>
+                                믹 서<br>
+                                양 수 기<br>
+                                배관 파이프
+
+                            </td>
+                            <td>
+                                37kW<br>
+                                0.3㎥<br>
+                                1.49kW<br>
+                                ø 50-2.6m
+                            </td>
+                            <td style="width: 23%"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="모르타르 타설" %}
+{% endblock %}

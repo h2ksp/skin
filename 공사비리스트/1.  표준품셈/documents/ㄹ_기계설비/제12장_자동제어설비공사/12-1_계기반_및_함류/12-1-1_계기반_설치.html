@@ -1,0 +1,152 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        12-1-1 계기반 설치
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '12-1-1 계기반 설치' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            12-1-1 계기반 설치
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 25%">명 칭</th>
+                <th>규 격</th>
+                <th style="width: 12%">단위</th>
+                <th>계장공</th>
+                <th>보통인부</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>분 전 반</td>
+                <td>W800×H500×D300이하</td>
+                <td>대</td>
+                <td>4.2</td>
+                <td>2.8</td>
+            </tr>
+            <tr>
+                <td>조 작 반</td>
+                <td>W800×H500×D300이하</td>
+                <td>대</td>
+                <td>4.2</td>
+                <td>2.8</td>
+            </tr>
+            <tr>
+                <td>
+                    계 기 반 ( 자 립 개 방)<br>
+                    계 기 반 ( 자 립 밀 폐)<br>
+                    계 기 반 ( 현 장)<br>
+                    〃<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    W1200×H2100×D800이하<br>
+                    1200×2100× 800 〃<br>
+                    900× 900× 600 〃<br>
+                    1000×1800× 600 〃<br>
+                    1300×2000× 700 〃<br>
+                    1400×2000× 700 〃
+                </td>
+                <td>
+                    면<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    6.72<br>
+                    8.4<br>
+                    5.88<br>
+                    8.82<br>
+                    9.88<br>
+                    10.64
+                </td>
+                <td>
+                    4.48<br>
+                    5.6<br>
+                    3.92<br>
+                    5.88<br>
+                    6.58<br>
+                    7.09
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    〃 ( 발 신 기 수 납 상 )<br>
+                    〃 ( 　　〃　　 )<br>
+                    〃 ( 　　〃　　 )<br>
+                    〃 ( 　　〃　　 )<br>
+                    〃 ( 　　〃　　 )<br>
+                    〃 ( 　　〃　　 )
+                </td>
+                <td>
+                    1대용W(800×1600×900)<br>
+                    2대용W(1000×1600×900)<br>
+                    3대용W(1200×1600×900)<br>
+                    4대용W(1400×1600×900)<br>
+                    5대용W(1600×1600×900)<br>
+                    6대용W(1800×1600×900)
+                </td>
+                <td>
+                    대<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃<br>
+                    〃
+                </td>
+                <td>
+                    2.0<br>
+                    2.4<br>
+                    2.8<br>
+                    3.2<br>
+                    3.6<br>
+                    4.0
+                </td>
+                <td>
+                    1.33<br>
+                    1.60<br>
+                    1.86<br>
+                    2.13<br>
+                    2.39<br>
+                    2.65
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left; padding-left: 15px;">
+                    - 본 품은 완제품 설치기준이며, 이면반이 있을 경우 본 품의 150%를 계상한다.<br>
+                    - 완제품이 아닐 경우는 본 품의 65%를 적용하고 계기설치는 별도 계상한다.<br>
+                    - 완제품인 경우 계기반에 취부된 계기의 시험조정시는 ‘[기계설비부문] 12-1-2 플랜트 계기 설치”품의 25%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>포장해체, 청소, 내부결선, 소운반 Channel Base 및 기초공사품이 포함되어 있다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>제어 Cable 배선 및 결선은 제외한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="계기반" %}
+{% endblock %}

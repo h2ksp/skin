@@ -1,0 +1,89 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>7-1-4 금속판 돌출잇기</h4>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 20%">구분</th>
+                <th>단위</th>
+                <th>수량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="text-align: left; padding-left: 20px">
+                    지 붕 잇 기 공<br>
+                    보 통 인 부
+                </td>
+                <td>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.06<br>
+                    0.01
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: left; padding-left: 20px">비 고</td>
+                <td colspan="3" style="text-align: left; padding-left: 10px">
+                    - 현장조건에 따라 다음과 같이 가산한다.
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 50%">벽</th>
+                            <th>급경사(3/4이상, 35°이상)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>10%</td>
+                            <td>20%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 금속판(돌출간격 0.3∼0.5m)의 돌출잇기 작업 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 금속판 절단, 잇기, 단부마감(거멀접기) 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>후레싱 설치는 ‘[건축부문] 7-1-7 후레싱 설치’를 따른다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>가시설물(비계, 안전발판 등)이 필요한 경우 작업여건(경사도 등) 및「지붕공사 안전보건작업 기술지침」을 고려하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>공구손료 및 경장비(전동드릴 등)의 기계경비는 인력품의 1%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥&nbsp;</td>
+                <td>잡재료 및 소모재료(고정철물 등)는 주재료비의 4%로 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item2="돌출간격 0.3~0.5m," %}
+{% endblock %}

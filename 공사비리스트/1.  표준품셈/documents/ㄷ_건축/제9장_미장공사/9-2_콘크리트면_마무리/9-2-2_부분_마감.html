@@ -1,0 +1,58 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-2-2 부분 마감</h4>
+            <p>('19년 신설, '25년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th colspan="2">구 분</th>
+                <th style="width: 18%">단 위</th>
+                <th style="width: 18%">수 량</th>
+                <th style="width: 18%">시공량(㎡)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 17%">시공높이<br>3.6m 이하</td>
+                <td style="width: 17%">미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>1</td>
+                <td>170</td>
+            </tr>
+            <tr>
+                <td>시공높이<br>3.6m 초과<br>~7.2m이하</td>
+                <td>미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>2<br>2</td>
+                <td>155</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="6" style="text-align: left; padding-left: 10px;">
+                    - 천장은 시공량의 17%를 감한다.<br>
+                    - 비계사용 시 높이 7.2m초과하는 경우 3.6m마다 시공량(시공높이 3.6m초과 ~7.2m이하)의 3%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 콘크리트 바탕 전면에 시멘트페이스트로 부분마감하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>홈메우기, 시멘트페이스트 바름, 붓칠 작업을 포함한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="부분 마감" %}
+{% endblock %}

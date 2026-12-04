@@ -1,0 +1,70 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>11-3-2 탄성코트칠</h4>
+            <p>('15년 신설)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 33%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    도 장 공<br>
+                    보 통 인 부
+                </td>
+                <td>인<br>인</td>
+                <td>0.044<br>0.009</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="2" style="text-align: left; padding-left: 15px;">
+                    - 천장은 본 품의 20%를 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 콘크리트, 모르타르 벽면에 탄성코트를 칠하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 하도1회(롤러칠), 퍼티 및 연마, 탄성코트1회(스프레이칠), 상도코팅1회(롤러칠)칠 기준이며, 보조 붓칠 작업을 포함한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td>하도 전 바탕만들기는 ‘[건축부문] 11-1-1 콘크리트･모르타르면 바탕만들기’에 준하여 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">④</td>
+                <td>보양작업은 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>공구손료 및 경장비(에어콤프레샤, 스프레이건 등)의 기계경비는 인력품의 2%를 계상한다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>재료량(페인트 등)은 도료 종류에 따라 시방서 및 제조사에서 제시하고 있는 수량을 적용한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="탄성코트" %}
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        9-4-1 기밀시험('15, '19년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 표준품셈 '9-4-1 기밀시험('15, '19년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            9-4-1 기밀시험('15, '19년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -10px;">(회당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th rowspan="2">구 분</th>
+                <th rowspan="2" style="width: 19%">단 위</th>
+                <th colspan="2">수 량</th>
+            </tr>
+            <tr>
+                <th>지상노출관</th>
+                <th>지하매설관</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>배 관 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.14<br>0.14</td>
+                <td>0.19<br>0.19</td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 자기압력기록계와 공기를 시험재료로 사용한 저압 및 중압의 기밀시험 1회 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②</td>
+                <td>시험준비 및 측정기 설치, 시험재료 투입(1㎥미만), 해체정리 작업과 기밀유지시간(30분 미만)을 포함한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>시험재료 1㎥이상 투입시에는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>기밀유지시간이 30분이상 소요되는 경우 시험관리 인력을 추가 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>기밀시험에 맹관, 맹판 접합 및 해체가 필요한 경우 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>공구손료 및 경장비(콤프레셔, 압력계 등)의 기계경비는 인력품의 8%로 계상하며, 질소를 기밀시험 재료로 사용할 경우 재료비는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="기밀시험" %}
+{% endblock %}

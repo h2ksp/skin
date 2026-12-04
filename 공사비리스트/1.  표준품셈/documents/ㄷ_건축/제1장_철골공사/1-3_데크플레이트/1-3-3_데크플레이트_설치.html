@@ -1,0 +1,82 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+
+{% block head %}
+    <title>
+        1-3-3 데크플레이트 설치('08, '18, '23년 보완)
+    </title>
+    <meta name="description"
+          content="정부 및 공공기관 건설공사 예정가격 산정 기준을 제공하는 '1-3-3 데크플레이트 설치('08, '18, '23년 보완)' 항목의 상세 설명입니다.">
+{% endblock %}
+
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <h1>
+            1-3-3 데크플레이트 설치('08, '18, '23년 보완)
+        </h1>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(㎡당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 30%">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    철 골 공<br>
+                    용 접 공<br>
+                    특 별 인 부
+                </td>
+                <td>
+                    인<br>
+                    인<br>
+                    인
+                </td>
+                <td>
+                    0.03<br>
+                    0.01<br>
+                    0.01
+                </td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="2" style="text-align: left; padding-left: 10px;">
+                    - 본 품은 10층까지 적용하며, 높이별 인력품의 할증은 11층에서 15층까지는 4%, 16층 이상은 매 5개층 증가마다 1%씩 추가 가산한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table>
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 주문 제작된 데크플레이트를 설치하는 기준으로 일반 데크플레이트와 철근 일체형 데크플레이트에 동일하게 적용한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">②&nbsp;</td>
+                <td>본 품은 데크설치(판개), 고정 및 용접, 마감부 처리, 개구부 막이, 엔드플레이트, 콘크리트 스토퍼 작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③&nbsp;</td>
+                <td>소모재료는 설계에 따라 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④&nbsp;</td>
+                <td>공구손료 및 경장비(용접기 등)의 기계경비는 인력품의 5%로 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤&nbsp;</td>
+                <td>사용재료의 양중은 현장여건에 따라 양중기계를 선정할 수 있으며 기계경비는 별도 계상한다.</td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="데크플레이트 설치" %}
+{% endblock %}

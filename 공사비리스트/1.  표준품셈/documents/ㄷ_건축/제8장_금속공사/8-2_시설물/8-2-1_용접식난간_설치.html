@@ -1,0 +1,110 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>8-2-1 용접식난간 설치</h4>
+            <p>('17, '24년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(일당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th colspan="2">구 분</th>
+                <th>단 위</th>
+                <th>수 량</th>
+                <th style="width: 20%">시공량(ton)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="width: 20%">현 장 제 작<br>설 치</td>
+                <td style="width: 20%">용 접 공<br>철 공<br>보 통 인부</td>
+                <td>인<br>인<br>인</td>
+                <td>2<br>2<br>1</td>
+                <td>0.22</td>
+            </tr>
+            <tr>
+                <td>규 격 철 물<br>설 치</td>
+                <td>용 접 공<br>철 공<br>보 통 인부</td>
+                <td>인<br>인<br>인</td>
+                <td>2<br>1<br>1</td>
+                <td>0.28</td>
+            </tr>
+            <tr>
+                <td>비 고</td>
+                <td colspan="4" style="text-align: left;padding-left: 20px">
+                    - 경량철물(스테인리스)의 설치는 시공량의 22%를 감한다.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 용접을 사용한 철제 난간의 설치 기준이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>현장제작 설치는 형상의 변화가 다양(진입램프 및 계단 등)하여 주자재로 반입되어 현장에서 제작(절단, 가공, 용접 등)하여 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">③</td>
+                <td>규격철물 설치는 유사규격이 연속적으로 시공이 가능(외부발코니 등)하여 1차 제작된 자재로 반입되어 현장에서 용접 접합 및 설치하는 기준이다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">④</td>
+                <td>용접부위의 갈기 및 재도장이 필요한 경우는 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑤</td>
+                <td>난간 설치에 있어 비계매기 또는 장애물처리에 필요한 경우 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑥</td>
+                <td>설치용 장비(크레인 등)가 필요한 경우 별도 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td style="vertical-align: top;">⑦</td>
+                <td>공구손료 및 경장비의 기계경비(용접기, 절단기 등), 잡재료(용접봉 등)비는 인력 품에 다음 요율을 계상한다.</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <div style="text-align: right; margin-top: -15px;">(m당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 50%">구 분</th>
+                            <th>주자재 제작설치</th>
+                            <th>규격자재 설치</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>공구손료 / 경장비 기계경비</td>
+                            <td>2%</td>
+                            <td>2%</td>
+                        </tr>
+                        <tr>
+                            <td>잡 재 료 비</td>
+                            <td>2%</td>
+                            <td>2%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    ※ 위 재료량은 할증이 포함되어 있다.
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="용접식난간" %}
+{% endblock %}

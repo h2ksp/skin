@@ -1,0 +1,77 @@
+{% extends 'cost/directory/1_표준품셈/Algorithm/_표준품셈.html' %}
+{% block 본문 %}
+    <div class="print-content">
+        {{ block.super }}
+        <div style="position: sticky; top: 30px; background-color: white; z-index: 1000; padding-bottom: 5px;">
+            <h4>9-3-3 주각부 무수축 모르타르 충전</h4>
+            <p>('08, '18년 보완)</p>
+        </div>
+        {#-------------------------------------------------------------------------------------------------------------------#}
+        <div style="text-align: right; margin-top: -5px;">(개소당)</div>
+        <table class="custom-table">
+            <thead>
+            <tr>
+                <th style="width: 20%">구 분</th>
+                <th style="width: 13%">단 위</th>
+                <th>400×400(㎜)</th>
+                <th>500×500(㎜)</th>
+                <th>600×600(㎜)</th>
+                <th>700×700(㎜)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>미 장 공<br>보 통 인 부</td>
+                <td>인<br>인</td>
+                <td>0.16<br>0.05</td>
+                <td>0.20<br>0.06</td>
+                <td>0.23<br>0.07</td>
+                <td>0.27<br>0.09</td>
+            </tr>
+            </tbody>
+        </table>
+        <table style="width: 99%;">
+            <tr>
+                <td style="vertical-align: top;">[주]&nbsp;</td>
+                <td style="vertical-align: top;">①&nbsp;</td>
+                <td>본 품은 철골세우기를 위해 기초부에 무수축 모르타르를 타설하는 것으로, 모르타르 두께는 50㎜를 기준한 것이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">②</td>
+                <td>본 품은 설치위치 확인, 형틀설치, 모르타르 비빔 및 타설 작업이 포함된 것이다.</td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;"></td>
+                <td style="vertical-align: top;">③</td>
+                <td colspan="2">
+                    재료량은 다음을 참고하여 적용한다.
+                    <div style="text-align: right; margin-top: -15px;">(개소당)</div>
+                    <table class="box-table">
+                        <thead>
+                        <tr>
+                            <th style="width: 20%">구 분</th>
+                            <th style="width: 13%">단 위</th>
+                            <th>400×400(㎜)</th>
+                            <th>500×500(㎜)</th>
+                            <th>600×600(㎜)</th>
+                            <th>700×700(㎜)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>무수축 몰탈</td>
+                            <td>kg</td>
+                            <td>15.6</td>
+                            <td>24.4</td>
+                            <td>35.1</td>
+                            <td>47.8</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% include 'cost/directory/1_표준품셈/Algorithm/search_results.html' with item="주각부 무수축 모르타르" %}
+{% endblock %}
