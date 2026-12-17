@@ -1254,6 +1254,7 @@
                 this.resetJsonEditor();
                 this._targetContainer.push({
                     type: '자재',
+                    code: '',
                     품명: '',
                     규격: '',
                     단위: '',
@@ -1313,6 +1314,7 @@
             createItemFields(item, type) {
                 return {
                     type,
+                    code: item.code ?? '',
                     품명: item.품명 || '',
                     규격: item.규격 || '',
                     단위: item.단위 || '',

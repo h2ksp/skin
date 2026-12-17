@@ -1,17 +1,17 @@
 <style>
     .project-drop-zone {
-        width: 300px;
+        width: 500px;
         max-width: 100%;
-        min-height: 88px;
+        min-height: 100px;
         box-sizing: border-box;
         display: flex;
         align-items: center;
         gap: 14px;
         margin-bottom: 16px;
         padding: 16px;
-        border: 1px dashed #94a3b8;
+        border: 2px dashed #94a3b8;
         border-radius: 12px;
-        background: #f8fafc;
+        background: transparent;
         color: #475569;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         cursor: pointer;
@@ -86,8 +86,15 @@
         cursor: pointer;
     }
 
+    .active-project-label {
+        margin-top: -6px;
+        margin-bottom: 12px;
+        color: #475569;
+        font-size: 13px;
+    }
+
     #projectTable {
-        width: 100%;
+        width: 550px;
         border-collapse: collapse;
         table-layout: fixed;
         border: 1px solid #000;
@@ -147,6 +154,18 @@
         flex-wrap: wrap;
         gap: 4px;
     }
+
+    .save-project-action {
+        color: #2563eb;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .save-project-action:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+    }
 </style>
 
 
@@ -178,6 +197,9 @@
         <!-- 💡 샘플 프로젝트 추가 버튼 -->
         <button @click="addSampleProject()">샘플프로젝트</button>
     </div>
+    <div class="active-project-label" aria-live="polite">
+        현재 프로젝트: <strong x-text="option.activeProject || '선택된 프로젝트가 없습니다.'"></strong>
+    </div>
 
     <!-- 프로젝트 목록 테이블 -->
     <div style="margin-top: 50px;">
@@ -190,8 +212,6 @@
                     aria-label="아래로 이동">▼</button>
                 <button type="button" @click="editProject(option.projectList[selectedIndex])"
                     :disabled="selectedIndex === null">이름변경</button>
-                <button type="button" @click="downloadProject(option.projectList[selectedIndex])"
-                    :disabled="selectedIndex === null">파일저장</button>
                 <button type="button" @click="deleteProject(option.projectList[selectedIndex])"
                     :disabled="selectedIndex === null">삭제</button>
             </div>
@@ -200,11 +220,13 @@
             <colgroup>
                 <col style="width: 50px;">
                 <col>
+                <col style="width: 72px;">
             </colgroup>
             <thead>
                 <tr>
                     <th scope="col">번호</th>
                     <th scope="col">프로젝트명</th>
+                    <th scope="col">저장</th>
                 </tr>
             </thead>
             <tbody id="projectList">
@@ -220,14 +242,17 @@
                         <td>
                             <div x-text="project"></div>
                         </td>
-
+                        <td class="tbl-num">
+                            <a href="#" class="save-project-action"
+                                @click.prevent.stop="downloadProject(project)">저장</a>
+                        </td>
                     </tr>
                 </template>
 
                 <!-- 등록된 프로젝트가 없을 때 -->
                 <template x-if="option.projectList.length === 0">
                     <tr>
-                        <td colspan="2">등록된 프로젝트가 없습니다.</td>
+                        <td colspan="3">등록된 프로젝트가 없습니다.</td>
                     </tr>
                 </template>
             </tbody>
@@ -263,6 +288,10 @@
 
             toggleProjectSelection(index) {
                 this.selectedIndex = this.selectedIndex === index ? null : index;
+                if (this.selectedIndex !== null) {
+                    this.option.activeProject = this.option.projectList[index];
+                    this.saveAll();
+                }
             },
 
             init() {
@@ -301,7 +330,28 @@
             downloadProject(name) {
                 if (!confirm(`저장 하시겠습니까?`)) return;
 
-                const data = JSON.stringify({ [name]: this.costData[name] }, null, 2);
+                let latestCostData;
+                try {
+                    latestCostData = JSON.parse(localStorage.getItem('cost') || '{}');
+                } catch (error) {
+                    console.error('프로젝트 내보내기 실패:', error);
+                    alert('저장된 프로젝트 데이터를 읽지 못했습니다.');
+                    return;
+                }
+
+                if (
+                    !latestCostData ||
+                    typeof latestCostData !== 'object' ||
+                    Array.isArray(latestCostData) ||
+                    !latestCostData[name] ||
+                    typeof latestCostData[name] !== 'object' ||
+                    Array.isArray(latestCostData[name])
+                ) {
+                    alert('저장된 프로젝트 데이터를 찾을 수 없습니다. 프로젝트를 새로고침한 뒤 다시 시도해 주세요.');
+                    return;
+                }
+
+                const data = JSON.stringify({ [name]: latestCostData[name] }, null, 2);
                 const blob = new Blob([data], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
@@ -325,22 +375,24 @@
                     const names = data && typeof data === 'object' && !Array.isArray(data)
                         ? Object.keys(data)
                         : [];
-                    const name = names[0];
+                    const sourceName = names[0];
+                    const name = files[0].name.replace(/\.json$/i, '');
 
                     if (
                         names.length !== 1 ||
-                        typeof name !== 'string' ||
+                        typeof sourceName !== 'string' ||
+                        !sourceName.trim() ||
+                        ['__proto__', 'constructor', 'prototype'].includes(sourceName) ||
                         !name.trim() ||
-                        ['__proto__', 'constructor', 'prototype'].includes(name) ||
-                        !data[name] ||
-                        typeof data[name] !== 'object' ||
-                        Array.isArray(data[name])
+                        !data[sourceName] ||
+                        typeof data[sourceName] !== 'object' ||
+                        Array.isArray(data[sourceName])
                     ) {
                         alert('프로젝트 JSON 형식이 아닙니다. 프로젝트 하나가 포함된 파일을 선택해주세요.');
                         return;
                     }
 
-                    const project = data[name];
+                    const project = data[sourceName];
 
                     // 함수가 있을 때만 호출 (없어서 에러 나는 것 방지)
                     if (typeof window.migrateProjectItemNames === 'function') {
@@ -405,7 +457,10 @@
 
                     let targetName = name;
                     let counter = 1;
-                    while (Object.prototype.hasOwnProperty.call(this.costData, targetName)) {
+                    while (
+                        Object.prototype.hasOwnProperty.call(this.costData, targetName) ||
+                        this.option.projectList.includes(targetName)
+                    ) {
                         targetName = `${name}_(${counter++})`;
                     }
 
